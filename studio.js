@@ -108,8 +108,8 @@ board.ondrop=ev=>{
  ev.preventDefault();move(dragging,statuses[lane.dataset.lane]);dragging=null
 }
 
-const employers={stripe:'Stripe',cloudflare:'Cloudflare',figma:'Figma',datadog:'Datadog'}
-live.innerHTML=hero('Live job search','Find your next role','<p>Check public Greenhouse boards. Keywords and location stay in your browser.</p><form id="searchBoards"><select aria-label="Employer"><option value="">All four employers</option>'+Object.entries(employers).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><input type="search" placeholder="Role or keyword" aria-label="Keyword"><input type="search" placeholder="Location" aria-label="Location"><button>Search jobs →</button></form>')+
+const employers={stripe:'Stripe',cloudflare:'Cloudflare',figma:'Figma',datadog:'Datadog',airbnb:'Airbnb',coinbase:'Coinbase',discord:'Discord',duolingo:'Duolingo',mongodb:'MongoDB',reddit:'Reddit',robinhood:'Robinhood',twitch:'Twitch',affirm:'Affirm',gusto:'Gusto',lyft:'Lyft',pinterest:'Pinterest'}
+live.innerHTML=hero('Job catalog','Find your next role','<p>Search public Greenhouse boards. Results refresh after 24 hours. Keywords and location stay in your browser.</p><form id="searchBoards"><select aria-label="Employer"><option value="">All 16 employers</option>'+Object.entries(employers).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><input type="search" placeholder="Role or keyword" aria-label="Keyword"><input type="search" placeholder="Location" aria-label="Location"><button>Search jobs →</button></form><button id="freshJobs">Check live boards</button><button id="fitJobs">Use my target role</button>')+
  '<p id="feedNotice" role="status">Search when ready or browse career paths below.</p><div id="feed"></div>'
 let listings=[],selection=0,limit=8
 const form=$('searchBoards'),feed=$('feed'),notice=$('feedNotice')
@@ -119,25 +119,55 @@ async function fetchBoard(key){
  const data=await res.json()
  return data.jobs.filter(j=>j.title&&/^https:\/\//i.test(j.absolute_url)).map(j=>({role:j.title,company:employers[key],location:j.location?.name||'',link:j.absolute_url,id:j.id,key}))
 }
-form.onsubmit=async ev=>{
- ev.preventDefault()
+$('fitJobs').onclick=()=>{
+ if(!state.profile.targetRole){switchView('profile');$('profileForm').elements.targetRole.focus();return}
+ form.elements[1].value=state.profile.targetRole
+ form.requestSubmit()
+}
+$('freshJobs').onclick=()=>search(true)
+form.onsubmit=ev=>{ev.preventDefault();search(false)}
+async function search(force){
  const [company,query,place,submit]=form.elements
  const keys=company.value?[company.value]:Object.keys(employers)
  const terms=query.value.trim().toLowerCase().split(/\s+/),area=place.value.trim().toLowerCase()
- submit.disabled=true;notice.textContent='Checking employer boards…';feed.replaceChildren()
- const results=await Promise.allSettled(keys.map(fetchBoard))
- submit.disabled=false
+ submit.disabled=$('freshJobs').disabled=$('fitJobs').disabled=true
+ notice.textContent='Searching employer boards…';feed.replaceChildren()
+ let catalog={}
+ if(!force){
+ try{
+ const result=await fetch('jobs.json',{cache:'no-cache',signal:AbortSignal.timeout(5000)})
+ if(result.ok)catalog=await result.json()
+ }catch{/* Local files and missing exports use the live boards. */}
+ }
+ const dates=[]
+ const results=await Promise.allSettled(keys.map(async key=>{
+ const bucket=catalog?.[key],stamp=Date.parse(bucket?.checked)
+ if(stamp<=Date.now()&&Date.now()-stamp<86400000&&Array.isArray(bucket.jobs)){
+ const rows=bucket.jobs.filter(r=>/^https:\/\//i.test(r[3])).map(([id,role,location,link])=>({id,role,location,link,key,company:employers[key]}))
+ dates.push(stamp)
+ return rows
+ }
+ const rows=await fetchBoard(key)
+ dates.push(Date.now())
+ return rows
+ }))
+ submit.disabled=$('freshJobs').disabled=$('fitJobs').disabled=false
  const failed=keys.filter((_,i)=>results[i].status==='rejected')
+ const tokens=[...new Set([state.profile.targetRole,...state.skills.map(s=>s.name)].join(' ').toLowerCase().split(/[^a-z0-9+#]+/).filter(t=>t.length>=2&&!['and','the','for','in','of','to','at'].includes(t)))]
+ const seen=new Set()
  listings=results.flatMap(r=>r.value||[]).filter(x=>terms.every(t=>t==='intern'?/\bintern(s|ships?)?\b/i.test(x.role):x.role.toLowerCase().includes(t))&&x.location.toLowerCase().includes(area))
+ .filter(x=>{if(seen.has(x.link))return false;seen.add(x.link);return true})
+ .map(x=>({...x,reasons:tokens.filter(t=>x.role.toLowerCase().split(/[^a-z0-9+#]+/).includes(t))}))
+ .sort((a,b)=>b.reasons.length-a.reasons.length)
  limit=8;selection=0
- notice.textContent=(failed.length===keys.length?'Could not reach the job boards. Try again later.':listings.length+' matching roles · Checked '+new Date().toLocaleTimeString())+(failed.length?' · Unavailable: '+failed.map(k=>employers[k]).join(', '):'')
+ notice.textContent=(failed.length===keys.length?'Could not reach the job boards. Try again later.':listings.length+' matching roles · '+dates.length+' boards · Oldest check '+new Date(Math.min(...dates)).toLocaleString()+(tokens.length?' · Ranked by shared title terms':''))+(failed.length?' · Unavailable: '+failed.map(k=>employers[k]).join(', '):'')
  drawFeed()
 }
 function drawFeed(){
  const x=listings[selection]
  if(!x){feed.replaceChildren();return}
  const saved=state.applications.some(a=>a.link===x.link)
- feed.innerHTML='<div class="duo"><section class="paper">'+listings.slice(0,limit).map((job,i)=>'<button class="jobPick" aria-pressed="'+(i===selection)+'" data-do="pick:'+i+'">'+e(job.role)+'<span>'+e(job.company+' · '+job.location)+'</span></button>').join('')+(limit<listings.length?btn('More roles','more'):'')+'</section><section class="lilac"><small>'+e(x.company)+'</small><h3>'+e(x.role)+'</h3><p>'+e(x.location)+'</p><a href="'+e(x.link)+'" target="_blank" rel="noopener noreferrer">Employer posting ↗</a><p>Check eligibility and deadlines with the employer.</p>'+btn(saved?'View tracker':'Save role',saved?'go:applications':'save')+btn('Compare resume','compare')+'<p id="jobInfo" role="status"></p></section></div>'
+ feed.innerHTML='<div class="duo"><section class="paper">'+listings.slice(0,limit).map((job,i)=>'<button class="jobPick" aria-pressed="'+(i===selection)+'" data-do="pick:'+i+'">'+e(job.role)+'<span>'+e(job.company+' · '+job.location)+'</span></button>').join('')+(limit<listings.length?btn('More roles','more'):'')+'</section><section class="lilac"><small>'+e(x.company)+'</small><h3>'+e(x.role)+'</h3><p>'+e(x.location)+'</p>'+(x.reasons?.length?'<p>Title matches your profile · '+e(x.reasons.join(', '))+'</p>':'')+'<a href="'+e(x.link)+'" target="_blank" rel="noopener noreferrer">Employer posting ↗</a><p>Check eligibility and deadlines with the employer.</p>'+btn(saved?'View tracker':'Save role',saved?'go:applications':'save')+btn('Compare resume','compare')+'<p id="jobInfo" role="status"></p></section></div>'
 }
 async function saveRole(){
  const x=listings[selection]

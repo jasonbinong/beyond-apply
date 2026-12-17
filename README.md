@@ -8,10 +8,16 @@ Nexus AI is a student career operating system for college students preparing for
 
 Start with a blank local workspace or open **Try a demo**. The demo uses sample records in memory and resets on reload.
 
-- Explore searches public Greenhouse boards for Stripe, Cloudflare, Figma and Datadog. Confirm availability on the employer site.
+- Explore searches 16 public Greenhouse boards and ranks titles by overlap with the target role and saved skills. Confirm availability on the employer site.
 - Role match compares recognized terms with your resume. What If previews keyword coverage without changing your resume.
 - Growth turns a missing skill into a weekly goal draft. Review the draft before saving.
 - Applications supports drag and drop and status menus. Counts describe current stages, not historical conversion rates.
+
+## Job catalog
+
+Run `python backend/catalog.py` from the project root to refresh the separate SQLite file `backend/catalog.db` and export `jobs.json` for static hosting. Each successful board replaces its previous listings atomically. Failed boards retain their last successful snapshot for up to 24 hours in the export. No profile or resume data enters the catalog.
+
+When a board is missing or older than 24 hours, Explore requests it directly on search. Check live boards bypasses the snapshot. Browser refreshes do not update SQLite. Rebuild the export before publishing.
 
 ## IBM SkillsBuild AI Builders Challenge
 
