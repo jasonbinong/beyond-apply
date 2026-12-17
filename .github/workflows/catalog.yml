@@ -1,0 +1,30 @@
+name: Refresh job catalog
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: refresh-job-catalog
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s backend -p test_catalog.py
+      - run: python backend/catalog.py
+      - name: Commit only public data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- jobs.json employers.js
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public employer catalog'
+          gh auth setup-git
+          git push origin HEAD:"$GITHUB_REF"

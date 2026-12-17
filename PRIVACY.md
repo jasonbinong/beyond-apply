@@ -6,7 +6,7 @@ Nexus AI is designed around student control of career data.
 
 Workspace data uses localStorage by default. Anyone using the same browser profile and origin can access it. Demo sessions use sample data in memory. Role match drafts remain in the tab unless you explicitly save related information, such as a goal.
 
-Live search contacts Greenhouse directly when requested. It retrieves employer listings and filters them locally. Comparing a listing requests its description by posting ID. These requests do not include your resume or profile. The site also loads fonts and PDF libraries from external providers.
+Broad searches use the public catalog on the hosting site. A live employer check or description request can contact Greenhouse or Lever directly. These requests do not include your resume or profile. The site also loads fonts and PDF libraries from external providers.
 
 ## Local Backend Mode
 

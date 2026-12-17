@@ -8,18 +8,20 @@ Nexus AI is a student career operating system for college students preparing for
 
 Start with a blank local workspace or open **Try a demo**. The demo uses sample records in memory and resets on reload.
 
-- Explore searches 156 public Greenhouse boards and ranks titles by overlap with the target role and saved skills. Confirm availability on the employer site.
+- Explore searches public Greenhouse and Lever boards and ranks titles by overlap with the target role and saved skills. Confirm availability on the employer site.
 - Role match compares recognized terms with your resume. What If previews keyword coverage without changing your resume.
 - Growth turns a missing skill into a weekly goal draft. Review the draft before saving.
 - Applications supports drag and drop and status menus. Counts describe current stages, not historical conversion rates.
 
 ## Job catalog
 
-The optional `python backend/discover.py` script uses the [Simplify and Pitt CSC internship directory](https://github.com/SimplifyJobs/Summer2027-Internships) to discover up to 150 additional Greenhouse board names and verify them against the employer API. Review `backend/boards.json` after running it. The directory is used for discovery only.
+Use `python backend/discover.py` for employer discovery from Simplify’s [internship](https://github.com/SimplifyJobs/Summer2027-Internships) and [graduate](https://github.com/SimplifyJobs/New-Grad-Positions) directories. Optionally run `python backend/expand.py` after initializing the catalog to verify extra Greenhouse employers from [Open ATS Feed](https://github.com/veresk06/open-ats-feed) under its [MIT license](backend/open-ats-feed.LICENSE). Review `backend/boards.json`. Candidate boards without current postings are omitted from search. Ashby availability varies.
 
 Run `python backend/catalog.py` from the project root to refresh the separate SQLite file `backend/catalog.db` and export `employers.js` and `jobs.json` for static hosting. Each successful board replaces its previous listings atomically. Failed boards retain their last successful snapshot for up to 24 hours in the export. No profile or resume data enters the catalog.
 
-When a board is missing or older than 24 hours, Explore requests it directly on search. Check live boards bypasses the snapshot. Browser refreshes do not update SQLite. Rebuild the export before publishing.
+Explore uses the exported catalog and flags snapshots older than 24 hours. A selected employer can be checked live on Greenhouse or Lever. Details and filters use the snapshot. Graduation years and pay ranges are text matches, sponsorship is based on explicit phrases, and experience is inferred from titles. Check the linked posting. Duplicates are merged by canonical URL or by identical normalized employer, role and nonempty location across providers. Similar roles can be merged and aliases can survive.
+
+The daily workflow runs at 09:17 UTC on the GitHub default branch with Actions enabled and write access. It updates repository files only. Hosting must separately deploy the updated files. Failed refreshes below 75% responding sources preserve the previous export. Run `python -m unittest discover -s backend -p test_catalog.py` for fixture checks.
 
 ## IBM SkillsBuild AI Builders Challenge
 

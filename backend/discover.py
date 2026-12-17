@@ -1,50 +1,39 @@
-"""Find public Greenhouse board IDs from Simplify's internship directory.
-Only employer metadata is retained. Openings come from the employer API.
-"""
+"""Discover employer IDs only. Validate actual openings separately in catalog.py."""
 import json
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from urllib.parse import urlsplit
 from urllib.request import urlopen
+from catalog import ROOT, BOARDS
 
-from catalog import ROOT, BOARDS, fetch, futures
-
-DIRECTORY = "https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json"
+hosts = {"boards.greenhouse.io": "", "job-boards.greenhouse.io": "",
+         "jobs.ashbyhq.com": "ashby:", "jobs.lever.co": "lever:"}
 
 
 def discover():
-    with urlopen(DIRECTORY, timeout=30) as response:
-        entries = json.load(response)
-    names, priority = {}, Counter()
-    for item in entries:
-        url = urlsplit(item.get("url") or "")
-        if url.hostname not in {"boards.greenhouse.io", "job-boards.greenhouse.io"}:
-            continue
-        match = re.fullmatch(r"/([a-zA-Z0-9_-]+)/jobs/\d+/?", url.path)
-        if not match:
-            continue
-        key = match[1]
-        name = item["company_name"].strip()
-        if name and key not in BOARDS and name.casefold() not in {x.casefold() for x in BOARDS.values()}:
-            names[key] = name
-            priority[key] += 10 if item.get("active") else 1
-    seen = {x.casefold() for x in BOARDS.values()}
-    found = {}
-    with futures.ThreadPoolExecutor(max_workers=4) as pool:
-        tasks = {pool.submit(fetch, k): k for k, _ in priority.most_common(150)}
-        for task, key in tasks.items():
-            try:
-                jobs = task.result()
-            except Exception as exc:
-                print(key, exc)
+    path = ROOT / "backend/boards.json"
+    known = json.loads(path.read_text(encoding="utf-8"))
+    names = defaultdict(Counter)
+    for repo in ["Summer2027-Internships", "New-Grad-Positions"]:
+        url = f"https://raw.githubusercontent.com/SimplifyJobs/{repo}/dev/.github/scripts/listings.json"
+        with urlopen(url, timeout=40) as response:
+            records = json.load(response)
+        for item in records:
+            u = urlsplit(item.get("url") or "")
+            if u.hostname not in hosts:
                 continue
-            if jobs and names[key].casefold() not in seen:
-                seen.add(names[key].casefold())
-                found[key] = names[key]
-    if not found:
-        raise SystemExit("No additional boards verified")
-    (ROOT / "backend/boards.json").write_text(json.dumps(found, indent=2, sort_keys=True)+"\n", encoding="utf-8")
-    print(len(found), "additional employers")
+            pattern = r"/([\w.-]+)/" + (r"jobs/\d+" if not hosts[u.hostname] else r"[\da-fA-F-]{32,36}") + r"(?:/apply)?/?"
+            m = re.fullmatch(pattern, u.path, re.ASCII)
+            name = item["company_name"].strip()
+            if m and name and m[1] not in (".", ".."):
+                names[hosts[u.hostname]+m[1]][name] += 1
+    ids = {k.casefold() for k in [*known, *BOARDS]}
+    for key, choices in names.items():
+        if key.casefold() not in ids:
+            known[key] = choices.most_common(1)[0][0]
+            ids.add(key.casefold())
+    path.write_text(json.dumps(known, indent=2, sort_keys=True)+"\n", encoding="utf-8")
+    print(len(ids), "candidate boards")
 
 
 if __name__ == "__main__":

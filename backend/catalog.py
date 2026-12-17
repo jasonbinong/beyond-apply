@@ -3,7 +3,8 @@ import concurrent.futures as futures
 import json
 import os
 import sqlite3
-import urllib.request
+from feeds import fetch
+from export_jobs import export
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -17,21 +18,10 @@ BOARDS = {
 }
 
 
-def fetch(key):
-    url = f"https://boards-api.greenhouse.io/v1/boards/{key}/jobs"
-    with urllib.request.urlopen(url, timeout=18) as response:
-        data = json.load(response)
-    jobs = data["jobs"]
-    if not isinstance(jobs, list) or data.get("meta", {}).get("total", len(jobs)) != len(jobs):
-        raise ValueError("Incomplete board")
-    return [(key, int(j["id"]), j["title"], (j.get("location") or {}).get("name") or "",
-             j["absolute_url"]) for j in jobs if j["absolute_url"].startswith("https://") and j["title"]]
-
-
 def replace(conn, key, rows, stamp):
     with conn:
-        conn.execute("DELETE FROM listings WHERE board=?", (key,))
-        conn.executemany("INSERT INTO listings VALUES (?,?,?,?,?)", rows)
+        conn.execute("DELETE FROM postings WHERE board=?", (key,))
+        conn.executemany("INSERT INTO postings VALUES (?,?,?,?,?,?)", rows)
         conn.execute("INSERT OR REPLACE INTO sources VALUES (?,?)", (key, stamp))
 
 
@@ -40,12 +30,12 @@ def refresh():
     conn = sqlite3.connect(DB)
     conn.executescript("""
     CREATE TABLE IF NOT EXISTS sources(board TEXT PRIMARY KEY, checked TEXT NOT NULL);
-    CREATE TABLE IF NOT EXISTS listings(board TEXT, id INTEGER, role TEXT, location TEXT,
-      link TEXT NOT NULL, PRIMARY KEY(board,id));
+    CREATE TABLE IF NOT EXISTS postings(board TEXT, id TEXT, role TEXT, location TEXT,
+      link TEXT NOT NULL, details TEXT, PRIMARY KEY(board,id));
     """)
     now = datetime.now(timezone.utc)
     success = 0
-    with futures.ThreadPoolExecutor(max_workers=4) as pool:
+    with futures.ThreadPoolExecutor(max_workers=6) as pool:
         tasks = {pool.submit(fetch, k): k for k in directory}
         for task in futures.as_completed(tasks):
             key = tasks[task]
@@ -58,19 +48,10 @@ def refresh():
                 print(key, str(exc))
     if not success:
         raise SystemExit("No successful boards. Existing export retained.")
-    boards = {}
-    for key, checked in conn.execute("SELECT board,checked FROM sources ORDER BY board"):
-        if key in directory and datetime.fromisoformat(checked) >= now - timedelta(hours=24):
-            jobs = conn.execute("SELECT id,role,location,link FROM listings WHERE board=? ORDER BY id DESC", (key,))
-            boards[key] = {"checked": checked, "jobs": list(jobs)}
+    if success < len(directory)*0.75:
+        raise SystemExit("Too few responding boards. Keeping previous export.")
+    export(conn, directory, ROOT)
     conn.close()
-    out = ROOT / "jobs.json"
-    tmp = out.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(boards, separators=(",", ":")), encoding="utf-8")
-    tmp.replace(out)
-    names = dict(sorted(directory.items(), key=lambda item: item[1].casefold()))
-    (ROOT / "employers.js").write_text("const nexusEmployers = " + json.dumps(names, indent=2) + ";\n", encoding="utf-8")
-    print(len(boards), "boards,", sum(len(x["jobs"]) for x in boards.values()), "roles")
 
 
 if __name__ == "__main__":
