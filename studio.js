@@ -108,9 +108,9 @@ board.ondrop=ev=>{
  ev.preventDefault();move(dragging,statuses[lane.dataset.lane]);dragging=null
 }
 
-const employers={stripe:'Stripe',cloudflare:'Cloudflare',figma:'Figma',datadog:'Datadog',airbnb:'Airbnb',coinbase:'Coinbase',discord:'Discord',duolingo:'Duolingo',mongodb:'MongoDB',reddit:'Reddit',robinhood:'Robinhood',twitch:'Twitch',affirm:'Affirm',gusto:'Gusto',lyft:'Lyft',pinterest:'Pinterest'}
-live.innerHTML=hero('Job catalog','Find your next role','<p>Search public Greenhouse boards. Results refresh after 24 hours. Keywords and location stay in your browser.</p><form id="searchBoards"><select aria-label="Employer"><option value="">All 16 employers</option>'+Object.entries(employers).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><input type="search" placeholder="Role or keyword" aria-label="Keyword"><input type="search" placeholder="Location" aria-label="Location"><button>Search jobs →</button></form><button id="freshJobs">Check live boards</button><button id="fitJobs">Use my target role</button>')+
- '<p id="feedNotice" role="status">Search when ready or browse career paths below.</p><div id="feed"></div>'
+const employers=nexusEmployers
+live.innerHTML=hero('Job catalog','Find your next role','<p>Search public Greenhouse boards. Results refresh after 24 hours. Keywords and location stay in your browser.</p><form id="searchBoards"><select aria-label="Employer"><option value="">All '+Object.keys(employers).length+' employers</option>'+Object.entries(employers).map(([k,v])=>'<option value="'+e(k)+'">'+e(v)+'</option>').join('')+'</select><input type="search" placeholder="Role or company" aria-label="Keyword"><input type="search" placeholder="Location" aria-label="Location"><button>Search jobs →</button></form><button id="freshJobs">Check live boards</button><button id="fitJobs">Use my target role</button>')+
+ '<p id="feedNotice" role="status">Search by role or company. Try “intern” for internships.</p><div id="feed"></div><p>Listings from employer Greenhouse boards. Additional employers discovered through <a href="https://github.com/SimplifyJobs/Summer2027-Internships" target="_blank" rel="noopener noreferrer">Simplify and Pitt CSC</a>. Also browse <a href="https://github.com/jobright-ai/2026-Data-Analysis-Internship" target="_blank" rel="noopener noreferrer">Jobright’s data internships ↗</a>.</p>'
 let listings=[],selection=0,limit=8
 const form=$('searchBoards'),feed=$('feed'),notice=$('feedNotice')
 async function fetchBoard(key){
@@ -140,7 +140,7 @@ async function search(force){
  }catch{/* Local files and missing exports use the live boards. */}
  }
  const dates=[]
- const results=await Promise.allSettled(keys.map(async key=>{
+ async function loadBoard(key){
  const bucket=catalog?.[key],stamp=Date.parse(bucket?.checked)
  if(stamp<=Date.now()&&Date.now()-stamp<86400000&&Array.isArray(bucket.jobs)){
  const rows=bucket.jobs.filter(r=>/^https:\/\//i.test(r[3])).map(([id,role,location,link])=>({id,role,location,link,key,company:employers[key]}))
@@ -150,17 +150,29 @@ async function search(force){
  const rows=await fetchBoard(key)
  dates.push(Date.now())
  return rows
- }))
+ }
+ // Bound concurrent public requests when the export is missing or stale.
+ const results=[]
+ let cursor=0
+ async function worker(){
+   while(cursor<keys.length){
+     const i=cursor++
+     try{results[i]={value:await loadBoard(keys[i])}}
+     catch{results[i]={status:'rejected'}}
+     if(force&&i%10===0)notice.textContent='Checking live boards · '+(i+1)+' of '+keys.length
+   }
+ }
+ await Promise.all(Array.from({length:Math.min(5,keys.length)},worker))
  submit.disabled=$('freshJobs').disabled=$('fitJobs').disabled=false
  const failed=keys.filter((_,i)=>results[i].status==='rejected')
  const tokens=[...new Set([state.profile.targetRole,...state.skills.map(s=>s.name)].join(' ').toLowerCase().split(/[^a-z0-9+#]+/).filter(t=>t.length>=2&&!['and','the','for','in','of','to','at'].includes(t)))]
  const seen=new Set()
- listings=results.flatMap(r=>r.value||[]).filter(x=>terms.every(t=>t==='intern'?/\bintern(s|ships?)?\b/i.test(x.role):x.role.toLowerCase().includes(t))&&x.location.toLowerCase().includes(area))
+ listings=results.flatMap(r=>r.value||[]).filter(x=>terms.every(t=>t==='intern'?/\bintern(s|ships?)?\b/i.test(x.role):(x.role+' '+x.company).toLowerCase().includes(t))&&x.location.toLowerCase().includes(area))
  .filter(x=>{if(seen.has(x.link))return false;seen.add(x.link);return true})
  .map(x=>({...x,reasons:tokens.filter(t=>x.role.toLowerCase().split(/[^a-z0-9+#]+/).includes(t))}))
  .sort((a,b)=>b.reasons.length-a.reasons.length)
  limit=8;selection=0
- notice.textContent=(failed.length===keys.length?'Could not reach the job boards. Try again later.':listings.length+' matching roles · '+dates.length+' boards · Oldest check '+new Date(Math.min(...dates)).toLocaleString()+(tokens.length?' · Ranked by shared title terms':''))+(failed.length?' · Unavailable: '+failed.map(k=>employers[k]).join(', '):'')
+ notice.textContent=(failed.length===keys.length?'Could not reach the job boards. Try again later.':listings.length+' matching roles · '+dates.length+' boards · Oldest check '+new Date(Math.min(...dates)).toLocaleString()+(tokens.length?' · Ranked by shared title terms':''))+(failed.length?' · Unavailable: '+failed.slice(0,4).map(k=>employers[k]).join(', ')+(failed.length>4?' and '+(failed.length-4)+' more':''):'')
  drawFeed()
 }
 function drawFeed(){
