@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=taxonomy-1">
-<link rel="stylesheet" href="focus.css"></head>
+<link rel="stylesheet" href="focus.css"><link rel="stylesheet" href="journey.css"></head>
 <body>
   <main class="app-shell">
     <aside class="sidebar" aria-label="Nexus AI navigation">
@@ -20,12 +20,13 @@
         </div>
       </div>
 
-      <nav id="mainNav" aria-label="Main"><button class="nav-item" data-view="focus">Home</button><button class="nav-item" data-view="explore">Explore</button><button class="nav-item" data-view="applications">Applications</button><button class="nav-item" data-view="goals">Growth</button><button class="nav-item" data-view="profile">Profile</button></nav>
-    </aside>
+      <nav id="mainNav" aria-label="Main"><button class="nav-item" data-view="journey">Home</button><button class="nav-item" data-view="explore">Explore</button><button class="nav-item" data-view="applications">Applications</button><button class="nav-item" data-view="goals">Growth</button><button class="nav-item" data-view="profile">Profile</button></nav>
+    <div id="quick"><button id="newApp">＋ Add application</button><button id="initials" aria-label="Open profile">Me</button></div></aside>
 
     <section class="workspace">
       <nav id="sectionNav" aria-label="Section"></nav><h2 id="viewTitle" hidden>Home</h2>
-<section class="view active" id="focusView">
+<section class="view active" id="journeyView"></section>
+<section class="view" id="focusView">
 <div class="intro"><div><small>ROLE MATCH &nbsp; / &nbsp; NEXUS AI</small><h2>What does your resume prove?</h2><p>Compare one job with your experience. Find the evidence, then choose a next step.</p></div><button id="tryMatch">Try an example ↗</button></div>
 <form id="matchForm"><div class="pair">
 <div><div class="cap"><label for="cv">01 &nbsp; Your resume</label><button type="button" id="loadCv">Use saved resume</button></div>
@@ -856,5 +857,5 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="app.js?v=focus1"></script><script src="focus.js"></script>
-</body>
+<script src="journey.js"></script></body>
 </html>

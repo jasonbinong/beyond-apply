@@ -366,7 +366,7 @@ const schemas = {
 };
 
 let state = loadState();
-let currentView = "focus";
+let currentView = "journey";
 let editing = null;
 let backendOnline = false;
 let currentRecommendations = [];
@@ -1572,6 +1572,7 @@ function persistAndRender() {
 }
 
 function render() {
+  window.showJourney?.();
   renderProfile();
   renderDashboard();
   renderExplore();
@@ -3689,7 +3690,7 @@ async function loadSampleWorkspace() {
 
 function switchView(view) {
   const titles = {
-    focus: "Home",
+    journey: "Home", focus: "Role match",
     dashboard: "Career overview",
     explore: "Explore Roles",
     jobBoard: "Job Board",
@@ -3718,6 +3719,8 @@ function switchView(view) {
   els.views.forEach(section => section.classList.toggle("active", section.id === `${view}View`));
   els.viewTitle.textContent = titles[view];
   window.focusNav?.(view);
+  if(view==="journey") window.showJourney?.();
+  window.scrollTo(0,0);
 }
 
 function addActivity(message) {

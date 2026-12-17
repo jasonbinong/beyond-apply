@@ -1,7 +1,7 @@
 (()=>{
 const $=id=>document.getElementById(id)
 const groups=[
-'focus:Role match,dashboard:Career overview,aiTools:AI coach',
+'journey:Home,focus:Role match,dashboard:Career overview,aiTools:AI coach',
 'explore:Find roles,jobBoard:Job board,opportunities:Opportunities',
 'applications:Tracker,interviews:Interviews,networking:Contacts',
 'goals:Goals,skills:Skills,projects:Projects,certifications:Certifications,resume:Resume',
@@ -14,14 +14,15 @@ window.focusNav=view=>{
  const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',k===view)
  b.onclick=()=>switchView(k);return b
  }))
- $('viewTitle').hidden=view==='focus'
+ $('viewTitle').hidden=['focus','journey'].includes(view)
+ $('sectionNav').hidden=view==='journey'
 }
 window.focusNav(currentView)
 const vocab='SQL|structured query language;Python;Java;JavaScript|js;TypeScript;C++;C#;HTML;CSS;Tableau;Power BI|powerbi;Excel;BigQuery;PostgreSQL|postgres;SQLite;MySQL;Snowflake;AWS|amazon web services;Azure;Google Cloud|gcp;Docker;Git;GitHub;GitHub Actions;REST API|restful api|rest apis;FastAPI;React|react.js;Node.js|nodejs;Pandas;NumPy;ETL;Data visualization|data visualisation;Data analysis|data analytics;Statistics|statistical analysis;Machine learning|ml;Data quality;Communication;Agile;Testing;PowerPoint;Linux;Spark|pyspark;dbt;Airflow;Figma;Kubernetes;Salesforce;Jira;Data pipelines;LLMs|llm|large language models;Generative AI|genai;TensorFlow;PyTorch;Data modeling;Regression;A/B testing;Pivot tables|pivottables;VLOOKUP;VBA;DAX'.split(';')
 const lines=s=>s.split(/\n+|(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean)
 const cv=$('cv'),job=$('posting'),report=$('reportMatch'),msg=$('matchMessage')
 let version=0
-function clear(){version++;report.hidden=true;report.replaceChildren();msg.textContent=''}
+function clear(){window.roleSummary=null;version++;report.hidden=true;report.replaceChildren();msg.textContent=''}
 $('matchForm').onreset=clear
 cv.oninput=job.oninput=clear
 $('loadCv').onclick=()=>{if(!state.resume.trim()){msg.textContent='No saved resume yet. Paste text or choose a PDF.';return}clear();cv.value=state.resume}
@@ -64,6 +65,7 @@ function compare(){
  select.onchange=()=>{
   const x=skills.find(x=>x.name===select.value)
   plan.replaceChildren()
+  window.roleSummary={count:hits.length,total:skills.length,skill:x.name,found:!!x.proof}
   const goal=(x.proof?'Strengthen my evidence for ':'Build evidence for ')+x.name
   const next=x.proof?'Rewrite one bullet with the task, how you used '+x.name+', and a result you can verify.':({
    Excel:'Build a pivot table of applications by company and stage. Check the totals against the source rows.',
