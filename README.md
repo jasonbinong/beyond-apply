@@ -4,6 +4,15 @@
 
 Nexus AI is a student career operating system for college students preparing for internships, fellowships, and early-career opportunities. It brings applications, certifications, projects, networking, interview prep, resume notes, goals, readiness scoring, and coaching into one organized workspace.
 
+## Career Journey
+
+Start with a blank local workspace or open **Try a demo**. The demo uses sample records in memory and resets on reload.
+
+- Explore searches public Greenhouse boards for Stripe, Cloudflare, Figma and Datadog. Confirm availability on the employer site.
+- Role match compares recognized terms with your resume. What If previews keyword coverage without changing your resume.
+- Growth turns a missing skill into a weekly goal draft. Review the draft before saving.
+- Applications supports drag and drop and status menus. Counts describe current stages, not historical conversion rates.
+
 ## IBM SkillsBuild AI Builders Challenge
 
 Nexus AI was submitted and published for the July 2026 IBM SkillsBuild AI Builders Challenge. The challenge version frames Nexus as an AI-assisted career readiness coach for students.
@@ -24,7 +33,6 @@ Challenge pitch:
 ## Live Links
 
 - [Live App](https://jasonbinong.github.io/Nexus-AI/)
-- [Live App With Render Backend](https://jasonbinong.github.io/Nexus-AI/?api=https%3A%2F%2Fnexus-ai-api-upkl.onrender.com)
 - [Backend Health Check](https://nexus-ai-api-upkl.onrender.com/health)
 - [Portfolio Case Study](https://jasonbinong.github.io/nexus-case-study.html)
 - [Portfolio](https://jasonbinong.github.io/)
@@ -177,11 +185,7 @@ Then visit:
 http://127.0.0.1:8000/docs
 ```
 
-Use the frontend with the local API:
-
-```text
-http://127.0.0.1:8070/?api=http://127.0.0.1:8000
-```
+See [backend configuration](DEPLOYMENT.md#connect-frontend-to-backend) for optional local API access.
 
 ## Tests And Checks
 

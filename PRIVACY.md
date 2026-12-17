@@ -4,11 +4,13 @@ Nexus AI is designed around student control of career data.
 
 ## Public App
 
-The GitHub Pages app uses browser localStorage. This means workspace data stays in the user's browser and is not transmitted to a hosted Nexus AI server.
+Workspace data uses localStorage by default. Anyone using the same browser profile and origin can access it. Demo sessions use sample data in memory. Role match drafts remain in the tab unless you explicitly save related information, such as a goal.
+
+Live search contacts Greenhouse directly when requested. It retrieves employer listings and filters them locally. Comparing a listing requests its description by posting ID. These requests do not include your resume or profile. The site also loads fonts and PDF libraries from external providers.
 
 ## Local Backend Mode
 
-When the FastAPI backend is running locally, Nexus AI stores workspace data in a local SQLite database at:
+When the FastAPI backend is explicitly configured and running locally, Nexus AI stores workspace data in a local SQLite database at:
 
 ```text
 backend/nexus.db

@@ -382,7 +382,7 @@ def analyze_resume_for_fallback(raw_resume: str, role: str) -> dict[str, Any]:
     has_phone = any(char.isdigit() for char in raw) and len([char for char in raw if char.isdigit()]) >= 10
     has_linkedin = "linkedin.com/in/" in text
     has_github = "github.com/" in text
-    has_portfolio = "jasonbinong.github.io" in text or "portfolio" in text or "https://" in text
+    has_portfolio = "github.io" in text or "portfolio" in text or "https://" in text
     has_metric = any(char.isdigit() for char in raw) and any(token in text for token in ["%", "+", "weeks", "roles", "projects", "applications", "score", "/100"])
     action_count = sum(1 for verb in action_verbs if verb in text)
     word_count = len(raw.split())
@@ -485,7 +485,7 @@ def fallback_ai_sections(request: AiCoachRequest) -> dict[str, Any]:
     matched = skill_fit.get("matched") or []
     strongest_project = next((item for item in projects if item.get("link") and item.get("impact")), projects[0] if projects else {})
     gap_name = (gaps[0] or {}).get("name") if gaps and isinstance(gaps[0], dict) else "role-specific proof"
-    project_name = strongest_project.get("name") or "Nexus AI"
+    project_name = strongest_project.get("name") or "your project"
     project_impact = strongest_project.get("impact") or "Add a measurable impact statement to make this proof stronger."
     resume_review = analyze_resume_for_fallback(str(snapshot.get("resume") or ""), role)
     has_resume = bool(str(snapshot.get("resume") or "").strip())
@@ -506,7 +506,7 @@ def fallback_ai_sections(request: AiCoachRequest) -> dict[str, Any]:
         "interview_prep": [
             ("Project story", f"Practice explaining {project_name}: problem, user, architecture, tradeoffs, result, and next improvement."),
             ("Technical practice", f"Prepare for questions about {gap_name}, API design, data validation, testing, and deployment."),
-            ("Behavioral story", "Use a STAR answer about accepting feedback and improving Nexus into a stronger product."),
+            ("Behavioral story", "Use a STAR answer about accepting feedback and improving a project."),
         ],
         "role_fit": [
             ("Match signals", f"Strongest current signals: {', '.join(str(item.get('name', item)) for item in matched[:5]) or 'deployed projects, AI/data experience, and career-product focus'}."),
@@ -524,13 +524,13 @@ def fallback_ai_sections(request: AiCoachRequest) -> dict[str, Any]:
             ("Friday", "Send two networking messages and practice one project walkthrough."),
         ],
         "networking_message": [
-            ("Message draft", f"Hi, I’m Jason, an Information Systems student at UMBC interested in {role}. I’ve been building Nexus AI and other student-focused AI/data tools, and I’d appreciate any advice on what project proof matters most for {app_label}."),
+            ("Message draft", f"Hi, I’m interested in {role}. I’d appreciate any advice on what project proof matters most for {app_label}."),
             ("Why it works", "It is specific, short, and asks for advice instead of immediately asking for a job."),
         ],
     }
     options["follow_up"] = [
         ("Subject", f"Following up on {app_label}"),
-        ("Draft", f"Hi, I wanted to follow up on my application for {app_label}. Since applying, I have continued strengthening project proof through Nexus AI and related AI/data tools, and I would be glad to share more context on how my experience matches the role."),
+        ("Draft", f"Hi, I wanted to follow up on my application for {app_label}. I would be glad to share more context on how my experience matches the role."),
     ]
     options["opportunity_strategy"] = [
         ("Prioritize", "Move the strongest saved opportunities into applications before adding more roles."),

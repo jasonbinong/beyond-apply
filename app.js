@@ -1,5 +1,5 @@
 const STORAGE_KEY = "nexus-ai-state-v3";
-const PRODUCTION_API_BASE = "https://nexus-ai-api-upkl.onrender.com";
+const demoMode = new URLSearchParams(location.search).get("capture") === "1";
 const API_BASE = getApiBase();
 
 const starterState = {
@@ -140,7 +140,7 @@ const sampleWorkspace = {
       name: "Nexus AI",
       stack: "JavaScript, FastAPI, SQLite, Render, GitHub Pages",
       stage: "Published",
-      link: "https://jasonbinong.github.io/Nexus-AI/",
+      link: "https://example.com/Nexus-AI/",
       impact: "Centralized 8 career workflows into one dashboard with live backend sync and readiness scoring."
     },
     {
@@ -148,7 +148,7 @@ const sampleWorkspace = {
       name: "CareerLens",
       stack: "JavaScript, HTML/CSS, labor-market analytics, LLM workflow design",
       stage: "Published",
-      link: "https://jasonbinong.github.io/CareerLens-AI/",
+      link: "https://example.com/CareerLens-AI/",
       impact: "Turns job-posting patterns into skill, certification, and resume recommendations."
     },
     {
@@ -161,10 +161,10 @@ const sampleWorkspace = {
     },
     {
       id: "sample-project-4",
-      name: "15 Weeks at UMBC",
+      name: "Campus Photo Journal",
       stack: "Java, Processing, game design",
       stage: "Published",
-      link: "https://jasonbinong.github.io/15-Weeks-At-UMBC/",
+      link: "https://example.com/photo-journal/",
       impact: "Built a choice-based campus life game that models health, grades, food, and money tradeoffs."
     }
   ],
@@ -365,7 +365,7 @@ const schemas = {
   ]
 };
 
-let state = loadState();
+let state = demoMode ? structuredClone(sampleWorkspace) : loadState();
 let currentView = "journey";
 let editing = null;
 let backendOnline = false;
@@ -592,7 +592,7 @@ const careerPaths = [
     summary: "Studies user behavior, product funnels, and feature outcomes to recommend better product decisions.",
     skills: ["Data Analysis", "SQL", "Product Thinking", "A/B Testing", "Communication", "User Research"],
     proof: ["funnel analysis", "feature metric plan", "user problem case study"],
-    next: "Add product metrics to Nexus or CareerLens and explain what decision they support."
+    next: "Add product metrics to a project and explain what decision they support."
   },
   {
     id: "cloud-systems",
@@ -858,7 +858,7 @@ careerPaths.push(
     ["web-developer", "Web Developer Intern", "Software", ["web developer", "html", "css", "javascript"], "Builds accessible, responsive web experiences with clean JavaScript behavior and polished UI.", ["HTML", "CSS", "JavaScript", "Accessibility", "Testing", "GitHub"], ["responsive site", "interaction states", "accessibility notes"], "Improve one Nexus workflow on mobile and document the before-after UX change."],
     ["react-developer", "React Developer Intern", "Software", ["react", "frontend", "component"], "Builds component-based interfaces, manages state, and connects UI workflows to APIs.", ["React", "JavaScript", "APIs", "CSS", "Testing", "Accessibility"], ["React component", "state flow", "API integration"], "Rebuild one Nexus module as reusable React components."],
     ["mobile-app-developer", "Mobile App Developer Intern", "Software", ["mobile", "ios", "android"], "Builds mobile app screens, state flows, APIs, and user-friendly interactions.", ["JavaScript", "APIs", "UI Design", "Testing", "Product Thinking", "GitHub"], ["mobile prototype", "screen flow", "API-backed feature"], "Design a mobile-first version of the Nexus application tracker."],
-    ["game-developer", "Game Developer Intern", "Software", ["game developer", "game", "unity"], "Builds interactive gameplay systems, UI, state, feedback loops, and polished player experiences.", ["JavaScript", "Object-Oriented Programming", "Game Design", "Testing", "UI Design", "GitHub"], ["playable game", "mechanics", "state management"], "Document the decision engine and balancing logic behind 15 Weeks at UMBC."],
+    ["game-developer", "Game Developer Intern", "Software", ["game developer", "game", "unity"], "Builds interactive gameplay systems, UI, state, feedback loops, and polished player experiences.", ["JavaScript", "Object-Oriented Programming", "Game Design", "Testing", "UI Design", "GitHub"], ["playable game", "mechanics", "state management"], "Document the decision engine and balancing logic behind Campus Photo Journal."],
     ["automation-engineer", "Automation Engineering Intern", "Software", ["automation", "workflow", "scripting"], "Automates repeated workflows, testing, reporting, data movement, or operations tasks.", ["Python", "JavaScript", "APIs", "Testing", "Documentation", "Troubleshooting"], ["automation script", "time saved estimate", "error handling"], "Build a script that imports application data from CSV into Nexus."],
     ["sre-intern", "Site Reliability Engineering Intern", "Cloud", ["sre", "reliability", "monitoring"], "Improves reliability, monitoring, incident response, automation, and service health.", ["Cloud Computing", "APIs", "Monitoring", "Troubleshooting", "Python", "Documentation"], ["health checks", "runbook", "incident scenario"], "Add a reliability runbook for Nexus backend outages and fallback behavior."],
     ["platform-engineer", "Platform Engineering Intern", "Cloud", ["platform", "developer experience", "infra"], "Builds internal platforms, tooling, deployment workflows, and developer experience improvements.", ["Cloud Computing", "GitHub", "APIs", "Documentation", "Automation", "Troubleshooting"], ["deployment workflow", "environment guide", "developer docs"], "Create a one-command setup guide and environment checklist for Nexus."],
@@ -879,7 +879,7 @@ careerPaths.push(
     ["research-data-analyst", "Research Data Analyst Intern", "Research", ["research data", "research analyst", "data"], "Supports research projects through data collection, cleaning, analysis, and clear documentation.", ["Data Analysis", "Statistics", "Research", "Excel", "SQL", "Documentation"], ["research dataset", "analysis memo", "methods notes"], "Create a research-style analysis of student career-prep pain points."],
     ["computational-social-science", "Computational Social Science Intern", "Research", ["computational social science", "social data", "research"], "Uses data and computation to study social behavior, technology, platforms, or institutions.", ["Python", "Data Analysis", "Research", "Statistics", "Data Visualization", "Ethics"], ["research question", "dataset analysis", "ethics notes"], "Analyze how AI career tools affect student decision-making and confidence."],
     ["human-computer-interaction", "HCI Research Intern", "Research", ["hci", "human computer interaction", "user research"], "Studies how people use technology through research methods, prototypes, and usability evaluation.", ["User Research", "Product Thinking", "Data Analysis", "Accessibility", "Communication", "Documentation"], ["usability study", "prototype findings", "research synthesis"], "Run a usability study on the Nexus onboarding and job importer."],
-    ["education-technology", "EdTech Product Intern", "Education", ["edtech", "education technology", "learning"], "Builds or evaluates learning products, student workflows, progress tracking, and academic support tools.", ["Product Thinking", "User Research", "Data Analysis", "Generative AI", "Communication", "Systems Analysis"], ["learning workflow", "student feedback", "product metrics"], "Connect LearnWise and Nexus into a learning-to-career pathway case study."],
+    ["education-technology", "EdTech Product Intern", "Education", ["edtech", "education technology", "learning"], "Builds or evaluates learning products, student workflows, progress tracking, and academic support tools.", ["Product Thinking", "User Research", "Data Analysis", "Generative AI", "Communication", "Systems Analysis"], ["learning workflow", "student feedback", "product metrics"], "Connect learning and career planning into a learning-to-career pathway case study."],
     ["learning-analytics", "Learning Analytics Intern", "Education", ["learning analytics", "student success", "education data"], "Analyzes learning behavior, student progress, intervention signals, and educational outcomes.", ["Data Analysis", "SQL", "Data Visualization", "Education Analytics", "Communication", "Research"], ["student dashboard", "intervention model", "analytics memo"], "Build a learning analytics view that maps skills progress to career readiness."],
     ["health-informatics", "Health Informatics Intern", "Healthcare", ["health informatics", "health data", "clinical data"], "Works with healthcare data, systems, privacy, reporting, and workflow improvement.", ["Data Analysis", "Database Management", "Data Privacy", "Systems Analysis", "SQL", "Communication"], ["workflow map", "privacy notes", "health data dashboard"], "Adapt Nexus privacy and data mapping ideas to a healthcare-style workflow."],
     ["public-sector-tech", "Public Sector Technology Intern", "Government", ["public sector", "government technology", "civic tech"], "Supports digital services, data systems, public-interest technology, and user-centered government workflows.", ["Systems Analysis", "Data Analysis", "Communication", "Documentation", "Accessibility", "Security"], ["civic tech case study", "requirements brief", "accessibility review"], "Write a civic-tech version of Nexus for public college career support."],
@@ -948,12 +948,12 @@ const opportunityTemplates = [
   }
 ];
 
-initApp();
+document.addEventListener("DOMContentLoaded", initApp, {once:true});
 
 async function initApp() {
   const params = new URLSearchParams(window.location.search);
   if (params.get("capture") === "1") {
-    document.body.classList.add("capture-shot");
+    if (params.get("view") !== "journey") document.body.classList.add("capture-shot");
     backendOnline = false;
     state = normalizeState(structuredClone(sampleWorkspace));
     updateSyncStatus("Local mode");
@@ -981,12 +981,9 @@ async function initApp() {
 }
 
 function getApiBase() {
-  const params = new URLSearchParams(window.location.search);
-  const explicit = params.get("api") || localStorage.getItem("nexus-ai-api-base");
-  if (explicit) return explicit.replace(/\/$/, "");
-  if (["localhost", "127.0.0.1"].includes(window.location.hostname)) return "http://127.0.0.1:8000";
-  if (window.location.hostname === "jasonbinong.github.io") return PRODUCTION_API_BASE;
-  return "";
+  // Never connect visitors to a shared snapshot or an endpoint supplied by a link.
+  if (demoMode) return "";
+  return localStorage.getItem("nexus-ai-api-base")?.replace(/\/$/, "") || "";
 }
 
 async function detectBackend() {
@@ -1110,6 +1107,7 @@ function normalizeState(raw) {
 }
 
 function saveState() {
+  if (demoMode) return;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
@@ -1591,6 +1589,7 @@ function render() {
   renderAccount();
   renderOnboarding();
   renderCaseStudy();
+  window.renderStudio?.();
 }
 
 function renderProfile() {
@@ -1665,7 +1664,7 @@ function renderCaseStudy() {
     actionItem("Add authentication", "Use Clerk or Firebase so each student owns a private workspace.", "Phase 1", "Next"),
     actionItem("Move storage to PostgreSQL", "Use persistent relational storage for real users, reporting, and cohort analytics.", "Phase 1", "Next"),
     actionItem("Add true AI feedback", "Connect resume review, interview practice, and roadmap generation to an LLM API.", "Phase 2", "Later"),
-    actionItem("Pilot with UMBC students", "Collect feedback from classmates and career advisors before scaling.", "Phase 3", "Later")
+    actionItem("Pilot with students", "Collect feedback from classmates and career advisors before scaling.", "Phase 3", "Later")
   ].map((item, index) => `
     <div class="action-card priority-${index + 1}">
       <div class="action-card-top">
@@ -1818,7 +1817,7 @@ function renderExplore() {
     </article>
   `).join("") || emptyState("No paths match that search.");
 
-  currentRecommendations = getRecommendedOpportunities(filteredPaths);
+  currentRecommendations = demoMode ? getRecommendedOpportunities(filteredPaths) : [];
   const opportunityCards = currentRecommendations.map((item, index) => `
     <div class="opportunity-card">
       <div class="role-card-top">
@@ -1834,7 +1833,7 @@ function renderExplore() {
       <button class="primary-button full-width" type="button" onclick="saveOpportunity(${index})">Save Opportunity</button>
     </div>
   `).join("");
-  els.opportunityList.innerHTML = opportunityCards || emptyState("Save a target role or add skills to unlock recommendations.");
+  els.opportunityList.innerHTML = opportunityCards || emptyState("Open live search above to check current employer listings.");
 
   const bestPath = filteredPaths[0] || careerPaths.map(path => ({ ...path, fit: calculatePathFit(path) })).sort((a, b) => b.fit.score - a.fit.score)[0];
   els.pathBuilder.innerHTML = bestPath ? [
@@ -1891,6 +1890,7 @@ function getRecommendedOpportunities(paths) {
 }
 
 function getExpandedJobBoard() {
+  if (!demoMode) return [];
   const today = new Date();
   return careerPaths.map((path, index) => {
     const deadline = new Date(today);
@@ -2060,7 +2060,7 @@ function generateOpportunityStrategy() {
     {
       title: "Fellowship angle",
       body: fellowships.length
-        ? `${fellowships.length} fellowship${fellowships.length === 1 ? "" : "s"} tracked. Use Nexus, CareerLens, and LearnWise as proof of independent building.`
+        ? `${fellowships.length} fellowship${fellowships.length === 1 ? "" : "s"} tracked. Use a project you built as proof of independent building.`
         : "Add fellowships separately from internships because they often reward project story, initiative, and mission fit."
     },
     {
@@ -2201,7 +2201,7 @@ function renderApplicationDetail() {
     ["Tailor resume", `Add keywords: ${match.missing.slice(0, 4).join(", ") || "your resume already covers the strongest terms"}.`],
     ["Prepare proof", strongestProjectLine()],
     ["Follow up", statusAdvice],
-    ["Interview prep", `Prepare a 90-second story connecting Nexus, CareerLens, or LearnWise to ${selected.role}.`]
+    ["Interview prep", `Prepare a 90-second story connecting your experience to ${selected.role}.`]
   ];
   els.applicationDetailLabel.textContent = `${selected.company} - ${selected.role}`;
   els.applicationDetail.innerHTML = `
@@ -2514,12 +2514,12 @@ function analyzeJobDescription() {
 
 function buildResumeEditsForJob(role, company, score, keywords) {
   const strongestProject = state.projects.find(project => project.link && project.impact) || state.projects[0];
-  const projectName = strongestProject?.name || "Nexus AI";
-  const stack = strongestProject?.stack || "JavaScript, FastAPI, SQLite";
+  const projectName = strongestProject?.name || "your project";
+  const stack = strongestProject?.stack || "[tools you used]";
   const firstMissing = score.missing[0] || keywords[0] || "role-specific requirements";
   const secondMissing = score.missing[1] || keywords[1] || "measurable outcomes";
   return [
-    `Rewrite one project bullet as: Built ${projectName} using ${stack} to support ${role} workflows for students and connect profile, application, skill, and resume data into next-step guidance.`,
+    `Rewrite one project bullet as: Built ${projectName} using ${stack} to [task], resulting in [verified outcome].`,
     `Add a keyword proof line for ${firstMissing}: show the project, course, certification, or work example that proves it.`,
     `Add one measurable result tied to ${secondMissing}, such as roles analyzed, workflows tracked, pages deployed, users supported, or quality checks completed.`
   ];
@@ -2634,7 +2634,7 @@ function generateChatResponse(message) {
     return "Use action + tool + result. Example: Built Nexus AI using JavaScript, FastAPI, and SQLite to centralize career workflows and generate role-aware next steps.";
   }
   if (lower.includes("interview")) {
-    return `Practice a 90-second walkthrough of ${state.projects[0]?.name || "Nexus AI"}: problem, users, technical choices, tradeoffs, result, and next improvement.`;
+    return `Practice a 90-second walkthrough of ${state.projects[0]?.name || "your project"}: problem, users, technical choices, tradeoffs, result, and next improvement.`;
   }
   return `Based on your workspace, the strongest move is to build proof for ${fit.gaps[0]?.name || "your target role"}, keep applications moving, and connect your best project to the role you want.`;
 }
@@ -2823,14 +2823,14 @@ function generateLocalAiResponse(payload) {
     ],
     cover_letter: [
       ["Opening angle", `I am interested in ${appLabel} because it connects to my work building AI-assisted student career and learning systems.`],
-      ["Evidence paragraph", strongestProject ? `Use ${strongestProject.name} as the main story and explain the problem, technical stack, and outcome.` : "Use Nexus AI as the main story and explain the career workflow problem it solves."],
+      ["Evidence paragraph", strongestProject ? `Use ${strongestProject.name} as the main story and explain the problem, technical stack, and outcome.` : "Choose a project you completed and describe the problem it solved."],
       ["Close", "End by naming the specific team need you can support: clean software, data workflows, AI evaluation, or student/user-focused product thinking."]
     ],
     interview_prep: [
-      ["Tell me about yourself", `Frame yourself as an Information Systems student building AI, data, and software tools for student decision-making, with ${role} as your current direction.`],
-      ["Project walkthrough", strongestProject ? `Practice explaining ${strongestProject.name}: problem, users, architecture, tradeoffs, result, and what you would improve next.` : "Prepare a Nexus AI walkthrough: problem, users, frontend, backend, data model, AI tools, and next version."],
+      ["Tell me about yourself", `Describe your background and one relevant experience, with ${role} as your current direction.`],
+      ["Project walkthrough", strongestProject ? `Practice explaining ${strongestProject.name}: problem, users, architecture, tradeoffs, result, and what you would improve next.` : "Choose one project and explain your contribution and the result."],
       ["Technical questions", `Expect questions about ${missingSkill}, API design, data validation, deployment, and how you test product quality.`],
-      ["Behavioral question", "Prepare a STAR story about improving Nexus after feedback instead of defending the first version."]
+      ["Behavioral question", "Prepare a STAR story about applying feedback to a project instead of defending the first version."]
     ],
     role_fit: [
       ["Why you match", `Your strongest match signals are ${fit.matched.map(item => item.name).slice(0, 4).join(", ") || "your deployed projects and AI/data experience"}.`],
@@ -2840,12 +2840,12 @@ function generateLocalAiResponse(payload) {
     roadmap: buildRoleRoadmapSections(role, fit, strongestProject),
     weekly_plan: generateWeeklyPlan().map((item, index) => [`Priority ${index + 1}: ${item.action}`, `${item.reason} Time: ${item.time}. Due: ${item.due}.`]),
     networking_message: [
-      ["Message draft", `Hi, I'm Jason, an Information Systems student at UMBC interested in ${role}. I've been building Nexus AI, CareerLens, and LearnWise to explore how AI and data can improve student career decisions. I'd appreciate any advice on what skills or project proof matter most for ${appLabel}.`],
+      ["Message draft", `Hi, ${snapshot.profile.displayName ? `I'm ${snapshot.profile.displayName}. ` : ''}I'm interested in ${role}. I'd appreciate any advice on what skills or project proof matter most for ${appLabel}.`],
       ["Follow-up angle", "Keep it short, mention one specific project, ask one clear question, and do not ask for a job in the first message."]
     ],
     follow_up: [
       ["Subject line", `Following up on ${appLabel}`],
-      ["Message draft", `Hi, I wanted to follow up on my application for ${appLabel}. Since applying, I have continued strengthening my project proof through Nexus AI and related AI/data tools, and I would be glad to share more context on how my experience matches the role.`],
+      ["Message draft", `Hi, I wanted to follow up on my application for ${appLabel}. I would be glad to share more context on how my experience matches the role.`],
       ["Timing", "Send this 5-7 business days after applying unless the posting gives a different timeline."]
     ],
     opportunity_strategy: generateOpportunityStrategy().map(card => [card.title, card.body])
@@ -2871,7 +2871,7 @@ function buildRoleRoadmapSections(role, fit, strongestProject) {
     ["Project proof to build", proof.join(", ")],
     ["Resume keywords", [...new Set([role, ...skills.slice(0, 5), "GitHub", "deployed project"])].join(", ")],
     ["First weekly move", fit.gaps[0]?.action || `Document ${strongestProject?.name || "your strongest project"} with a clearer problem, stack, result, and next improvement.`],
-    ["Interview prep", `Prepare a 90-second story about ${strongestProject?.name || "Nexus AI"} and one example showing ${firstGap}.`]
+    ["Interview prep", `Prepare a 90-second story about ${strongestProject?.name || "your project"} and one example showing ${firstGap}.`]
   ];
 }
 
@@ -2997,6 +2997,11 @@ function normalizeSkill(value) {
 
 function getSkillGapAction(skill) {
   const actions = {
+    "Excel": "Create a pivot table from a small dataset. Reconcile the totals and explain one finding.",
+    "Pivot tables": "Group sales by month and region, then check the grand total against the raw rows.",
+    "Python": "Clean a CSV, report missing values and test the output with a small example.",
+    "ETL": "Load a CSV into SQLite and document how you handled invalid rows.",
+    "Tableau": "Build a dashboard with two filters and explain the decision it supports.",
     "SQL": "Add a project with joins, grouped metrics, and a short insight summary.",
     "Power BI": "Build one dashboard and include screenshots plus the business question it answers.",
     "Data Analysis": "Show a dataset, the cleaning steps, and the decision your analysis supports.",
@@ -3008,7 +3013,7 @@ function getSkillGapAction(skill) {
     "Testing": "Add a QA checklist or bug report table for one project.",
     "Cloud Computing": "Document deployment choices and compare GitHub Pages, Vercel, Render, and OCI."
   };
-  return actions[skill] || "Add public proof through a project, certification, coursework artifact, or case study.";
+  return actions[skill] || `Use ${skill} to complete one task. Save the result and write two sentences explaining your approach.`;
 }
 
 function renderSkillGapCards(gaps, matched) {
@@ -3354,7 +3359,7 @@ function analyzeResumeText(rawResume) {
   const hasPhone = /(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/.test(raw);
   const hasLinkedIn = /linkedin\.com\/in\//i.test(raw);
   const hasGithub = /github\.com\//i.test(raw);
-  const hasPortfolio = /(https?:\/\/|jasonbinong\.github\.io|portfolio)/i.test(raw);
+  const hasPortfolio = /(https?:\/\/|github\.io|portfolio)/i.test(raw);
   const hasMetric = /(\d+%|\d+\+|\$\d+|\d+\s?(users|projects|applications|workflows|hours|roles|records|students|weeks|endpoints)|\/100)/i.test(raw);
   const sectionHits = sections.filter(section => text.includes(section));
   const toolHits = tools.filter(tool => text.includes(tool));
@@ -3677,15 +3682,8 @@ async function importSnapshotData(snapshot, filename) {
   }
 }
 
-async function loadSampleWorkspace() {
-  const confirmed = window.confirm("Load the starter workspace? This replaces the current workspace. New users otherwise start blank.");
-  if (!confirmed) return;
-
-  await importSnapshotData(structuredClone(sampleWorkspace), "starter-workspace");
-  currentView = "dashboard";
-  document.querySelector("#matchForm").reset();
-  switchView("dashboard");
-  updateSyncStatus(backendOnline ? "Starter workspace loaded to API" : "Starter workspace loaded locally");
+function loadSampleWorkspace() {
+  window.open("?capture=1&view=journey", "_blank", "noopener");
 }
 
 function switchView(view) {
@@ -3719,6 +3717,7 @@ function switchView(view) {
   els.views.forEach(section => section.classList.toggle("active", section.id === `${view}View`));
   els.viewTitle.textContent = titles[view];
   window.focusNav?.(view);
+  window.renderStudio?.();
   if(view==="journey") window.showJourney?.();
   window.scrollTo(0,0);
 }

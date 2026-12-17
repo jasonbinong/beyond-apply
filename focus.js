@@ -10,11 +10,11 @@ const groups=[
 window.focusNav=view=>{
  const group=groups.find(g=>g.some(([k])=>k===view))||groups[0]
  document.querySelectorAll('#mainNav button').forEach(b=>b.classList.toggle('active',b.dataset.view===group[0][0]))
- $('sectionNav').replaceChildren(...group.map(([k,name])=>{
+ $('sectionNav').replaceChildren(...group.filter(([key])=>key!=="jobBoard"||demoMode).map(([k,name])=>{
  const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',k===view)
  b.onclick=()=>switchView(k);return b
  }))
- $('viewTitle').hidden=['focus','journey'].includes(view)
+ $('viewTitle').hidden=['focus','journey','profile','goals','applications','explore'].includes(view)
  $('sectionNav').hidden=view==='journey'
 }
 window.focusNav(currentView)
@@ -55,6 +55,7 @@ function compare(){
  if(!skills.length){msg.textContent='No recognized skills. Include specific tools or methods from the posting.';return}
  const gaps=skills.filter(x=>!x.proof),hits=skills.filter(x=>x.proof)
  report.hidden=false
+ window.simulateCoverage(report,hits,gaps)
  part(report,'h3',hits.length+' of '+skills.length+' skill terms found in your resume')
  part(report,'p','Keyword matches only. Check the evidence yourself, especially for optional requirements and experience levels.')
  const action=part(report,'article','')

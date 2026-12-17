@@ -1,6 +1,6 @@
 # Nexus AI Deployment Guide
 
-The public frontend is already deployable through GitHub Pages. The backend can be deployed separately, then connected to the frontend with the `api` query parameter.
+The frontend runs in local browser mode by default. API URLs in query parameters are ignored.
 
 ## Current Deployment Model
 
@@ -16,12 +16,6 @@ Current live backend:
 
 ```text
 https://nexus-ai-api-upkl.onrender.com
-```
-
-Current full-stack frontend:
-
-```text
-https://jasonbinong.github.io/Nexus-AI/?api=https://nexus-ai-api-upkl.onrender.com
 ```
 
 ## Deploy Backend On Render
@@ -61,19 +55,9 @@ Note: Render free web services do not support persistent disks. The free deploym
 
 ## Connect Frontend To Backend
 
-Open the GitHub Pages frontend with:
+For local development only, serve the frontend on http://127.0.0.1:8070. Export your workspace first. The API loads its own snapshot and has no per-user isolation. Use test data only.
 
-```text
-https://jasonbinong.github.io/Nexus-AI/?api=https://YOUR-RENDER-SERVICE.onrender.com
-```
-
-If the backend is reachable, Nexus AI will show:
-
-```text
-API connected
-```
-
-If the backend is not reachable, the app safely falls back to local browser storage.
+In the developer console on that local origin, run `localStorage.setItem("nexus-ai-api-base", "http://127.0.0.1:8000")` and reload. To return to browser storage, run `localStorage.removeItem("nexus-ai-api-base")` and reload. Demo sessions always bypass the API.
 
 ## Deploy Backend On Railway
 

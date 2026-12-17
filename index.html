@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=taxonomy-1">
-<link rel="stylesheet" href="focus.css"><link rel="stylesheet" href="journey.css"></head>
+<link rel="stylesheet" href="focus.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="studio.css"></head>
 <body>
   <main class="app-shell">
     <aside class="sidebar" aria-label="Nexus AI navigation">
@@ -21,7 +21,7 @@
       </div>
 
       <nav id="mainNav" aria-label="Main"><button class="nav-item" data-view="journey">Home</button><button class="nav-item" data-view="explore">Explore</button><button class="nav-item" data-view="applications">Applications</button><button class="nav-item" data-view="goals">Growth</button><button class="nav-item" data-view="profile">Profile</button></nav>
-    <div id="quick"><button id="newApp">＋ Add application</button><button id="initials" aria-label="Open profile">Me</button></div></aside>
+    <div id="quick"><button id="quickMatch">Role match</button><button id="newApp">＋ Add application</button><button id="initials" aria-label="Open profile">Me</button></div></aside>
 
     <section class="workspace">
       <nav id="sectionNav" aria-label="Section"></nav><h2 id="viewTitle" hidden>Home</h2>
@@ -222,7 +222,7 @@
               <option>Follow-up needed</option>
               <option>Deadline approaching</option>
             </select>
-            <input name="deadline" type="date" required>
+            <input name="deadline" type="date" aria-label="Deadline (optional)">
             <input name="link" placeholder="Posting link">
             <input name="notes" placeholder="Notes / next action">
             <button class="primary-button" type="submit">Add</button>
@@ -274,8 +274,8 @@
         <section class="dashboard-grid">
           <article class="panel">
             <div class="panel-heading">
-              <h3>Recommended Opportunities</h3>
-              <span>Save directly to applications</span>
+              <h3>Opportunity examples</h3>
+              <span>Demo only</span>
             </div>
             <div class="opportunity-list" id="opportunityList"></div>
           </article>
@@ -290,7 +290,7 @@
         </section>
       </section>
 
-      <section class="view" id="jobBoardView">
+      <section class="view" id="jobBoardView"><p>Demo templates only. Dates and positions are illustrative.</p>
         <section class="market-hero">
           <div>
             <p class="eyebrow">Saved job board</p>
@@ -677,7 +677,7 @@
       <section class="view" id="accountView"><div class="header-actions">
           <span class="sync-pill" id="syncStatus">Local mode</span>
           <button class="secondary-button" id="clearButton" type="button">New Workspace</button>
-          <button class="secondary-button" id="sampleButton" type="button">Sample Workspace</button>
+          <button class="secondary-button" id="sampleButton" type="button">Open demo ↗</button>
           <button class="secondary-button" id="importButton" type="button">Import Snapshot</button>
           <button class="primary-button" id="exportButton" type="button">Export Snapshot</button>
           <input id="importFile" type="file" accept="application/json" hidden>
@@ -718,7 +718,7 @@
       <section class="view" id="goalsView">
         <article class="panel">
           <div class="panel-heading">
-            <h3>Semester Career Goals</h3>
+            <h3>Your goals</h3>
             <span>Track progress weekly</span>
           </div>
           <form class="entry-form" id="goalForm">
@@ -856,6 +856,6 @@
   </dialog>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="app.js?v=focus1"></script><script src="focus.js"></script>
-<script src="journey.js"></script></body>
+    <script src="app.js?v=studio2"></script><script src="focus.js?v=studio2"></script>
+<script src="journey.js"></script><script src="studio.js"></script></body>
 </html>
