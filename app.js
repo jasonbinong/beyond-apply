@@ -1557,6 +1557,7 @@ async function clearWorkspace() {
     }
     currentView = "dashboard";
     document.querySelector("#matchForm").reset();
+    window.resetPractice?.();
     switchView("dashboard");
     render();
   } catch (error) {
@@ -2334,12 +2335,13 @@ function renderNetworking() {
 }
 
 function renderInterviews() {
-  els.interviewsList.innerHTML = state.interviews.map(item => `
+  els.interviewsList.innerHTML = state.interviews.map((item,i) => `
     <div class="data-card">
       <h4>${escapeHtml(item.role)}</h4>
       <p>${escapeHtml(item.company)} | ${escapeHtml(item.type)} | ${formatDate(item.date)}</p>
-      <p>${escapeHtml(item.notes || generateInterviewPrompt(item))}</p>
+      ${item.notes ? `<p>${escapeHtml(item.notes)}</p>` : ""}
       <p>${escapeHtml(generateInterviewPrompt(item))}</p>
+      <button type="button" class="primary-button" data-practice="${i}">Practice this interview</button>
       ${rowActions("interviews", item.id)}
     </div>
   `).join("") || emptyState("Add upcoming interviews or practice sessions.");
@@ -3676,6 +3678,7 @@ async function importSnapshotData(snapshot, filename) {
       saveState();
     }
     document.getElementById('matchForm').reset();
+    window.resetPractice?.();
     render();
   } catch (error) {
     showError(error);

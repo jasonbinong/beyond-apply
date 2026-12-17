@@ -14,7 +14,7 @@ window.focusNav=view=>{
  const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',k===view)
  b.onclick=()=>switchView(k);return b
  }))
- $('viewTitle').hidden=['focus','journey','profile','goals','applications','explore'].includes(view)
+ $('viewTitle').hidden=['focus','journey','profile','goals','applications','explore','interviews'].includes(view)
  $('sectionNav').hidden=view==='journey'
 }
 window.focusNav(currentView)

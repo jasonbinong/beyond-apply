@@ -58,7 +58,7 @@ window.showJourney=()=>{
  <article class="jmatch"><div class="jline"><h3>Role match</h3>✦</div>
  ${match?`<p>Latest comparison in this tab</p><strong>${match.count} of ${match.total}</strong> terms found<progress max="${match.total}" value="${match.count}"></progress><p>${e(match.skill)} ${match.found?'appears in':'is missing from'} your resume.</p>`:'<p>Find out which skills a job asks for and see where your resume mentions them.</p>'}
  <button data-page="focus">${match?'View comparison':'Compare a job'} →</button></article></div>
- <div class="jlinks"><button data-page="dashboard">Career overview →</button><button data-page="aiTools">AI coach →</button><button data-page="account">Workspace settings →</button></div>`
+ <div class="jlinks"><button data-page="interviews">Practice an interview →</button><button data-page="dashboard">Career overview →</button><button data-page="aiTools">AI coach →</button><button data-page="account">Workspace settings →</button></div>`
  tracker()
  by('startMission').onclick=()=>{go(page,match&&page==='focus'?'reportMatch':null);if(goal)openEdit('goals',goal.id)}
  by('nextMission').onclick=()=>{pick=(pick+1)%tasks.length;showJourney()}

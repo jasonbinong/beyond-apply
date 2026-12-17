@@ -84,7 +84,7 @@ function pipeline(){
  board.innerHTML='<h2>Your applications</h2><section class="numbers">'+metric('Tracked',apps.length)+metric('Submitted¹',submitted)+metric('Interviewing',counts[2])+metric('Offers',counts[3])+'</section><p>¹ Applied, interviewing, offer and rejected. Bars show shares of all tracked roles by current status.</p>'+
  '<p>Drag cards or use the status menu. '+btn('Add application','add')+btn('Search roles','go:explore')+'</p><div class="lanes">'+
  statuses.map((s,i)=>i>2&&!counts[i]?'':'<section data-lane="'+i+'"><h3>'+s+' · '+counts[i]+'</h3>'+
- (apps.map((a,j)=>a.status!==s?'':'<article draggable="true" data-index="'+j+'"><small>'+e(a.company)+'</small><h4>'+e(a.role)+'</h4><p>'+e(formatDate(a.deadline))+'</p><select aria-label="Status for '+e(a.company+' '+a.role)+'">'+statuses.map((v,k)=>'<option value="'+k+'" '+(i===k?'selected':'')+'>'+v+'</option>').join('')+'</select>'+btn('Edit','edit:'+j)+'</article>').join('')||'<p>No roles yet</p>')+'</section>').join('')+'</div>'
+ (apps.map((a,j)=>a.status!==s?'':'<article draggable="true" data-index="'+j+'"><small>'+e(a.company)+'</small><h4>'+e(a.role)+'</h4><p>'+e(formatDate(a.deadline))+'</p><select aria-label="Status for '+e(a.company+' '+a.role)+'">'+statuses.map((v,k)=>'<option value="'+k+'" '+(i===k?'selected':'')+'>'+v+'</option>').join('')+'</select>'+btn('Practice','practice:'+j)+btn('Edit','edit:'+j)+'</article>').join('')||'<p>No roles yet</p>')+'</section>').join('')+'</div>'
 }
 async function move(app,status){
  if(!app||!status||status===app.status)return
@@ -176,6 +176,7 @@ document.addEventListener('click',async ev=>{
  try{
  if(act==='go')switchView(arg)
  if(act==='add')$('newApp').click()
+ if(act==='practice')startPractice('applications',arg)
  if(act==='edit')openEdit('applications',state.applications[arg].id)
  if(act==='draft')draft()
  if(act==='pick'){selection=+arg;drawFeed();if(innerWidth<800)feed.querySelector('.lilac').scrollIntoView()}
@@ -184,6 +185,7 @@ document.addEventListener('click',async ev=>{
  }catch(error){showError(error)}finally{b.disabled=false}
 })
 window.renderStudio=()=>{
+ if(currentView==='interviews')window.renderPractice?.()
  if(currentView==='applications')pipeline()
  if(currentView==='goals')roadmap()
  if(currentView==='profile')identity()
