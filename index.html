@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=taxonomy-1">
-</head>
+<link rel="stylesheet" href="focus.css"></head>
 <body>
   <main class="app-shell">
     <aside class="sidebar" aria-label="Nexus AI navigation">
@@ -16,83 +16,28 @@
         <div class="brand-mark">NX</div>
         <div>
           <h1>Nexus AI</h1>
-          <p>Career command center for college students</p>
+          <p>Career workspace</p>
         </div>
       </div>
 
-      <nav class="nav-list grouped-nav" aria-label="Workspace sections">
-        <button class="nav-item active" type="button" data-view="dashboard" data-nav-root="dashboard">Dashboard</button>
-
-        <details class="nav-group" data-nav-group="explore">
-          <summary>Explore</summary>
-          <div class="nav-menu">
-            <button class="nav-item" type="button" data-view="explore" data-nav-root="explore">Explore Roles</button>
-            <button class="nav-item" type="button" data-view="jobBoard" data-nav-root="explore">Job Board</button>
-            <button class="nav-item" type="button" data-view="opportunities" data-nav-root="explore">Opportunities</button>
-          </div>
-        </details>
-
-        <details class="nav-group" data-nav-group="pipeline">
-          <summary>Pipeline</summary>
-          <div class="nav-menu">
-            <button class="nav-item" type="button" data-view="applications" data-nav-root="pipeline">Applications</button>
-            <button class="nav-item" type="button" data-view="networking" data-nav-root="pipeline">Networking</button>
-            <button class="nav-item" type="button" data-view="interviews" data-nav-root="pipeline">Interviews</button>
-            <button class="nav-item" type="button" data-view="goals" data-nav-root="pipeline">Goals</button>
-          </div>
-        </details>
-
-        <details class="nav-group" data-nav-group="proof">
-          <summary>Proof</summary>
-          <div class="nav-menu">
-            <button class="nav-item" type="button" data-view="projects" data-nav-root="proof">Projects</button>
-            <button class="nav-item" type="button" data-view="certifications" data-nav-root="proof">Certifications</button>
-            <button class="nav-item" type="button" data-view="skills" data-nav-root="proof">Skills Lab</button>
-            <button class="nav-item" type="button" data-view="resume" data-nav-root="proof">Resume</button>
-          </div>
-        </details>
-
-        <details class="nav-group" data-nav-group="ai">
-          <summary>AI Coach</summary>
-          <div class="nav-menu">
-            <button class="nav-item" type="button" data-view="aiTools" data-nav-root="ai">AI Tools</button>
-            <button class="nav-item" type="button" data-view="resume" data-nav-root="ai">Resume Review</button>
-            <button class="nav-item" type="button" data-view="applications" data-nav-root="ai">Role Match</button>
-          </div>
-        </details>
-
-        <button class="nav-item" type="button" data-view="profile" data-nav-root="profile">Profile</button>
-        <button class="nav-item" type="button" data-view="account" data-nav-root="account">Account</button>
-
-        <details class="nav-group" data-nav-group="more">
-          <summary>More</summary>
-          <div class="nav-menu">
-            <button class="nav-item" type="button" data-view="onboarding" data-nav-root="more">Onboarding</button>
-            <button class="nav-item" type="button" data-view="caseStudy" data-nav-root="more">Case Study</button>
-          </div>
-        </details>
-      </nav>
+      <nav id="mainNav" aria-label="Main"><button class="nav-item" data-view="focus">Home</button><button class="nav-item" data-view="explore">Explore</button><button class="nav-item" data-view="applications">Applications</button><button class="nav-item" data-view="goals">Growth</button><button class="nav-item" data-view="profile">Profile</button></nav>
     </aside>
 
     <section class="workspace">
-      <header class="workspace-header">
-        <div>
-          <p class="eyebrow">Career intelligence workspace</p>
-          <h2 id="viewTitle">Nexus AI</h2>
-          <p class="header-copy">Find roles, track applications, build proof, and turn career prep into a weekly plan.</p>
-          <p class="privacy-note">Blank by default. Import real roles and build your pipeline.</p>
-        </div>
-        <div class="header-actions">
-          <span class="sync-pill" id="syncStatus">Local mode</span>
-          <button class="secondary-button" id="clearButton" type="button">New Workspace</button>
-          <button class="secondary-button" id="sampleButton" type="button">Sample Workspace</button>
-          <button class="secondary-button" id="importButton" type="button">Import Snapshot</button>
-          <button class="primary-button" id="exportButton" type="button">Export Snapshot</button>
-          <input id="importFile" type="file" accept="application/json" hidden>
-        </div>
-      </header>
-
-      <section class="view active" id="dashboardView">
+      <nav id="sectionNav" aria-label="Section"></nav><h2 id="viewTitle" hidden>Home</h2>
+<section class="view active" id="focusView">
+<div class="intro"><div><small>ROLE MATCH &nbsp; / &nbsp; NEXUS AI</small><h2>What does your resume prove?</h2><p>Compare one job with your experience. Find the evidence, then choose a next step.</p></div><button id="tryMatch">Try an example ↗</button></div>
+<form id="matchForm"><div class="pair">
+<div><div class="cap"><label for="cv">01 &nbsp; Your resume</label><button type="button" id="loadCv">Use saved resume</button></div>
+<textarea required id="cv" maxlength="60000" placeholder="Paste your resume or load a PDF below."></textarea>
+<input type="file" id="cvPdf" accept=".pdf,application/pdf" aria-label="Upload resume PDF"></div>
+<div><div class="cap"><label for="posting">02 &nbsp; Job description</label></div>
+<textarea required id="posting" maxlength="60000" placeholder="Paste the role’s responsibilities and qualifications here."></textarea>
+<small>Include required and preferred skills.</small></div></div>
+<div class="matchFoot"><small>Matching runs in this tab. These drafts aren’t saved.</small><button type="reset">Clear</button><button class="run">Compare skills →</button></div></form>
+<p id="matchMessage" role="status"></p><div id="reportMatch" hidden></div>
+</section>
+<section class="view" id="dashboardView">
         <section class="hero-card">
           <div>
             <p class="eyebrow">Career readiness</p>
@@ -728,7 +673,15 @@
         </div>
       </section>
 
-      <section class="view" id="accountView">
+      <section class="view" id="accountView"><div class="header-actions">
+          <span class="sync-pill" id="syncStatus">Local mode</span>
+          <button class="secondary-button" id="clearButton" type="button">New Workspace</button>
+          <button class="secondary-button" id="sampleButton" type="button">Sample Workspace</button>
+          <button class="secondary-button" id="importButton" type="button">Import Snapshot</button>
+          <button class="primary-button" id="exportButton" type="button">Export Snapshot</button>
+          <input id="importFile" type="file" accept="application/json" hidden>
+        </div>
+
         <div class="dashboard-grid">
           <article class="panel">
             <div class="panel-heading">
@@ -902,6 +855,6 @@
   </dialog>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="app.js?v=nexus-product-pass-1"></script>
+    <script src="app.js?v=focus1"></script><script src="focus.js"></script>
 </body>
 </html>

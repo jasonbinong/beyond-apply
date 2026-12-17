@@ -366,7 +366,7 @@ const schemas = {
 };
 
 let state = loadState();
-let currentView = "dashboard";
+let currentView = "focus";
 let editing = null;
 let backendOnline = false;
 let currentRecommendations = [];
@@ -975,8 +975,6 @@ async function initApp() {
   }
   if (params.get("view") && document.querySelector(`#${params.get("view")}View`)) {
     currentView = params.get("view");
-  } else if (isWorkspaceEmpty(state)) {
-    currentView = "onboarding";
   }
   render();
   switchView(currentView);
@@ -1236,8 +1234,8 @@ async function saveOnboarding(event) {
       state.onboarding = { primaryGoal: data.get("primaryGoal") || "Land an internship" };
     }
     saveState();
-    currentView = "dashboard";
-    switchView("dashboard");
+
+    switchView("focus");
     render();
   } catch (error) {
     showError(error);
@@ -1438,7 +1436,7 @@ async function extractPdfText(file) {
   if (!window.pdfjsLib) throw new Error("PDF.js is not loaded");
   window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
   const buffer = await file.arrayBuffer();
-  const pdf = await window.pdfjsLib.getDocument({ data: buffer }).promise;
+  const pdf = await window.pdfjsLib.getDocument({ data: buffer, isEvalSupported: false }).promise;
   const pages = [];
   for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
     const page = await pdf.getPage(pageNumber);
@@ -1452,7 +1450,7 @@ async function renderPdfPages(file) {
   if (!window.pdfjsLib) throw new Error("PDF.js is not loaded");
   window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
   const buffer = await file.arrayBuffer();
-  const pdf = await window.pdfjsLib.getDocument({ data: buffer }).promise;
+  const pdf = await window.pdfjsLib.getDocument({ data: buffer, isEvalSupported: false }).promise;
   const rendered = [];
   const maxPages = Math.min(pdf.numPages, 2);
   for (let pageNumber = 1; pageNumber <= maxPages; pageNumber += 1) {
@@ -1560,6 +1558,7 @@ async function clearWorkspace() {
       saveState();
     }
     currentView = "dashboard";
+    document.querySelector("#matchForm").reset();
     switchView("dashboard");
     render();
   } catch (error) {
@@ -3670,6 +3669,7 @@ async function importSnapshotData(snapshot, filename) {
       addActivity(`Imported snapshot: ${filename}`);
       saveState();
     }
+    document.getElementById('matchForm').reset();
     render();
   } catch (error) {
     showError(error);
@@ -3682,13 +3682,15 @@ async function loadSampleWorkspace() {
 
   await importSnapshotData(structuredClone(sampleWorkspace), "starter-workspace");
   currentView = "dashboard";
+  document.querySelector("#matchForm").reset();
   switchView("dashboard");
   updateSyncStatus(backendOnline ? "Starter workspace loaded to API" : "Starter workspace loaded locally");
 }
 
 function switchView(view) {
   const titles = {
-    dashboard: "Find Roles. Track Progress. Move Next.",
+    focus: "Home",
+    dashboard: "Career overview",
     explore: "Explore Roles",
     jobBoard: "Job Board",
     opportunities: "Opportunities",
@@ -3715,6 +3717,7 @@ function switchView(view) {
   });
   els.views.forEach(section => section.classList.toggle("active", section.id === `${view}View`));
   els.viewTitle.textContent = titles[view];
+  window.focusNav?.(view);
 }
 
 function addActivity(message) {

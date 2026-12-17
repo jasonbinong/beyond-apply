@@ -1,0 +1,32 @@
+#mainNav,#sectionNav,.cap,.matchFoot,.intro{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#mainNav .nav-item,#sectionNav button,#focusView button{width:auto;min-height:38px;padding:10px 15px;border:1px solid transparent;border-radius:10px;background:transparent;color:#425471;font:600 14px Inter,Arial;cursor:pointer}
+#mainNav .nav-item.active,#focusView .run,#reportMatch button{background:#174dda;color:white}
+#mainNav .nav-item:hover,#sectionNav button:hover,#focusView button:hover{box-shadow:0 0 0 2px #84acf7}
+#sectionNav button[aria-pressed=true]{color:#1246c8;background:#e3ecff}
+#sectionNav{gap:3px}
+#viewTitle[hidden],#focusView [hidden]{display:none!important}
+#focusView.active{display:block;min-width:0}
+#focusView .intro{background:radial-gradient(ellipse at 85% 150%,#285adb,transparent 58%),#101f41;color:white;padding:clamp(24px,4vw,58px);border-radius:22px;justify-content:space-between}
+#focusView .intro h2{color:white;font-size:clamp(27px,3.6vw,48px);letter-spacing:-.045em;line-height:1.12;margin:15px 0}
+#focusView .intro p{color:#d1def9;line-height:1.6;margin:0}
+#focusView .intro small{color:#99f4d8;font-weight:800;letter-spacing:.14em}
+#focusView #tryMatch{background:#a3f0d4;color:#0c2c36}
+#matchForm,#reportMatch{display:block;margin:18px 0;background:white;padding:clamp(16px,3vw,32px);border-radius:20px;border:1px solid #d8e0f0}
+#focusView .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+#focusView .cap{justify-content:space-between;min-height:46px}
+#focusView label{color:#17284a;font-weight:700;font-size:16px}
+#focusView #loadCv{color:#164acd;padding:5px}
+#focusView textarea{width:100%;height:190px;resize:vertical;background:#f7f9fd;border:1px solid #cbd6ec;border-radius:12px;padding:16px;line-height:1.55;margin:6px 0 12px;font-size:15px}
+#focusView small,#matchMessage{color:#51647e}
+#cvPdf{border:none;padding:0;background:none;width:100%;font-size:13px}
+.matchFoot{border-top:1px solid #dce4ef;padding-top:17px;margin-top:18px}
+.matchFoot small{margin-right:auto}
+#reportMatch{scroll-margin:18px;overflow-wrap:anywhere}
+#reportMatch h3{font-size:24px;margin:0}
+#reportMatch article{background:#edf4ff;padding:22px;border-radius:15px;margin-top:20px}
+#reportMatch select{max-width:100%;width:auto;margin:6px 12px}
+#reportMatch p,#reportMatch blockquote{line-height:1.6;color:#304461;margin:12px 0}
+#reportMatch blockquote{padding-left:16px;border-left:3px solid #2860f2}
+#reportMatch summary{cursor:pointer;padding:12px 0;font-weight:600;color:#174dda}
+#reportMatch details{border-top:1px solid #dce4ef}
+@media(max-width:760px){#focusView .pair{grid-template-columns:1fr}#mainNav,#sectionNav{gap:1px;justify-content:center}#mainNav .nav-item,#sectionNav button{font-size:12px;padding:8px 6px}#focusView textarea{height:115px}.app-shell .sidebar{position:static;display:flex;flex-direction:column;gap:10px}#focusView .intro{gap:15px}#focusView .cap{gap:2px}}
