@@ -20,6 +20,7 @@ const starterState = {
   applications: [],
   opportunities: [],
   savedRoles: [],
+  searches: [],
   jobAnalyses: [],
   chat: [],
   certifications: [],
@@ -1056,6 +1057,7 @@ function fromBackendSnapshot(snapshot) {
     account: state?.account || structuredClone(starterState.account),
     applications: snapshot.applications || [],
     opportunities: state?.opportunities || [],
+    searches: state?.searches || [],
     savedRoles: state?.savedRoles || [],
     jobAnalyses: state?.jobAnalyses || [],
     chat: state?.chat || [],
@@ -1095,6 +1097,7 @@ function normalizeState(raw) {
   next.onboarding = { ...starterState.onboarding, ...(raw.onboarding || {}) };
   next.resume = typeof raw.resume === "string" ? raw.resume : starterState.resume;
   next.activity = Array.isArray(raw.activity) ? raw.activity.slice(0, 50) : [];
+  next.searches = next.searches.filter(row=>Array.isArray(row)&&row.length===7&&row.every(v=>typeof v==="string"));
   next.savedRoles = Array.isArray(raw.savedRoles) ? raw.savedRoles : [];
   next.jobAnalyses = Array.isArray(raw.jobAnalyses) ? raw.jobAnalyses : [];
   next.chat = Array.isArray(raw.chat) ? raw.chat.slice(-20) : [];
@@ -1546,6 +1549,7 @@ async function clearWorkspace() {
       await refreshFromBackend();
       state.account = structuredClone(starterState.account);
       state.opportunities = [];
+      state.searches = [];
       state.savedRoles = [];
       state.jobAnalyses = [];
       state.chat = [];

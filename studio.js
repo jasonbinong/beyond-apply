@@ -117,10 +117,71 @@ const filters=`<div class="filterRow">
 <label>Pay information<select id="pay"><option value="">Any</option><option>Range mentioned</option></select></label>
 </div>`
 let cached,expires=0
-live.innerHTML=hero('Job catalog','Find your next role','<p>Search Greenhouse and Lever. Filters use title and posting text. Confirm eligibility and pay with the employer. Keywords and location stay in your browser.</p><form id="searchBoards"><select aria-label="Employer"><option value="">All '+companies.length+' employers</option>'+companies.map(v=>'<option value="'+e(v)+'">'+e(v)+'</option>').join('')+'</select><input type="search" placeholder="Role or company" aria-label="Keyword"><input type="search" placeholder="Location" aria-label="Location"><button>Search jobs →</button></form>'+filters+'<button id="freshJobs">Check selected employer live</button><button id="fitJobs">Use my target role</button>')+
- '<p id="feedNotice" role="status">Search by role or company. Try “intern” for internships.</p><div id="feed"></div><p>Listings from Greenhouse and Lever. Additional employers discovered through <a href="https://github.com/SimplifyJobs/Summer2027-Internships" target="_blank" rel="noopener noreferrer">Simplify and Pitt CSC</a>. Also browse <a href="https://github.com/jobright-ai/2026-Data-Analysis-Internship" target="_blank" rel="noopener noreferrer">Jobright’s data internships ↗</a>.</p>'
-let listings=[],selection=0,limit=8
+live.innerHTML=`
+ <div class="exTitle"><div><h2>Explore jobs</h2><p>Search ${companies.length.toLocaleString()} employers across Greenhouse and Lever.</p></div>
+ <button id="showSaved" aria-expanded="false">Saved searches</button></div>
+ <div id="savedList" hidden></div>
+ <section class="finder">
+ <form id="searchBoards">
+ <select aria-label="Employer"><option value="">All employers</option>${companies.map(v=>'<option>'+e(v)+'</option>').join('')}</select>
+ <input type="search" placeholder="Job title or company" aria-label="Keyword">
+ <input type="search" placeholder="City, state or remote" aria-label="Location">
+ <button>Search jobs →</button></form>
+ <div class="tools"><button id="filtersToggle" aria-expanded="false">Filters</button>
+ <button id="interns">Internships</button><button id="fitJobs">Use my target role</button>
+ <button id="freshJobs" hidden>Check live</button><button id="resetJobs">Reset</button>
+ <button id="saveSearch">＋ Save search</button></div>
+ <div id="options" hidden>${filters}<p>Filters use title and description wording. Check requirements and pay with the employer.</p></div>
+ <div id="searchMsg" role="status"></div></section>
+ <p id="feedNotice" role="status"></p><div id="feed"></div>
+ <p class="sourceNote">Employer discovery via <a href="https://github.com/SimplifyJobs/Summer2027-Internships">Simplify and Pitt CSC</a> and <a href="https://github.com/veresk06/open-ats-feed">Open ATS Feed</a>.</p>`
+const paths=document.createElement('details')
+paths.id='paths'
+paths.innerHTML='<summary>Browse career paths and skill guides</summary>'
+while(live.nextElementSibling)paths.append(live.nextElementSibling)
+live.after(paths)
+let started=false,page=0
+let listings=[],selection=0
 const form=$('searchBoards'),feed=$('feed'),notice=$('feedNotice')
+const controls=[...form.elements].slice(0,3).concat([...$('options').querySelectorAll('select')])
+const values=()=>controls.map(c=>c.value.trim())
+function updateTools(){
+ const count=values().slice(3).filter(Boolean).length
+ $('filtersToggle').textContent=count?'Filters · '+count:'Filters'
+ $('freshJobs').hidden=!controls[0].value
+ $('interns').setAttribute('aria-pressed',$('level').value==='Internship')
+ $('searchMsg').textContent=''
+}
+function toggle(button,area,open=$(area).hidden){
+ $(area).hidden=!open
+ $(button).setAttribute('aria-expanded',String(open))
+}
+$('showSaved').onclick=()=>toggle('showSaved','savedList')
+$('filtersToggle').onclick=()=>toggle('filtersToggle','options')
+function savedSearches(){
+ $('showSaved').textContent='Saved searches · '+state.searches.length
+ $('savedList').innerHTML=state.searches.map((entry,i)=>'<div>'+btn(entry.filter(Boolean).join(' · '),'restore:'+i)+btn('Remove','forget:'+i)+'</div>').join('')||'<p>Save a search to run it again with the latest catalog.</p>'
+}
+function restore(entry=[]){
+ controls.forEach((c,i)=>{c.value=entry[i]||''})
+ updateTools()
+ toggle('filtersToggle','options',entry.slice(3).some(Boolean))
+ toggle('showSaved','savedList',false)
+ search(false)
+}
+$('resetJobs').onclick=()=>restore()
+$('interns').onclick=()=>{$('level').value=$('level').value==='Internship'?'':'Internship';updateTools();search(false)}
+$('saveSearch').onclick=()=>{
+ const v=values(),msg=$('searchMsg')
+ if(!v.some(Boolean)){msg.textContent='Enter a keyword, location, employer or filter first.';return}
+ if(state.searches.some(row=>JSON.stringify(row)===JSON.stringify(v))){msg.textContent='Already saved.';return}
+ state.searches.push(v);saveState();savedSearches()
+ msg.textContent=demoMode?'Saved for this demo.':'Search saved on this browser.'
+ toggle('showSaved','savedList',true)
+}
+live.addEventListener('input',updateTools)
+live.addEventListener('change',ev=>{if(ev.target.tagName==='SELECT'){updateTools();search(false)}})
+let seq=0
 async function fetchBoard(key){
  if(key.startsWith('lever:')){
  const res=await fetch('https://api.lever.co/v0/postings/'+encodeURIComponent(key.slice(6))+'?mode=json',{credentials:'omit',signal:AbortSignal.timeout(15000)})
@@ -142,6 +203,7 @@ $('fitJobs').onclick=()=>{
 $('freshJobs').onclick=()=>search(true)
 form.onsubmit=ev=>{ev.preventDefault();search(false)}
 async function search(force){
+ started=true;updateTools();const ticket=++seq
  const [company,query,place,submit]=form.elements
  const keys=Object.keys(employers).filter(k=>!company.value||employers[k].toLowerCase()===company.value.toLowerCase())
  if(force&&!company.value){notice.textContent='Choose one employer to check its board live.';company.focus();return}
@@ -184,6 +246,7 @@ async function search(force){
    }
  }
  await Promise.all(Array.from({length:Math.min(5,keys.length)},worker))
+ if(ticket!==seq)return
  submit.disabled=$('freshJobs').disabled=$('fitJobs').disabled=false
  const failed=keys.filter((_,i)=>results[i].status==='rejected')
  const tokens=[...new Set([state.profile.targetRole,...state.skills.map(s=>s.name)].join(' ').toLowerCase().split(/[^a-z0-9+#]+/).filter(t=>t.length>=2&&!['and','the','for','in','of','to','at'].includes(t)))]
@@ -193,7 +256,7 @@ async function search(force){
  .filter(x=>{if(seen.has(x.link))return false;seen.add(x.link);return true})
  .map(x=>({...x,reasons:tokens.filter(t=>x.role.toLowerCase().split(/[^a-z0-9+#]+/).includes(t))}))
  .sort((a,b)=>b.reasons.length-a.reasons.length)
- limit=8;selection=0
+ page=0;selection=0
  notice.textContent=(failed.length===keys.length?'Could not reach the job boards. Try again later.':listings.length+' matching roles · '+dates.length+(dates.length===1?' board':' boards')+' · Oldest check '+new Date(Math.min(...dates)).toLocaleString()+(tokens.length?' · Ranked by shared title terms':''))+(failed.length?' · Unavailable: '+failed.slice(0,4).map(k=>employers[k]).join(', ')+(failed.length>4?' and '+(failed.length-4)+' more':''):'')
  if(dates.length&&Date.now()-Math.min(...dates)>86400000)notice.textContent+=' · Snapshot older than 24 hours. Verify with employer.'
  if(force)notice.textContent+=' · Details from catalog snapshot.'
@@ -201,9 +264,32 @@ async function search(force){
 }
 function drawFeed(){
  const x=listings[selection]
- if(!x){feed.replaceChildren();return}
+ if(!x){feed.innerHTML='<section class="paper"><h3>No roles to display</h3><p>Try fewer filters or search a broader location.</p>'+btn('Clear filters','resetJobs')+'</section>';return}
  const saved=state.applications.some(a=>a.link===x.link)
- feed.innerHTML='<div class="duo"><section class="paper">'+listings.slice(0,limit).map((job,i)=>'<button class="jobPick" aria-pressed="'+(i===selection)+'" data-do="pick:'+i+'">'+e(job.role)+'<span>'+e(job.company+' · '+job.location)+'</span></button>').join('')+(limit<listings.length?btn('More roles','more'):'')+'</section><section class="lilac"><small>'+e(x.company)+'</small><h3>'+e(x.role)+'</h3><p>'+e(x.location)+'</p><p>'+e([x.salary?'Pay mention · '+x.salary:'',x.sponsor,x.years?.length?'Graduation mention · '+x.years.join(', '):''].filter(Boolean).join(' / '))+'</p>'+(x.reasons?.length?'<p>Title matches your profile · '+e(x.reasons.join(', '))+'</p>':'')+'<a href="'+e(x.link)+'" target="_blank" rel="noopener noreferrer">Employer posting ↗</a><p>Check eligibility and deadlines with the employer.</p>'+btn(saved?'View tracker':'Save role',saved?'go:applications':'save')+btn('Compare resume','compare')+'<p id="jobInfo" role="status"></p></section></div>'
+ const total=Math.ceil(listings.length/10)
+ const logo=name=>'<span class="monogram" aria-hidden="true">'+e(name.slice(0,2).toUpperCase())+'</span>'
+ const org=Object.keys(employers).filter(k=>employers[k].toLowerCase()===x.company.toLowerCase()).flatMap(k=>cached?.[k]?.jobs||[])
+ const locations=new Map()
+ for(const row of org)if(row[2])locations.set(row[2],(locations.get(row[2])||0)+1)
+ const hubs=[...locations.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3)
+ const internships=org.filter(r=>/\bintern(s|ships?)?\b/i.test(r[1])).length
+ const count=org.filter(r=>r[4]).length
+ const tags=[x.salary?'Pay mention · '+x.salary:'',x.sponsor,x.years?.length?'Graduation mention · '+x.years.join(', '):''].filter(Boolean)
+ feed.innerHTML=`<div class="results"><section class="jobList">
+ ${listings.slice(page*10,page*10+10).map((job,i)=>`<button class="jobPick" aria-pressed="${page*10+i===selection}" data-do="pick:${page*10+i}">${logo(job.company)}<span><small>${e(job.company)}</small><b>${e(job.role)}</b><span>${e(job.location||'Location unspecified')}</span></span></button>`).join('')}
+ <div class="pager"><button data-do="prev" ${!page?'disabled':''}>← Back</button> ${page+1} / ${total} <button data-do="next" ${page+1>=total?'disabled':''}>Next →</button></div></section>
+ <div class="jobSide"><section class="paper"><button class="backResults" data-do="back">← Results</button>
+ <div class="byline">${logo(x.company)}<b>${e(x.company)}</b><small>${x.key.startsWith('lever:')?'Lever':'Greenhouse'}</small></div>
+ <h2>${e(x.role)}</h2><p>${e(x.location||'See employer for location')}</p>
+ ${tags.map(t=>'<p class="fact">'+e(t)+'</p>').join('')}
+ ${x.reasons?.length?'<p>Title matches your profile · '+e(x.reasons.join(', '))+'</p>':''}
+ <div class="actions"><a href="${e(x.link)}" target="_blank" rel="noopener noreferrer">View posting ↗</a>
+ ${btn(saved?'View tracker':'Save role',saved?'go:applications':'save')}${btn('Compare resume','compare')}</div>
+ <p id="jobInfo" role="status"></p></section>
+ <section class="lilac"><small>Company profile · Catalog snapshot</small><h3>${e(x.company)}</h3>
+ <div class="facts"><span><b>${org.length}</b> roles</span><span><b>${internships}</b> internships</span><span><b>${count}</b> with pay info</span></div>
+ ${hubs.map(([location,n])=>'<div class="hub"><span>'+e(location)+'</span><b>'+n+'</b></div>').join('')}
+ ${btn('All company roles →','company')}</section></div></div>`
 }
 async function saveRole(){
  const x=listings[selection]
@@ -246,8 +332,13 @@ document.addEventListener('click',async ev=>{
  if(act==='practice')startPractice('applications',arg)
  if(act==='edit')openEdit('applications',state.applications[arg].id)
  if(act==='draft')draft()
- if(act==='pick'){selection=+arg;drawFeed();if(innerWidth<800)feed.querySelector('.lilac').scrollIntoView()}
- if(act==='more'){limit+=8;drawFeed()}
+ if(act==='restore')restore(state.searches[arg])
+ if(act==='forget'){state.searches.splice(+arg,1);saveState();savedSearches()}
+ if(act==='resetJobs')restore()
+ if(act==='company'){restore([companies.find(v=>v.toLowerCase()===listings[selection].company.toLowerCase())]);live.scrollIntoView()}
+ if(act==='back')feed.querySelector('[aria-pressed=true]').focus()
+ if(act==='pick'){selection=+arg;drawFeed();if(innerWidth<=800)feed.querySelector('.jobSide').scrollIntoView();else feed.querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+ if(act==='prev'||act==='next'){page+=act==='prev'?-1:1;selection=page*10;drawFeed();notice.scrollIntoView()}
  if(act==='save'||act==='compare'){b.disabled=true;await (act==='save'?saveRole():compareRole())}
  }catch(error){showError(error)}finally{b.disabled=false}
 })
@@ -256,6 +347,6 @@ window.renderStudio=()=>{
  if(currentView==='applications')pipeline()
  if(currentView==='goals')roadmap()
  if(currentView==='profile')identity()
- if(currentView==='explore')drawFeed()
+ if(currentView==='explore'){savedSearches();if(!started)search(false);else drawFeed()}
 }
 })()
