@@ -48,3 +48,11 @@
 #feed .pager button{padding:10px}
 #feed .pager{gap:2px;font-size:12px}
 }
+
+#liveSearch .jobModes{display:flex;border-bottom:1px solid #d5dfd8;margin-top:12px}
+#liveSearch .jobModes button{margin:0;background:transparent;border-radius:0;color:#536863;border-bottom:3px solid transparent}
+#liveSearch .jobModes button[aria-pressed=true]{border-color:#115d50;color:#104d45}
+#feed .brandIcon,#feed .jobPick .brandIcon{background:white;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid #dfe7e4}
+#feed .brandIcon svg{filter:drop-shadow(0 0 1px #0004)}
+#feed #readPosting{background:transparent;color:#115d50;padding-left:0}
+#jobBody{white-space:pre-line;overflow:auto;max-height:48vh;line-height:1.65;font-size:15px;padding:15px 12px 15px 0;border-top:1px solid #dae4df}

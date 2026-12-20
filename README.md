@@ -238,3 +238,9 @@ https://nexus-ai-api-upkl.onrender.com/health
 - Add LLM-powered resume feedback and weekly coaching
 - Add frontend unit tests and broader backend coverage
 - Add mentor/peer feedback workflows
+
+## Explore
+
+For You matches title terms against the saved target and skills in the browser. It gives extra weight to target words, excludes tracked URLs, and limits internship targets to internship titles. Saved searches store filters only. Restoring a search opens All jobs.
+
+Read job description and Compare resume request a posting directly from Greenhouse or Lever. Up to 20 descriptions remain in tab memory until refresh. The employer link is available when a description cannot load. Matching employer icons are bundled from [Simple Icons](https://github.com/simple-icons/simple-icons) with the [license](assets/brands/LICENSE.txt). Other cards use initials.

@@ -31,7 +31,7 @@ def export(conn, directory, root):
             fingerprints[fingerprint] = source
             jobs.append([uid, role, place, link, *json.loads(metadata)])
         if jobs:
-            boards[key] = {"checked": checked, "jobs": jobs}
+            boards[key] = {"company": name, "checked": checked, "jobs": jobs}
     if not boards:
         raise ValueError("No current postings")
     names = {k: directory[k] for k in sorted(boards, key=lambda k: directory[k].casefold())}

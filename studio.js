@@ -108,18 +108,19 @@ board.ondrop=ev=>{
  ev.preventDefault();move(dragging,statuses[lane.dataset.lane]);dragging=null
 }
 
-const employers=nexusEmployers
-const companies=[...new Map(Object.values(employers).map(v=>[v.toLowerCase(),v])).values()]
+let employers=nexusEmployers
+let companies=[...new Map(Object.values(employers).map(v=>[v.toLowerCase(),v])).values()]
 const filters=`<div class="filterRow">
 <label>Experience<select id="level"><option value="">Any title</option><option>Internship</option><option>Entry level</option><option>Senior</option></select></label>
 <label>Graduation year mentioned<select id="grad"><option value="">Any year</option>${Array.from({length:6},(_,i)=>'<option>'+(new Date().getFullYear()+i)+'</option>').join('')}</select></label>
 <label>Sponsorship wording<select id="visa"><option value="">Any</option><option>Sponsorship offered</option><option>No sponsorship</option><option>Unknown</option></select></label>
 <label>Pay information<select id="pay"><option value="">Any</option><option>Range mentioned</option></select></label>
 </div>`
-let cached,expires=0
+let cached,expires=0,loadingCatalog,directorySnapshot
 live.innerHTML=`
  <div class="exTitle"><div><h2>Explore jobs</h2><p>Search ${companies.length.toLocaleString()} employers across Greenhouse and Lever.</p></div>
  <button id="showSaved" aria-expanded="false">Saved searches</button></div>
+ <div class="jobModes" role="group" aria-label="Job feed"><button id="allJobs" aria-pressed="true">All jobs</button><button id="forYou" aria-pressed="false">For You</button></div>
  <div id="savedList" hidden></div>
  <section class="finder">
  <form id="searchBoards">
@@ -163,6 +164,7 @@ function savedSearches(){
  $('savedList').innerHTML=state.searches.map((entry,i)=>'<div>'+btn(entry.filter(Boolean).join(' · '),'restore:'+i)+btn('Remove','forget:'+i)+'</div>').join('')||'<p>Save a search to run it again with the latest catalog.</p>'
 }
 function restore(entry=[]){
+ mode(false)
  controls.forEach((c,i)=>{c.value=entry[i]||''})
  updateTools()
  toggle('filtersToggle','options',entry.slice(3).some(Boolean))
@@ -181,7 +183,15 @@ $('saveSearch').onclick=()=>{
 }
 live.addEventListener('input',updateTools)
 live.addEventListener('change',ev=>{if(ev.target.tagName==='SELECT'){updateTools();search(false)}})
-let seq=0
+let seq=0,personal=false,signature=''
+const profileKey=()=>JSON.stringify([state.profile.targetRole,state.skills.map(s=>s.name),state.applications.map(a=>a.link)])
+function mode(value){
+ personal=value
+ $('allJobs').setAttribute('aria-pressed',String(!value))
+ $('forYou').setAttribute('aria-pressed',String(value))
+}
+$('allJobs').onclick=()=>{mode(false);search(false)}
+$('forYou').onclick=()=>{mode(true);search(false)}
 async function fetchBoard(key){
  if(key.startsWith('lever:')){
  const res=await fetch('https://api.lever.co/v0/postings/'+encodeURIComponent(key.slice(6))+'?mode=json',{credentials:'omit',signal:AbortSignal.timeout(15000)})
@@ -203,9 +213,9 @@ $('fitJobs').onclick=()=>{
 $('freshJobs').onclick=()=>search(true)
 form.onsubmit=ev=>{ev.preventDefault();search(false)}
 async function search(force){
- started=true;updateTools();const ticket=++seq
+ started=true;updateTools();signature=profileKey();const ticket=++seq
  const [company,query,place,submit]=form.elements
- const keys=Object.keys(employers).filter(k=>!company.value||employers[k].toLowerCase()===company.value.toLowerCase())
+ const selectedCompany=company.value
  if(force&&!company.value){notice.textContent='Choose one employer to check its board live.';company.focus();return}
  const level=$('level').value,year=$('grad').value,visa=$('visa').value,pay=$('pay').value
  const patterns={'Internship':/\bintern(s|ships?)?\b/i,'Entry level':/\b(entry[ -]level|junior|new grad(uate)?|early career|campus hire)\b/i,'Senior':/\b(senior|staff|principal|sr|lead)\b/i}
@@ -215,11 +225,23 @@ async function search(force){
  let catalog={}
  try{
  if(!cached||Date.now()>expires){
- const result=await fetch('jobs.json',{cache:'no-cache',signal:AbortSignal.timeout(40000)})
- if(result.ok){cached=await result.json();expires=Date.now()+900000}
+ loadingCatalog??=fetch('jobs.json',{cache:'no-cache',signal:AbortSignal.timeout(40000)})
+ .then(result=>{if(!result.ok)throw Error();return result.json()})
+ .finally(()=>{loadingCatalog=null})
+ cached=await loadingCatalog;expires=Date.now()+900000
  }
  catalog=cached||{}
  }catch{catalog=cached||{}}
+ if(ticket!==seq)return
+ if(catalog!==directorySnapshot&&Object.values(catalog)[0]?.company){
+ directorySnapshot=catalog
+ employers=Object.fromEntries(Object.entries(catalog).map(([k,v])=>[k,v.company]))
+ companies=[...new Map(Object.values(employers).map(v=>[v.toLowerCase(),v])).values()].sort((a,b)=>a.localeCompare(b))
+ company.replaceChildren(new Option('All employers',''),...companies.map(n=>new Option(n,n)))
+ company.value=selectedCompany
+ live.querySelector('.exTitle p').textContent='Search '+companies.length.toLocaleString()+' employers across Greenhouse and Lever.'
+ }
+ const keys=Object.keys(employers).filter(k=>!selectedCompany||employers[k].toLowerCase()===selectedCompany.toLowerCase())
  const dates=[]
  async function loadBoard(key){
  const bucket=catalog?.[key],stamp=Date.parse(bucket?.checked)
@@ -251,23 +273,38 @@ async function search(force){
  const failed=keys.filter((_,i)=>results[i].status==='rejected')
  const tokens=[...new Set([state.profile.targetRole,...state.skills.map(s=>s.name)].join(' ').toLowerCase().split(/[^a-z0-9+#]+/).filter(t=>t.length>=2&&!['and','the','for','in','of','to','at'].includes(t)))]
  const seen=new Set()
+ const tracked=new Set(state.applications.map(a=>a.link))
+ const generic=new Set(['intern','internship','junior','senior','entry','level','new','grad','graduate','associate','assistant','and','the','for','with'])
+ const specific=tokens.filter(t=>!generic.has(t))
+ const target=String(state.profile.targetRole||"").toLowerCase().split(/[^a-z0-9+#]+/).filter(t=>specific.includes(t))
+ const priority=reasons=>reasons.length+3*reasons.filter(t=>target.includes(t)).length
+ const internTarget=/\bintern(ship)?\b/i.test(state.profile.targetRole)
+ const relevant=x=>!personal||(!tracked.has(x.link)&&x.reasons.some(t=>specific.includes(t))&&(!internTarget||patterns.Internship.test(x.role)))
  listings=results.flatMap(r=>r.value||[]).filter(x=>terms.every(t=>t==='intern'?/\bintern(s|ships?)?\b/i.test(x.role):(x.role+' '+x.company).toLowerCase().includes(t))&&x.location.toLowerCase().includes(area))
  .filter(x=>(!level||patterns[level].test(x.role))&&(!year||x.years?.includes(year))&&(!visa||(x.sponsor||'Unknown')===visa)&&(!pay||x.salary))
  .filter(x=>{if(seen.has(x.link))return false;seen.add(x.link);return true})
- .map(x=>({...x,reasons:tokens.filter(t=>x.role.toLowerCase().split(/[^a-z0-9+#]+/).includes(t))}))
- .sort((a,b)=>b.reasons.length-a.reasons.length)
+ .map(x=>{
+ const words=new Set(x.role.toLowerCase().split(/[^a-z0-9+#]+/))
+ const reasons=tokens.filter(t=>words.has(t))
+ return {...x,reasons,score:personal?priority(reasons):0}
+ })
+ .filter(relevant)
+ if(personal)listings.sort((a,b)=>b.score-a.score)
  page=0;selection=0
- notice.textContent=(failed.length===keys.length?'Could not reach the job boards. Try again later.':listings.length+' matching roles · '+dates.length+(dates.length===1?' board':' boards')+' · Oldest check '+new Date(Math.min(...dates)).toLocaleString()+(tokens.length?' · Ranked by shared title terms':''))+(failed.length?' · Unavailable: '+failed.slice(0,4).map(k=>employers[k]).join(', ')+(failed.length>4?' and '+(failed.length-4)+' more':''):'')
+ if(personal)$('searchMsg').textContent=specific.length?'Based on your target role and skills. Tracked postings are excluded.':'Add a specific role or skill to get recommendations.'
+ notice.textContent=(failed.length===keys.length?'Could not reach the job boards. Try again later.':listings.length+' matching roles · '+dates.length+(dates.length===1?' board':' boards')+' · Oldest check '+new Date(Math.min(...dates)).toLocaleString()+(personal&&tokens.length?' · Ranked by shared title terms':''))+(failed.length?' · Unavailable: '+failed.slice(0,4).map(k=>employers[k]).join(', ')+(failed.length>4?' and '+(failed.length-4)+' more':''):'')
  if(dates.length&&Date.now()-Math.min(...dates)>86400000)notice.textContent+=' · Snapshot older than 24 hours. Verify with employer.'
  if(force)notice.textContent+=' · Details from catalog snapshot.'
  drawFeed()
 }
 function drawFeed(){
  const x=listings[selection]
+ if(personal&&!x&&cached){feed.innerHTML='<section class="paper"><h3>No matching recommendations yet</h3><p>Set a target role, add skills or broaden your search.</p>'+btn('Edit profile','go:profile')+btn('Add skills','go:skills')+btn('Browse all','resetJobs')+'</section>';return}
  if(!x){feed.innerHTML='<section class="paper"><h3>No roles to display</h3><p>Try fewer filters or search a broader location.</p>'+btn('Clear filters','resetJobs')+'</section>';return}
  const saved=state.applications.some(a=>a.link===x.link)
  const total=Math.ceil(listings.length/10)
- const logo=name=>'<span class="monogram" aria-hidden="true">'+e(name.slice(0,2).toUpperCase())+'</span>'
+ const logo=name=>typeof brandMarks!=='undefined'&&Object.hasOwn(brandMarks,name)?
+ '<span class="brandIcon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="#'+e(brandMarks[name][0])+'" d="'+e(brandMarks[name][1])+'"/></svg></span>':'<span class="monogram" aria-hidden="true">'+e(name.slice(0,2).toUpperCase())+'</span>'
  const org=Object.keys(employers).filter(k=>employers[k].toLowerCase()===x.company.toLowerCase()).flatMap(k=>cached?.[k]?.jobs||[])
  const locations=new Map()
  for(const row of org)if(row[2])locations.set(row[2],(locations.get(row[2])||0)+1)
@@ -285,7 +322,8 @@ function drawFeed(){
  ${x.reasons?.length?'<p>Title matches your profile · '+e(x.reasons.join(', '))+'</p>':''}
  <div class="actions"><a href="${e(x.link)}" target="_blank" rel="noopener noreferrer">View posting ↗</a>
  ${btn(saved?'View tracker':'Save role',saved?'go:applications':'save')}${btn('Compare resume','compare')}</div>
- <p id="jobInfo" role="status"></p></section>
+ <button id="readPosting" data-do="read" aria-expanded="false">Read job description ↓</button>
+ <div id="jobBody" tabindex="0" aria-label="Job description" role="region" hidden></div><p id="jobInfo" role="status"></p></section>
  <section class="lilac"><small>Company profile · Catalog snapshot</small><h3>${e(x.company)}</h3>
  <div class="facts"><span><b>${org.length}</b> roles</span><span><b>${internships}</b> internships</span><span><b>${count}</b> with pay info</span></div>
  ${hubs.map(([location,n])=>'<div class="hub"><span>'+e(location)+'</span><b>'+n+'</b></div>').join('')}
@@ -301,21 +339,39 @@ async function saveRole(){
  }else{
  state.applications.push({...item,id:createId()});addActivity('Saved '+x.role+' at '+x.company);saveState()
  }
- render();drawFeed()
+ render()
 }
-async function compareRole(){
+const descriptions=new Map()
+async function compareRole(read=false){
  const x=listings[selection],info=$('jobInfo')
+ const body=$('jobBody'),button=$('readPosting')
+ if(read&&!body.hidden){body.hidden=true;button.textContent='Read job description ↓';button.setAttribute('aria-expanded','false');return}
  info.textContent='Loading description…'
+ let text=descriptions.get(x.link)
  try{
+ if(!text){
  const url=x.key.startsWith('lever:')?'https://api.lever.co/v0/postings/'+encodeURIComponent(x.key.slice(6))+'/'+encodeURIComponent(x.id)+'?mode=json':'https://boards-api.greenhouse.io/v1/boards/'+x.key+'/jobs/'+encodeURIComponent(x.id)
  const res=await fetch(url,{credentials:'omit',signal:AbortSignal.timeout(12000)})
  if(!res.ok)throw Error()
  const data=await res.json()
+ const decode=value=>{
  const box=document.createElement('textarea')
- box.innerHTML=(data.content||'').replaceAll('<','&lt;')
- const text=data.descriptionPlain||box.value.replace(/<[^>]*>/g,' ').replace(/[ \t]+/g,' ').trim()
+ box.innerHTML=String(value||'').replaceAll('<','&lt;')
+ return box.value
+ }
+ const clean=value=>decode(decode(value).replace(/<li\b[^>]*>/gi,'\n• ').replace(/<\/?(?:h[1-6]|div|br|p|ul|ol|tr)\b[^>]*>/gi,'\n').replace(/<[^>]*>/g,' ')).replace(/[ \t]+/g,' ').replace(/\n\s*\n/g,'\n\n').trim()
+ text=[clean(data.content||data.description||data.descriptionPlain),...(data.lists||[]).map(group=>[group.text,clean(group.content)].join('\n')),clean(data.additional||data.additionalPlain)].filter(Boolean).join('\n\n')
  if(!text)throw Error()
+ if(descriptions.size>=20)descriptions.delete(descriptions.keys().next().value)
+ descriptions.set(x.link,text)
+ }
  if(!info.isConnected||currentView!=='explore')return
+ info.textContent=''
+ if(read){
+ body.textContent=text;body.hidden=false;body.scrollTop=0
+ button.textContent='Hide job description ↑';button.setAttribute('aria-expanded','true')
+ return
+ }
  const field=$('posting')
  if(field.value&&!confirm('Replace the job description draft?')){info.textContent='Draft kept.';return}
  field.value=(x.role+'\n'+text).slice(0,60000);field.dispatchEvent(new Event('input'))
@@ -339,6 +395,7 @@ document.addEventListener('click',async ev=>{
  if(act==='back')feed.querySelector('[aria-pressed=true]').focus()
  if(act==='pick'){selection=+arg;drawFeed();if(innerWidth<=800)feed.querySelector('.jobSide').scrollIntoView();else feed.querySelector('[aria-pressed=true]').focus({preventScroll:true})}
  if(act==='prev'||act==='next'){page+=act==='prev'?-1:1;selection=page*10;drawFeed();notice.scrollIntoView()}
+ if(act==='read'){b.disabled=true;await compareRole(true)}
  if(act==='save'||act==='compare'){b.disabled=true;await (act==='save'?saveRole():compareRole())}
  }catch(error){showError(error)}finally{b.disabled=false}
 })
@@ -347,6 +404,6 @@ window.renderStudio=()=>{
  if(currentView==='applications')pipeline()
  if(currentView==='goals')roadmap()
  if(currentView==='profile')identity()
- if(currentView==='explore'){savedSearches();if(!started)search(false);else drawFeed()}
+ if(currentView==='explore'){savedSearches();if(!started||signature!==profileKey())search(false);else drawFeed()}
 }
 })()
