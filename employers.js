@@ -852,7 +852,6 @@ const nexusEmployers = {
   "rocketlawyer": "Rocket Lawyer",
   "lever:rosaiclabs": "RosaicLabs",
   "rotheramarketsllc": "Rothera",
-  "rothesaygraduates": "Rothesay",
   "lever:rover": "Rover",
   "rtwinvestments": "RTW Investments",
   "ruggedrobotics": "Rugged Robotics",

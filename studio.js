@@ -110,11 +110,55 @@ board.ondrop=ev=>{
 
 let employers=nexusEmployers
 let companies=[...new Map(Object.values(employers).map(v=>[v.toLowerCase(),v])).values()]
+// Keep the original catalog IDs stable across older snapshots.
+const reactId=marketTerms.indexOf('React|react.js')
+const reactAlias=marketTerms.indexOf('React.js|ReactJS')
+const canonicalSkill=id=>id===reactAlias?reactId:id
+const marketNames=marketTerms.map(group=>group.split('|')[0])
+const periodDays={'Past 24 hours':1,'Past 7 days':7,'Past 30 days':30}
+function resumeSkills(resume){
+ const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+ return new Set(marketTerms.flatMap((group,i)=>{
+  const pattern=group.split('|').map(escape).join('|')
+  return new RegExp('(?:^|[^a-z0-9_+#])(?:'+pattern+')(?![a-z0-9_+#])','i').test(resume)?[canonicalSkill(i)]:[]
+ }))
+}
+function evidence(job){
+ if(!job.ids?.length)return ''
+ const resume=state.resume?.trim()
+ const found=resume?resumeSkills(resume):new Set()
+ const hits=job.ids.filter(id=>found.has(id))
+ const summary=resume?Math.round(100*hits.length/job.ids.length)+'% keyword coverage · '+hits.length+' of '+job.ids.length:'Skills mentioned'
+ return '<div class="evidence"><strong>'+summary+'</strong><div>'+job.ids.map(id=>'<span class="'+(found.has(id)?'found':'')+'">'+(found.has(id)?'✓ ':'')+e(marketNames[id])+'</span>').join('')+'</div><p>'+(resume?'Checks mark terms in your saved resume. Mentions can include optional skills.':'Save a resume to check keyword coverage.')+'</p></div>'
+}
+function showTrends(){
+ const host=$('trends')
+ const counts=marketNames.map(()=>0)
+ let scanned=0,dated=0,known=0
+ for(const job of listings){
+  if(job.posted)dated++
+  if(job.work)known++
+  if(!Array.isArray(job.ids))continue
+  scanned++
+  for(const id of job.ids)counts[id]++
+ }
+ const fmt=n=>n.toLocaleString()
+ const top=counts.map((n,i)=>({n,i})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,8)
+ host.hidden=!listings.length
+ host.querySelector('summary').textContent='Hiring insights · '+(top.length?top.slice(0,3).map(x=>marketNames[x.i]).join('  /  '):'Data coverage')
+ $('trendBody').innerHTML='<h3>Skills in these results</h3><p>'+fmt(scanned)+' descriptions checked. Each posting counts once per skill. Select a skill to filter jobs.</p><div class="skillGrid">'+top.map(({n,i})=>{
+ const pct=n*100/scanned
+ return '<button data-do="skill:'+i+'"><b>'+e(marketNames[i])+'</b><span>'+fmt(n)+' · '+(pct<0.1?'&lt;0.1':pct.toFixed(1))+'%</span><i><i style="width:'+pct+'%"></i></i></button>'
+ }).join('')+'</div><p>Of '+fmt(listings.length)+' roles, '+fmt(dated)+' include a publish date and '+fmt(known)+' identify a work arrangement. Mentions don’t establish requirements.</p>'
+}
 const filters=`<div class="filterRow">
 <label>Experience<select id="level"><option value="">Any title</option><option>Internship</option><option>Entry level</option><option>Senior</option></select></label>
 <label>Graduation year mentioned<select id="grad"><option value="">Any year</option>${Array.from({length:6},(_,i)=>'<option>'+(new Date().getFullYear()+i)+'</option>').join('')}</select></label>
 <label>Sponsorship wording<select id="visa"><option value="">Any</option><option>Sponsorship offered</option><option>No sponsorship</option><option>Unknown</option></select></label>
 <label>Pay information<select id="pay"><option value="">Any</option><option>Range mentioned</option></select></label>
+<label>Work arrangement<select id="work"><option value="">All arrangements</option><option>Remote</option><option>Hybrid</option><option>On-site</option><option>Unspecified</option></select></label>
+<label>Published<select id="recent"><option value="">Any date</option><option>Past 24 hours</option><option>Past 7 days</option><option>Past 30 days</option></select></label>
+<label>Skill mentioned<select id="skillFilter"><option value="">All skills</option>${marketNames.filter((_,i)=>i!==reactAlias).sort().map(s=>'<option>'+e(s)+'</option>').join('')}</select></label>
 </div>`
 let cached,expires=0,loadingCatalog,directorySnapshot
 live.innerHTML=`
@@ -132,9 +176,9 @@ live.innerHTML=`
  <button id="interns">Internships</button><button id="fitJobs">Use my target role</button>
  <button id="freshJobs" hidden>Check live</button><button id="resetJobs">Reset</button>
  <button id="saveSearch">＋ Save search</button></div>
- <div id="options" hidden>${filters}<p>Filters use title and description wording. Check requirements and pay with the employer.</p></div>
+ <div id="options" hidden>${filters}<p>Work arrangement uses employer labels or title and location text. Date filters omit roles without a publish date. Check pay and eligibility with the employer.</p></div>
  <div id="searchMsg" role="status"></div></section>
- <p id="feedNotice" role="status"></p><div id="feed"></div>
+ <p id="feedNotice" role="status"></p><details id="trends" hidden><summary>Hiring insights</summary><div id="trendBody"></div></details><div id="feed"></div>
  <p class="sourceNote">Employer discovery via <a href="https://github.com/SimplifyJobs/Summer2027-Internships">Simplify and Pitt CSC</a> and <a href="https://github.com/veresk06/open-ats-feed">Open ATS Feed</a>.</p>`
 const paths=document.createElement('details')
 paths.id='paths'
@@ -218,10 +262,11 @@ async function search(force){
  const selectedCompany=company.value
  if(force&&!company.value){notice.textContent='Choose one employer to check its board live.';company.focus();return}
  const level=$('level').value,year=$('grad').value,visa=$('visa').value,pay=$('pay').value
+ const work=$('work').value,days=periodDays[$('recent').value],skillIndex=marketNames.indexOf($('skillFilter').value),now=Date.now()/1000
  const patterns={'Internship':/\bintern(s|ships?)?\b/i,'Entry level':/\b(entry[ -]level|junior|new grad(uate)?|early career|campus hire)\b/i,'Senior':/\b(senior|staff|principal|sr|lead)\b/i}
  const terms=query.value.trim().toLowerCase().split(/\s+/),area=place.value.trim().toLowerCase()
  submit.disabled=$('freshJobs').disabled=$('fitJobs').disabled=true
- notice.textContent='Searching employer boards…';feed.replaceChildren()
+ $('trends').hidden=true;notice.textContent='Searching employer boards…';feed.replaceChildren()
  let catalog={}
  try{
  if(!cached||Date.now()>expires){
@@ -245,7 +290,7 @@ async function search(force){
  const dates=[]
  async function loadBoard(key){
  const bucket=catalog?.[key],stamp=Date.parse(bucket?.checked)
- const rows=(bucket?.jobs||[]).filter(r=>/^https:\/\//i.test(r[3])).map(([id,role,location,link,salary,sponsor,years])=>({id,role,location,link,salary,sponsor,years,key,company:employers[key]}))
+ const rows=(bucket?.jobs||[]).filter(r=>/^https:\/\//i.test(r[3])).map(([id,role,location,link,salary,sponsor,years,posted,work,ids])=>({id,role,location,link,salary,sponsor,years,posted,work,ids:ids?.includes(reactAlias)?[...new Set(ids.map(canonicalSkill))]:ids,key,company:employers[key]}))
  if(!force&&bucket&&Number.isFinite(stamp)){
  dates.push(stamp)
  return rows
@@ -282,6 +327,7 @@ async function search(force){
  const relevant=x=>!personal||(!tracked.has(x.link)&&x.reasons.some(t=>specific.includes(t))&&(!internTarget||patterns.Internship.test(x.role)))
  listings=results.flatMap(r=>r.value||[]).filter(x=>terms.every(t=>t==='intern'?/\bintern(s|ships?)?\b/i.test(x.role):(x.role+' '+x.company).toLowerCase().includes(t))&&x.location.toLowerCase().includes(area))
  .filter(x=>(!level||patterns[level].test(x.role))&&(!year||x.years?.includes(year))&&(!visa||(x.sponsor||'Unknown')===visa)&&(!pay||x.salary))
+ .filter(x=>(!work||(x.work||'Unspecified')===work)&&(!days||(x.posted&&x.posted<=now&&now-x.posted<=days*86400))&&(skillIndex<0||x.ids?.includes(skillIndex)))
  .filter(x=>{if(seen.has(x.link))return false;seen.add(x.link);return true})
  .map(x=>{
  const words=new Set(x.role.toLowerCase().split(/[^a-z0-9+#]+/))
@@ -290,9 +336,10 @@ async function search(force){
  })
  .filter(relevant)
  if(personal)listings.sort((a,b)=>b.score-a.score)
- page=0;selection=0
+ else if(days)listings.sort((a,b)=>b.posted-a.posted)
+ showTrends();page=0;selection=0
  if(personal)$('searchMsg').textContent=specific.length?'Based on your target role and skills. Tracked postings are excluded.':'Add a specific role or skill to get recommendations.'
- notice.textContent=(failed.length===keys.length?'Could not reach the job boards. Try again later.':listings.length+' matching roles · '+dates.length+(dates.length===1?' board':' boards')+' · Oldest check '+new Date(Math.min(...dates)).toLocaleString()+(personal&&tokens.length?' · Ranked by shared title terms':''))+(failed.length?' · Unavailable: '+failed.slice(0,4).map(k=>employers[k]).join(', ')+(failed.length>4?' and '+(failed.length-4)+' more':''):'')
+ notice.textContent=(failed.length===keys.length?'Could not reach the job boards. Try again later.':fmt(listings.length)+' matching role'+(listings.length===1?'':'s')+' · '+dates.length+(dates.length===1?' board':' boards')+' · Oldest check '+new Date(Math.min(...dates)).toLocaleString()+(personal&&tokens.length?' · Ranked by shared title terms':''))+(failed.length?' · Unavailable: '+failed.slice(0,4).map(k=>employers[k]).join(', ')+(failed.length>4?' and '+(failed.length-4)+' more':''):'')
  if(dates.length&&Date.now()-Math.min(...dates)>86400000)notice.textContent+=' · Snapshot older than 24 hours. Verify with employer.'
  if(force)notice.textContent+=' · Details from catalog snapshot.'
  drawFeed()
@@ -311,7 +358,7 @@ function drawFeed(){
  const hubs=[...locations.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3)
  const internships=org.filter(r=>/\bintern(s|ships?)?\b/i.test(r[1])).length
  const count=org.filter(r=>r[4]).length
- const tags=[x.salary?'Pay mention · '+x.salary:'',x.sponsor,x.years?.length?'Graduation mention · '+x.years.join(', '):''].filter(Boolean)
+ const tags=[x.work,x.posted?'Published '+new Date(x.posted*1000).toLocaleDateString():'',x.salary?'Pay mention · '+x.salary:'',x.sponsor,x.years?.length?'Graduation mention · '+x.years.join(', '):''].filter(Boolean)
  feed.innerHTML=`<div class="results"><section class="jobList">
  ${listings.slice(page*10,page*10+10).map((job,i)=>`<button class="jobPick" aria-pressed="${page*10+i===selection}" data-do="pick:${page*10+i}">${logo(job.company)}<span><small>${e(job.company)}</small><b>${e(job.role)}</b><span>${e(job.location||'Location unspecified')}</span></span></button>`).join('')}
  <div class="pager"><button data-do="prev" ${!page?'disabled':''}>← Back</button> ${page+1} / ${total} <button data-do="next" ${page+1>=total?'disabled':''}>Next →</button></div></section>
@@ -320,7 +367,7 @@ function drawFeed(){
  <h2>${e(x.role)}</h2><p>${e(x.location||'See employer for location')}</p>
  ${tags.map(t=>'<p class="fact">'+e(t)+'</p>').join('')}
  ${x.reasons?.length?'<p>Title matches your profile · '+e(x.reasons.join(', '))+'</p>':''}
- <div class="actions"><a href="${e(x.link)}" target="_blank" rel="noopener noreferrer">View posting ↗</a>
+ ${evidence(x)}<div class="actions"><a href="${e(x.link)}" target="_blank" rel="noopener noreferrer">View posting ↗</a>
  ${btn(saved?'View tracker':'Save role',saved?'go:applications':'save')}${btn('Compare resume','compare')}</div>
  <button id="readPosting" data-do="read" aria-expanded="false">Read job description ↓</button>
  <div id="jobBody" tabindex="0" aria-label="Job description" role="region" hidden></div><p id="jobInfo" role="status"></p></section>
@@ -388,6 +435,7 @@ document.addEventListener('click',async ev=>{
  if(act==='practice')startPractice('applications',arg)
  if(act==='edit')openEdit('applications',state.applications[arg].id)
  if(act==='draft')draft()
+ if(act==='skill'){$('skillFilter').value=marketNames[arg];toggle('filtersToggle','options',true);$('trends').open=false;search(false)}
  if(act==='restore')restore(state.searches[arg])
  if(act==='forget'){state.searches.splice(+arg,1);saveState();savedSearches()}
  if(act==='resetJobs')restore()

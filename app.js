@@ -1097,7 +1097,7 @@ function normalizeState(raw) {
   next.onboarding = { ...starterState.onboarding, ...(raw.onboarding || {}) };
   next.resume = typeof raw.resume === "string" ? raw.resume : starterState.resume;
   next.activity = Array.isArray(raw.activity) ? raw.activity.slice(0, 50) : [];
-  next.searches = next.searches.filter(row=>Array.isArray(row)&&row.length===7&&row.every(v=>typeof v==="string"));
+  next.searches = next.searches.filter(row=>Array.isArray(row)&&[7,10].includes(row.length)&&row.every(v=>typeof v==="string")).map(row=>row.length===7?[...row,"","",""]:row);
   next.savedRoles = Array.isArray(raw.savedRoles) ? raw.savedRoles : [];
   next.jobAnalyses = Array.isArray(raw.jobAnalyses) ? raw.jobAnalyses : [];
   next.chat = Array.isArray(raw.chat) ? raw.chat.slice(-20) : [];

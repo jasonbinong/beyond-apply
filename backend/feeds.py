@@ -5,6 +5,34 @@ import html
 from urllib.request import urlopen
 
 
+from pathlib import Path
+from datetime import datetime
+
+terms = json.loads((Path(__file__).resolve().parent.parent / 'skills.js').read_text().split('=', 1)[1].strip().rstrip(';'))
+aliases = {alias.lower(): i for i, group in enumerate(terms) for alias in group.split('|')}
+pattern = re.compile(r'(?<![\w+#])(?:' + '|'.join(map(re.escape, sorted(aliases, key=len, reverse=True))) + r')(?![\w+#])', re.I)
+
+
+def signals(job, title, place, description):
+    text = html.unescape(re.sub('<[^>]*>', ' ', html.unescape(description or ''))).strip()
+    ids = sorted({aliases[m[0].lower()] for m in pattern.finditer(text)}) if text else None
+    raw = job.get('first_published') or job.get('publishedAt')
+    try:
+        date = datetime.fromisoformat(raw.replace('Z', '+00:00'))
+        posted = int(date.timestamp()) if date.tzinfo else None
+    except (AttributeError, ValueError, OverflowError):
+        posted = None
+    workplace = job.get('workplaceType') or ''
+    modes = set()
+    for source in [workplace, title+' '+(place or '')]:
+        for label, regex in [('Hybrid',r'\bhybrid\b'),('Remote',r'\bremote\b'),('On-site',r'\bon[ -]?site\b')]:
+            if re.search(regex, source, re.I):
+                modes.add(label)
+        if modes:
+            break
+    return [posted, next(iter(modes)) if len(modes)==1 else '', ids]
+
+
 def details(title, description, salary):
     text = ' '.join(re.sub(r'<[^>]+>', ' ', html.unescape(description or '')).split())
     years = set()
@@ -36,6 +64,7 @@ def fetch(key):
         if source == 'lever':
             link, title, place = j['hostedUrl'], j['text'], j['categories'].get('location')
             text = (j.get('descriptionPlain') or '')+' '+(j.get('additionalPlain') or '')
+            text += ' '+' '.join(x.get('content','') for x in j.get('lists',[]))
             pay = j.get('salaryRange') or {}
             salary = f"{pay.get('currency','')} {pay['min']}–{pay['max']} {pay.get('interval','')}" if pay.get('min') and pay.get('max') else ''
         elif source == 'ashby':
@@ -48,5 +77,5 @@ def fetch(key):
             link, title, place = j['absolute_url'], j['title'], (j.get('location') or {}).get('name')
             text, salary = j.get('content'), ''
         if link.startswith('https://') and title:
-            rows.append((key, str(j['id']), title, place or '', link, json.dumps(details(title, text, salary))))
+            rows.append((key, str(j['id']), title, place or '', link, json.dumps(details(title, text, salary) + signals(j, title, place, text))))
     return rows

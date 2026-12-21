@@ -244,3 +244,9 @@ https://nexus-ai-api-upkl.onrender.com/health
 For You matches title terms against the saved target and skills in the browser. It gives extra weight to target words, excludes tracked URLs, and limits internship targets to internship titles. Saved searches store filters only. Restoring a search opens All jobs.
 
 Read job description and Compare resume request a posting directly from Greenhouse or Lever. Up to 20 descriptions remain in tab memory until refresh. The employer link is available when a description cannot load. Matching employer icons are bundled from [Simple Icons](https://github.com/simple-icons/simple-icons) with the [license](assets/brands/LICENSE.txt). Other cards use initials.
+
+### Hiring insights
+
+Explore counts each recognized skill once per available job description in the filtered results. Selecting a skill narrows the current search. Keyword coverage compares those mentions against the saved resume locally. Mentions can include preferred skills and are not a hiring prediction. The vocabulary in skills.js is shared with the Python importer. Keep existing indexes stable when extending it.
+
+Published filters use the original publication timestamp when provided, never the feed refresh or last update. Missing dates stay visible in unrestricted searches. Work arrangements come from the provider field or explicit labels in the title or location. Missing or conflicting labels stay unspecified. New live-only listings may lack these fields until the next catalog import.

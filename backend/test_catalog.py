@@ -4,7 +4,7 @@ import sqlite3
 from pathlib import Path
 from datetime import datetime, timezone
 import json
-from feeds import details
+from feeds import details, signals, terms
 from export_jobs import identity, export
 
 
@@ -31,3 +31,15 @@ class CatalogTests(unittest.TestCase):
             export(db, {'sample':'Example', 'lever:sample':'Example'}, Path(tmp))
             self.assertEqual(len(json.loads((Path(tmp)/'jobs.json').read_text())), 1)
         db.close()
+
+
+class SignalsTests(unittest.TestCase):
+    def test_dates_and_location(self):
+        self.assertEqual(signals({'updated_at':'2026-05-01'}, 'Designer', 'NY', '')[:2], [None,''])
+        self.assertEqual(signals({'first_published':'2026-01-01T00:00:00Z'}, 'Hybrid role', 'NY', '')[:2], [1767225600,'Hybrid'])
+        self.assertEqual(signals({'workplaceType':'remote'}, 'Designer', 'NY', '')[1], 'Remote')
+
+    def test_skill_boundaries(self):
+        ids = signals({}, '', '', 'SQL, SQL and JavaScript, C++ or C#')[2]
+        self.assertEqual({terms[i].split('|')[0] for i in ids}, {'SQL','JavaScript','C++','C#'})
+        self.assertEqual(len(ids), 4)
