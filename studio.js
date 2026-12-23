@@ -16,7 +16,40 @@ brand.onkeydown=ev=>{if(['Enter',' '].includes(ev.key)){ev.preventDefault();bran
 const strip=$('profileForm').closest('.profile-strip')
 document.querySelector('#profileView .profile-hero').after(strip)
 strip.classList.add('studio')
-strip.insertAdjacentHTML('afterbegin','<h3>Edit your profile</h3>')
+strip.hidden=true
+const listPane=document.querySelector('#applicationsView .app-detail-grid')
+let listMode=false
+function editor(id,title,action){
+ const form=$(id), modal=document.createElement('dialog')
+ modal.className='nxEditor'
+ modal.setAttribute('aria-label',title)
+ modal.innerHTML='<header><h2>'+title+'</h2><button aria-label="Close" type="button">&times;</button></header>'
+ modal.querySelector('button').onclick=()=>modal.close()
+ form.before(modal);modal.append(form)
+ if(id==='profileForm'){
+  strip.before(modal)
+  modal.append($('roleOptions'))
+ }else{
+  for(const field of [...form.querySelectorAll('input,select')]){
+   const label=document.createElement('label')
+   label.textContent=field.placeholder||field.getAttribute('aria-label')||(field.name==='due'?'Due date':'Status')
+   field.before(label);label.append(field)
+  }
+ }
+ form.querySelector('button').textContent=action
+ return ()=>{if(!modal.open)modal.showModal();form.querySelector('input').focus()}
+}
+const openProfile=editor('profileForm','Career profile','Save changes')
+const openGoal=editor('goalForm','New goal','Create goal')
+const openApp=editor('applicationForm','New application','Add application')
+listPane.before($('applicationForm').closest('dialog'))
+$('newApp').onclick=()=>{switchView('applications');openApp()}
+const goalPanel=$('goalsList').closest('article')
+goalPanel.querySelector('.panel-heading span').outerHTML='<button class="primary-button" id="createGoal">+ New goal</button>'
+$('createGoal').onclick=openGoal
+listPane.querySelector('h3').textContent='All applications'
+$('profileSnapshot').closest('article').querySelector('h3').textContent='At a glance'
+const banner=(label,title,copy,actions)=>'<section class="nxBanner"><div><small>'+label+'</small><h2>'+e(title)+'</h2><p>'+e(copy)+'</p>'+actions+'</div></section>'
 const mast=mount('profile','identity')
 const demo=document.createElement('div')
 demo.className='demoNote'
@@ -25,8 +58,16 @@ if(demoMode)document.querySelector('.workspace').prepend(demo)
 else $('journeyView').after(demo)
 function identity(){
  const p=state.profile
- mast.innerHTML='<div class="duo">'+hero('Career profile',p.displayName||'Your profile','<p>'+e([p.major,p.targetRole].filter(Boolean).join(' · ')||'Set a target role to start your growth plan.')+'</p>'+btn('Career GPS →','go:goals'))+
- '<section class="lilac"><small>Featured work</small><h3>'+e(state.projects.find(x=>x.stage==='Published')?.name||state.projects[0]?.name||'Show what you’ve built')+'</h3>'+btn('Projects','go:projects')+btn('Resume','go:resume')+'</section></div>'
+ mast.innerHTML=banner('Career profile',p.displayName||'Make Nexus yours',[p.major,p.targetRole].filter(Boolean).join(' / ')||'Choose a target role to personalize your search and skill plan.',btn('Edit profile','profileEdit')+btn('Resume','go:resume')+btn('Projects','go:projects'))
+ const steps=[
+  ['Target role',p.targetRole?.trim(),'profileEdit'],
+  ['Skills',state.skills.length,'go:skills'],
+  ['Resume',state.resume?.trim(),'go:resume'],
+  ['Project',state.projects.length,'go:projects']
+ ]
+ const count=steps.filter(x=>x[1]).length
+ mast.insertAdjacentHTML('beforeend','<section class="nxSetup"><div class="nxDial" style="--pct:'+count*25+'%"><strong>'+count+'/4</strong></div><div><h3>'+(count===4?'Profile essentials complete':'Build your profile')+'</h3><div class="nxSteps">'+steps.map(([label,ready,action])=>btn((ready?'\u2713 ':'+ ')+label,action)).join('')+'</div></div></section>')
+ $('profileSnapshot').querySelectorAll('.analytics-item').forEach((row,i)=>{row.hidden=i<3&&![p.targetRole,p.major,p.graduation][i]})
 }
 window.simulateCoverage=(report,hits,gaps)=>{
  const sim=document.createElement('section')
@@ -44,6 +85,14 @@ window.simulateCoverage=(report,hits,gaps)=>{
  sim.onclick=ev=>{if(ev.target.dataset.do==='reset'){sim.querySelectorAll('input').forEach(x=>x.checked=false);draw()}}
  draw();report.append(sim)
 }
+const starters=[
+ ['Practice a skill','Skill development','Pick a skill from a job posting and finish one hands-on exercise.'],
+ ['Polish my resume','Applications','Rewrite one project bullet with a specific outcome.'],
+ ['Publish a project','Portfolio','Add a screenshot and setup instructions to the README.']
+]
+function nextGoal(goals){
+ return goals.filter(g=>Number(g.progress||0)<100).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'))[0]
+}
 let chosen=''
 function roadmap(){
  const role=state.profile.targetRole.trim(),match=window.roleSummary
@@ -54,37 +103,42 @@ function roadmap(){
  const gaps=skills.filter(s=>!known.has(normalizeSkill(s)))
  const ideas=[...new Set([match?.skill,...gaps].filter(Boolean))]
  if(!ideas.includes(chosen))chosen=ideas[0]
- const active=state.goals.filter(g=>+g.progress<100)
+ const active=state.goals.filter(g=>Number(g.progress||0)<100)
+ const next=nextGoal(active)
  const done=state.goals.length-active.length
- gps.innerHTML='<div class="duo">'+hero('Career GPS',role||'Choose a destination',
+ gps.innerHTML='<div class="duo">'+hero('Career GPS',role||'Find your next skill',
  (skills.length?'<p>'+ (skills.length-gaps.length)+' of '+skills.length+' typical skills in your skills list</p>'+bar(100*(skills.length-gaps.length)/skills.length):'<p>Set a target role or compare a posting to find a skill to practice.</p>')+
- btn('Set target role','go:profile')+btn('Compare a role','go:focus'))+
- '<section class="lilac"><small>Goal progress</small><h2>'+done+' of '+state.goals.length+' complete</h2>'+bar(state.goals.length?100*done/state.goals.length:0)+'<p>'+e(active[0]?.nextStep||'Choose a next step below.')+'</p></section></div>'+
- '<section class="paper"><h3>01 &nbsp; Choose a skill</h3>'+
+ btn('+ New goal','goalEdit')+btn('Set target role','go:profile')+btn('Compare a role','go:focus'))+
+ '<section class="lilac nxFocus"><small>'+(next?'Next up'+(next.due?' / Due '+e(formatDate(next.due)):''):'Weekly focus')+'</small><h3>'+e(next?.goal||(done?'All goals complete':'Plan your first week'))+'</h3><p>'+e(next?.nextStep||(next?'Choose a concrete next step.':done?'Set a new challenge when you are ready.':'Pick a starting point and customize the draft.'))+'</p>'+
+ (next?bar(clamp(Number(next.progress||0),0,100))+btn('Update progress','updateNext')+'<p>'+done+' of '+state.goals.length+' goals complete</p>':starters.map(([label],i)=>btn(label,'starter:'+i)).join(''))+'</section></div>'+
+ '<section class="paper nxPlan"><div><h3>01 &nbsp; Choose a skill</h3>'+
  (ideas.length?'<select aria-label="Practice skill">'+ideas.map(s=>'<option '+(s===chosen?'selected':'')+'>'+e(s)+'</option>').join('')+'</select><p>'+e(chosen===match?.skill?'From your latest role comparison':'Missing from your tracked skills for this role')+'</p>':'<p>Track skills you already use or compare a specific job description.</p>')+
- btn('Manage skills','go:skills')+'<h3>02 &nbsp; Build evidence</h3><p>'+e(chosen?getSkillGapAction(chosen):'Pick one task from a job posting and document how you solved it.')+'</p>'+
- (chosen?btn('Draft a weekly goal','draft'):'')+'<h3>03 &nbsp; Show your result</h3>'+btn('Add project','go:projects')+btn('Review resume','go:resume')+'</section>'
+ btn('Manage skills','go:skills')+'</div><div><h3>02 &nbsp; Build evidence</h3><p>'+e(chosen?getSkillGapAction(chosen):'Pick one task from a job posting and document how you solved it.')+'</p>'+
+ (chosen?btn('Draft a weekly goal','draft'):'')+'</div><div><h3>03 &nbsp; Show your result</h3>'+btn('Add project','go:projects')+btn('Review resume','go:resume')+'</div></section>'
 }
 gps.onchange=ev=>{chosen=ev.target.value;roadmap();gps.querySelector('select').focus()}
-function draft(){
+function draft(template){
  const f=$('goalForm').elements
  if((f.goal.value||f.nextStep.value)&&!confirm('Replace the current goal draft?'))return
  const d=new Date();d.setDate(d.getDate()+7);d.setMinutes(d.getMinutes()-d.getTimezoneOffset())
  f.goal.value='Build evidence for '+chosen;f.category.value='Skill development'
- f.progress.value=0;f.due.value=d.toISOString().slice(0,10);f.nextStep.value=getSkillGapAction(chosen)
- f.goal.focus();f.goal.scrollIntoView({block:'center'})
+ f.progress.value=0;f.due.value=d.toISOString().slice(0,10);f.nextStep.value=template?'':getSkillGapAction(chosen)
+ if(template){[f.goal.value,f.category.value,f.nextStep.value]=template}
+ openGoal();f.goal.focus();f.goal.scrollIntoView({block:'center'})
 }
 const statuses=schemas.applications.find(x=>x[0]==='status')[3]
 let dragging=null
 function pipeline(){
  const apps=state.applications
  const counts=statuses.map(s=>apps.filter(x=>x.status===s).length)
- const submitted=counts[1]+counts[2]+counts[3]+counts[4]
- const metric=(label,n)=>'<div><small>'+label+'</small><h2>'+n+'</h2>'+bar(apps.length?n/apps.length*100:0)+'</div>'
- board.innerHTML='<h2>Your applications</h2><section class="numbers">'+metric('Tracked',apps.length)+metric('Submitted¹',submitted)+metric('Interviewing',counts[2])+metric('Offers',counts[3])+'</section><p>¹ Applied, interviewing, offer and rejected. Bars show shares of all tracked roles by current status.</p>'+
- '<p>Drag cards or use the status menu. '+btn('Add application','add')+btn('Search roles','go:explore')+'</p><div class="lanes">'+
+ listPane.hidden=!listMode
+ const tabs=['Board','List'].map((v,i)=>'<button data-do="layout:'+v.toLowerCase()+'" aria-pressed="'+(!!i===listMode)+'">'+v+'</button>').join('')
+ board.innerHTML=banner('Applications',apps.length?apps.length+' tracked role'+(apps.length===1?'':'s'):'Start your shortlist',apps.length?counts[1]+' applied   /   '+counts[2]+' interviewing   /   '+counts[3]+' offers':'Save a role from Explore or add one you found elsewhere.',btn(apps.length?'+ Add application':'Explore roles',apps.length?'add':'go:explore')+btn(apps.length?'Explore roles':'+ Add application',apps.length?'go:explore':'add'))+
+ '<header class="nxTools"><h3>Pipeline</h3><div>'+tabs+'</div></header>'
+ if(listMode)return
+ board.insertAdjacentHTML('beforeend','<div class="lanes">'+
  statuses.map((s,i)=>i>2&&!counts[i]?'':'<section data-lane="'+i+'"><h3>'+s+' · '+counts[i]+'</h3>'+
- (apps.map((a,j)=>a.status!==s?'':'<article draggable="true" data-index="'+j+'"><small>'+e(a.company)+'</small><h4>'+e(a.role)+'</h4><p>'+e(formatDate(a.deadline))+'</p><select aria-label="Status for '+e(a.company+' '+a.role)+'">'+statuses.map((v,k)=>'<option value="'+k+'" '+(i===k?'selected':'')+'>'+v+'</option>').join('')+'</select>'+btn('Practice','practice:'+j)+btn('Edit','edit:'+j)+'</article>').join('')||'<p>No roles yet</p>')+'</section>').join('')+'</div>'
+ (apps.map((a,j)=>a.status!==s?'':'<article draggable="true" data-index="'+j+'"><small>'+e(a.company)+'</small><h4>'+e(a.role)+'</h4><p>'+e(formatDate(a.deadline))+'</p><select aria-label="Status for '+e(a.company+' '+a.role)+'">'+statuses.map((v,k)=>'<option value="'+k+'" '+(i===k?'selected':'')+'>'+v+'</option>').join('')+'</select>'+btn('Practice','practice:'+j)+btn('Edit','edit:'+j)+'</article>').join('')||'<div class="nxEmpty">'+['Save a role to review later','Move a role here after applying','Track your interview rounds'][i]+'</div>')+'</section>').join('')+'</div>')
 }
 async function move(app,status){
  if(!app||!status||status===app.status)return
@@ -162,23 +216,26 @@ const filters=`<div class="filterRow">
 </div>`
 let cached,expires=0,loadingCatalog,directorySnapshot
 live.innerHTML=`
- <div class="exTitle"><div><h2>Explore jobs</h2><p>Search ${companies.length.toLocaleString()} employers across Greenhouse and Lever.</p></div>
+ <div class="exTitle"><div><h2>Explore jobs</h2><p>Search ${companies.length.toLocaleString()} employers with listed openings.</p></div>
  <button id="showSaved" aria-expanded="false">Saved searches</button></div>
  <div class="jobModes" role="group" aria-label="Job feed"><button id="allJobs" aria-pressed="true">All jobs</button><button id="forYou" aria-pressed="false">For You</button></div>
  <div id="savedList" hidden></div>
  <section class="finder">
  <form id="searchBoards">
- <select aria-label="Employer"><option value="">All employers</option>${companies.map(v=>'<option>'+e(v)+'</option>').join('')}</select>
- <input type="search" placeholder="Job title or company" aria-label="Keyword">
- <input type="search" placeholder="City, state or remote" aria-label="Location">
- <button>Search jobs →</button></form>
+ <label class="orgField">Employer<input type="search" list="orgNames" placeholder="Any company" aria-label="Employer"></label>
+ <label class="queryField">Find a role<input type="search" placeholder="Try AI internships in Baltimore" aria-label="Keyword" list="jobHints"></label>
+ <label>Location<input type="search" placeholder="City, state or remote" aria-label="Location" list="areaHints"></label>
+ <button>Search</button></form>
+ <datalist id="orgNames"></datalist><datalist id="jobHints"></datalist><datalist id="areaHints"></datalist>
+ <div class="searchGuide" id="intentBar"></div>
+ <details class="searchGuide"><summary>Search tips</summary>Try AI intern OR ML intern, "data analyst" or -senior. Locations match posting text without a distance radius. Paid looks for pay information. Seasons and years must appear in the title.</details>
  <div class="tools"><button id="filtersToggle" aria-expanded="false">Filters</button>
- <button id="interns">Internships</button><button id="fitJobs">Use my target role</button>
+ <button id="interns">Internships</button><button id="onlyRemote">Remote</button><button id="thisWeek">Past week</button><button id="fitJobs">Use my target role</button>
  <button id="freshJobs" hidden>Check live</button><button id="resetJobs">Reset</button>
  <button id="saveSearch">＋ Save search</button></div>
  <div id="options" hidden>${filters}<p>Work arrangement uses employer labels or title and location text. Date filters omit roles without a publish date. Check pay and eligibility with the employer.</p></div>
  <div id="searchMsg" role="status"></div></section>
- <p id="feedNotice" role="status"></p><details id="trends" hidden><summary>Hiring insights</summary><div id="trendBody"></div></details><div id="feed"></div>
+ <div class="sortLine"><p id="feedNotice" role="status"></p><select id="orderJobs" aria-label="Sort jobs"><option value="">Best match</option><option value="date">Newest first</option><option value="name">Company A-Z</option></select></div><details id="trends" hidden><summary>Hiring insights</summary><div id="trendBody"></div></details><div id="feed"></div>
  <p class="sourceNote">Employer discovery via <a href="https://github.com/SimplifyJobs/Summer2027-Internships">Simplify and Pitt CSC</a> and <a href="https://github.com/veresk06/open-ats-feed">Open ATS Feed</a>.</p>`
 const paths=document.createElement('details')
 paths.id='paths'
@@ -188,12 +245,23 @@ live.after(paths)
 let started=false,page=0
 let listings=[],selection=0
 const form=$('searchBoards'),feed=$('feed'),notice=$('feedNotice')
+const engine=makeJobSearch(marketTerms),rowCache=new WeakMap()
+let timer
+const hints=(id,items)=>$(id).replaceChildren(...items.map(n=>new Option(n,n)))
+hints('orgNames',companies)
+const exactOrg=v=>companies.find(n=>n.toLowerCase()===v.trim().toLowerCase())
+form.oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>search(false),260)}
+for(const [id,key,value] of [['onlyRemote','work','Remote'],['thisWeek','recent','Past 7 days']]){
+ $(id).onclick=()=>{$(key).value=$(key).value===value?'':value;search(false)}
+}
 const controls=[...form.elements].slice(0,3).concat([...$('options').querySelectorAll('select')])
 const values=()=>controls.map(c=>c.value.trim())
 function updateTools(){
  const count=values().slice(3).filter(Boolean).length
  $('filtersToggle').textContent=count?'Filters · '+count:'Filters'
- $('freshJobs').hidden=!controls[0].value
+ $('freshJobs').hidden=!exactOrg(controls[0].value)
+ $('onlyRemote').setAttribute('aria-pressed',$('work').value==='Remote')
+ $('thisWeek').setAttribute('aria-pressed',$('recent').value==='Past 7 days')
  $('interns').setAttribute('aria-pressed',$('level').value==='Internship')
  $('searchMsg').textContent=''
 }
@@ -209,6 +277,7 @@ function savedSearches(){
 }
 function restore(entry=[]){
  mode(false)
+ $('orderJobs').value=''
  controls.forEach((c,i)=>{c.value=entry[i]||''})
  updateTools()
  toggle('filtersToggle','options',entry.slice(3).some(Boolean))
@@ -242,6 +311,11 @@ async function fetchBoard(key){
  if(!res.ok)throw Error()
  return (await res.json()).filter(j=>j.hostedUrl?.startsWith('https://')).map(j=>({key,id:j.id,role:j.text,link:j.hostedUrl,location:j.categories?.location||'',company:employers[key]}))
  }
+ if(key.startsWith('ashby:')){
+ const res=await fetch('https://api.ashbyhq.com/posting-api/job-board/'+encodeURIComponent(key.slice(6)),{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(15000)})
+ if(!res.ok)throw Error()
+ return (await res.json()).jobs.filter(j=>j.isListed!==false&&j.title&&j.jobUrl?.startsWith('https://')).map(j=>({key,id:j.id,role:j.title,link:j.jobUrl,location:j.location||'',company:employers[key]}))
+ }
  if(key.includes(':'))throw Error()
 
  const res=await fetch('https://boards-api.greenhouse.io/v1/boards/'+key+'/jobs',{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(12000)})
@@ -250,23 +324,39 @@ async function fetchBoard(key){
  return data.jobs.filter(j=>j.title&&/^https:\/\//i.test(j.absolute_url)).map(j=>({role:j.title,company:employers[key],location:j.location?.name||'',link:j.absolute_url,id:j.id,key}))
 }
 $('fitJobs').onclick=()=>{
- if(!state.profile.targetRole){switchView('profile');$('profileForm').elements.targetRole.focus();return}
+ if(!state.profile.targetRole){switchView('profile');openProfile();$('profileForm').elements.targetRole.focus();return}
  form.elements[1].value=state.profile.targetRole
  form.requestSubmit()
 }
 $('freshJobs').onclick=()=>search(true)
 form.onsubmit=ev=>{ev.preventDefault();search(false)}
 async function search(force){
- started=true;updateTools();signature=profileKey();const ticket=++seq
+ clearTimeout(timer);started=true;updateTools();signature=profileKey();const ticket=++seq
  const [company,query,place,submit]=form.elements
- const selectedCompany=company.value
- if(force&&!company.value){notice.textContent='Choose one employer to check its board live.';company.focus();return}
+ const selectedCompany=exactOrg(company.value)
+ if(force&&!selectedCompany){notice.textContent='Choose one employer to check its board live.';company.focus();return}
  const level=$('level').value,year=$('grad').value,visa=$('visa').value,pay=$('pay').value
  const work=$('work').value,days=periodDays[$('recent').value],skillIndex=marketNames.indexOf($('skillFilter').value),now=Date.now()/1000
  const patterns={'Internship':/\bintern(s|ships?)?\b/i,'Entry level':/\b(entry[ -]level|junior|new grad(uate)?|early career|campus hire)\b/i,'Senior':/\b(senior|staff|principal|sr|lead)\b/i}
- const terms=query.value.trim().toLowerCase().split(/\s+/),area=place.value.trim().toLowerCase()
+ const request=parseJobRequest(query.value)
+ const bar=$('intentBar')
+ bar.replaceChildren()
+ function suggestion(label,value){
+  const button=document.createElement('button')
+  button.type='button';button.textContent=label
+  button.onclick=()=>{query.value=value;search(false);query.focus()}
+  bar.append(button)
+ }
+ if(!query.value.trim()){
+  for(const example of ['Remote AI internships','Python jobs in MD','SWE intern posted last week'])suggestion(example,example)
+ }else{
+  for(const tag of request.tags)suggestion(tag.label+' \u00d7',tag.remove)
+ }
+ const alternatives=request.tags.map(()=>0)
+ const rank=engine.compile(request.text,place.value,selectedCompany?'':company.value)
+ const order=$('orderJobs').value
  submit.disabled=$('freshJobs').disabled=$('fitJobs').disabled=true
- $('trends').hidden=true;notice.textContent='Searching employer boards…';feed.replaceChildren()
+ $('trends').hidden=true;notice.textContent=force?'Checking live jobs...':cached?'Updating matches...':'Loading job catalog...'
  let catalog={}
  try{
  if(!cached||Date.now()>expires){
@@ -282,24 +372,45 @@ async function search(force){
  directorySnapshot=catalog
  employers=Object.fromEntries(Object.entries(catalog).map(([k,v])=>[k,v.company]))
  companies=[...new Map(Object.values(employers).map(v=>[v.toLowerCase(),v])).values()].sort((a,b)=>a.localeCompare(b))
- company.replaceChildren(new Option('All employers',''),...companies.map(n=>new Option(n,n)))
- company.value=selectedCompany
- live.querySelector('.exTitle p').textContent='Search '+companies.length.toLocaleString()+' employers across Greenhouse and Lever.'
+ hints('orgNames',companies)
+ const rows=Object.values(catalog).flatMap(b=>b.jobs||[])
+ const common=i=>{
+ const counts=new Map()
+ for(const r of rows)if(r[i])counts.set(r[i],(counts.get(r[i])||0)+1)
+ return [...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a)).slice(0,250)
+ }
+ hints('jobHints',[...marketNames,...common(1)])
+ hints('areaHints',['Remote',...common(2)])
+ updateTools()
+ live.querySelector('.exTitle p').textContent='Search '+companies.length.toLocaleString()+' employers with listed openings.'
  }
  const keys=Object.keys(employers).filter(k=>!selectedCompany||employers[k].toLowerCase()===selectedCompany.toLowerCase())
- const dates=[]
+ if(selectedCompany&&!keys.length){
+  submit.disabled=$('freshJobs').disabled=$('fitJobs').disabled=false
+  notice.textContent='This employer has no openings in the latest catalog.'
+  listings=[];page=0;selection=0;drawFeed();return
+ }
+ const dates=[],fallback=[]
  async function loadBoard(key){
  const bucket=catalog?.[key],stamp=Date.parse(bucket?.checked)
+ if(!force&&bucket&&rowCache.has(bucket)){dates.push(stamp);return rowCache.get(bucket)}
  const rows=(bucket?.jobs||[]).filter(r=>/^https:\/\//i.test(r[3])).map(([id,role,location,link,salary,sponsor,years,posted,work,ids])=>({id,role,location,link,salary,sponsor,years,posted,work,ids:ids?.includes(reactAlias)?[...new Set(ids.map(canonicalSkill))]:ids,key,company:employers[key]}))
  if(!force&&bucket&&Number.isFinite(stamp)){
  dates.push(stamp)
- return rows
+ const indexed=rows.map(engine.index);rowCache.set(bucket,indexed);return indexed
  }
- if(!company.value)throw Error()
- const fresh=await fetchBoard(key)
+ if(!selectedCompany)throw Error()
+ let fresh
+ try{fresh=await fetchBoard(key)}
+ catch(err){
+  if(!bucket||!Number.isFinite(stamp))throw err
+  fallback.push(key)
+  dates.push(stamp)
+  return rows.map(engine.index)
+ }
  const old=new Map(rows.map(r=>[String(r.id),r]))
  dates.push(Date.now())
- return fresh.map(r=>({...old.get(String(r.id)),...r}))
+ return fresh.map(r=>({...old.get(String(r.id)),...r})).map(engine.index)
  }
  // Limit live requests to the selected employer.
  const results=[]
@@ -325,29 +436,48 @@ async function search(force){
  const priority=reasons=>reasons.length+3*reasons.filter(t=>target.includes(t)).length
  const internTarget=/\bintern(ship)?\b/i.test(state.profile.targetRole)
  const relevant=x=>!personal||(!tracked.has(x.link)&&x.reasons.some(t=>specific.includes(t))&&(!internTarget||patterns.Internship.test(x.role)))
- listings=results.flatMap(r=>r.value||[]).filter(x=>terms.every(t=>t==='intern'?/\bintern(s|ships?)?\b/i.test(x.role):(x.role+' '+x.company).toLowerCase().includes(t))&&x.location.toLowerCase().includes(area))
+ listings=results.flatMap(r=>r.value||[])
  .filter(x=>(!level||patterns[level].test(x.role))&&(!year||x.years?.includes(year))&&(!visa||(x.sponsor||'Unknown')===visa)&&(!pay||x.salary))
  .filter(x=>(!work||(x.work||'Unspecified')===work)&&(!days||(x.posted&&x.posted<=now&&now-x.posted<=days*86400))&&(skillIndex<0||x.ids?.includes(skillIndex)))
+ .filter(x=>{x.matchRank=rank(x)
+ if(x.matchRank<0)return false
+ let missed=-1
+ for(let i=0;i<request.tags.length;i++){
+  if(request.tags[i].test(x))continue
+  if(missed!==-1)return false
+  missed=i
+ }
+ if(missed===-1)return true
+ if(!personal)alternatives[missed]++
+ return false})
  .filter(x=>{if(seen.has(x.link))return false;seen.add(x.link);return true})
  .map(x=>{
+ if(!personal)return x
  const words=new Set(x.role.toLowerCase().split(/[^a-z0-9+#]+/))
  const reasons=tokens.filter(t=>words.has(t))
  return {...x,reasons,score:personal?priority(reasons):0}
  })
  .filter(relevant)
- if(personal)listings.sort((a,b)=>b.score-a.score)
- else if(days)listings.sort((a,b)=>b.posted-a.posted)
+ if(order==='date')listings.sort((a,b)=>(b.posted||0)-(a.posted||0))
+ else if(order==='name')listings.sort((a,b)=>a.company.localeCompare(b.company))
+ else if(personal||query.value.trim()||days)listings.sort((a,b)=>(b.score||0)-(a.score||0)||b.matchRank-a.matchRank||(b.posted||0)-(a.posted||0))
+ if(!listings.length&&!personal&&dates.length){
+  alternatives.forEach((count,i)=>{
+   if(count)suggestion('Remove '+request.tags[i].label+' ('+count.toLocaleString()+' matches)',request.tags[i].remove)
+  })
+ }
  showTrends();page=0;selection=0
  if(personal)$('searchMsg').textContent=specific.length?'Based on your target role and skills. Tracked postings are excluded.':'Add a specific role or skill to get recommendations.'
- notice.textContent=(failed.length===keys.length?'Could not reach the job boards. Try again later.':fmt(listings.length)+' matching role'+(listings.length===1?'':'s')+' · '+dates.length+(dates.length===1?' board':' boards')+' · Oldest check '+new Date(Math.min(...dates)).toLocaleString()+(personal&&tokens.length?' · Ranked by shared title terms':''))+(failed.length?' · Unavailable: '+failed.slice(0,4).map(k=>employers[k]).join(', ')+(failed.length>4?' and '+(failed.length-4)+' more':''):'')
+ notice.textContent=(failed.length===keys.length?'Could not reach the job boards. Try again later.':listings.length.toLocaleString()+' matching role'+(listings.length===1?'':'s')+' · '+dates.length+(dates.length===1?' board':' boards')+' · Oldest check '+new Date(Math.min(...dates)).toLocaleString()+(personal&&tokens.length?' · Ranked by shared title terms':''))+(failed.length?' · Unavailable: '+failed.slice(0,4).map(k=>employers[k]).join(', ')+(failed.length>4?' and '+(failed.length-4)+' more':''):'')
  if(dates.length&&Date.now()-Math.min(...dates)>86400000)notice.textContent+=' · Snapshot older than 24 hours. Verify with employer.'
- if(force)notice.textContent+=' · Details from catalog snapshot.'
+ if(fallback.length)notice.textContent+=' · Live check failed for '+fallback.length+' board(s). Showing saved listings for those boards.'
+ else if(force&&dates.length)notice.textContent+=' · Details from catalog snapshot.'
  drawFeed()
 }
 function drawFeed(){
  const x=listings[selection]
  if(personal&&!x&&cached){feed.innerHTML='<section class="paper"><h3>No matching recommendations yet</h3><p>Set a target role, add skills or broaden your search.</p>'+btn('Edit profile','go:profile')+btn('Add skills','go:skills')+btn('Browse all','resetJobs')+'</section>';return}
- if(!x){feed.innerHTML='<section class="paper"><h3>No roles to display</h3><p>Try fewer filters or search a broader location.</p>'+btn('Clear filters','resetJobs')+'</section>';return}
+ if(!x){feed.innerHTML='<section class="paper"><h3>No roles to display</h3><p>Remove a search tag above to broaden your results, or clear all filters.</p>'+btn('Clear filters','resetJobs')+'</section>';return}
  const saved=state.applications.some(a=>a.link===x.link)
  const total=Math.ceil(listings.length/10)
  const logo=name=>typeof brandMarks!=='undefined'&&Object.hasOwn(brandMarks,name)?
@@ -430,11 +560,15 @@ document.addEventListener('click',async ev=>{
  if(!b)return
  const [act,arg]=b.dataset.do.split(':')
  try{
- if(act==='go')switchView(arg)
+ if(act==='go'){switchView(arg);if(arg==='profile')openProfile()}
+ if(act==='profileEdit')openProfile()
+ if(act==='layout'){listMode=arg==='list';pipeline();board.querySelector('[aria-pressed=true]').focus()}
  if(act==='add')$('newApp').click()
  if(act==='practice')startPractice('applications',arg)
  if(act==='edit')openEdit('applications',state.applications[arg].id)
- if(act==='draft')draft()
+ if(act==='starter')draft(starters[arg])
+ if(act==='updateNext')openEdit('goals',nextGoal(state.goals).id)
+ if(act==='draft')draft();if(act==='goalEdit')openGoal()
  if(act==='skill'){$('skillFilter').value=marketNames[arg];toggle('filtersToggle','options',true);$('trends').open=false;search(false)}
  if(act==='restore')restore(state.searches[arg])
  if(act==='forget'){state.searches.splice(+arg,1);saveState();savedSearches()}
@@ -452,6 +586,6 @@ window.renderStudio=()=>{
  if(currentView==='applications')pipeline()
  if(currentView==='goals')roadmap()
  if(currentView==='profile')identity()
- if(currentView==='explore'){savedSearches();if(!started||signature!==profileKey())search(false);else drawFeed()}
+ if(currentView==='explore'){savedSearches();if(!started||Date.now()>expires||signature!==profileKey())search(false);else drawFeed()}
 }
 })()

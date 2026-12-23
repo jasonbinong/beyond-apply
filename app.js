@@ -1136,6 +1136,7 @@ async function addFromForm(event, collection) {
       saveState();
     }
     form.reset();
+    form.closest('.nxEditor')?.close();
     render();
   } catch (error) {
     showError(error);
@@ -1179,6 +1180,7 @@ async function saveProfile(event) {
       addActivity("Updated career profile");
       saveState();
     }
+    els.profileForm.closest('.nxEditor')?.close();
     render();
   } catch (error) {
     showError(error);

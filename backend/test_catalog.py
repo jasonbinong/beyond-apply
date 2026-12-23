@@ -43,3 +43,30 @@ class SignalsTests(unittest.TestCase):
         ids = signals({}, '', '', 'SQL, SQL and JavaScript, C++ or C#')[2]
         self.assertEqual({terms[i].split('|')[0] for i in ids}, {'SQL','JavaScript','C++','C#'})
         self.assertEqual(len(ids), 4)
+
+class SnapshotTests(unittest.TestCase):
+    def test_volume_guard(self):
+        from export_jobs import guard_volume
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'jobs.json'
+            previous = {k: {'jobs': [1]*250} for k in 'abcd'}
+            path.write_text(json.dumps(previous))
+            guard_volume(path, {k: previous[k] for k in 'abc'})
+            with self.assertRaises(ValueError):
+                guard_volume(path, {'a': {'jobs': [1]*1000}})
+            with self.assertRaises(ValueError):
+                guard_volume(path, {k: {'jobs': [1]} for k in previous})
+            self.assertEqual(json.loads(path.read_text()), previous)
+
+    def test_expired_board_omitted(self):
+        from datetime import timedelta
+        from catalog import replace
+        db = sqlite3.connect(':memory:')
+        db.executescript('CREATE TABLE sources(board TEXT PRIMARY KEY,checked); CREATE TABLE postings(board,id,role,location,link,details);')
+        now = datetime.now(timezone.utc)
+        for key, hours in [('old',25), ('new',1)]:
+            replace(db,key,[(key,1,'Developer','NY','https://example.org/'+key,'["","",[]]')],(now-timedelta(hours=hours)).isoformat())
+        with tempfile.TemporaryDirectory() as tmp:
+            export(db, {'old':'Old','new':'New'}, Path(tmp))
+            self.assertEqual(list(json.loads((Path(tmp)/'jobs.json').read_text())), ['new'])
+        db.close()

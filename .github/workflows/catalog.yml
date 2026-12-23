@@ -1,7 +1,7 @@
 name: Refresh job catalog
 on:
   schedule:
-    - cron: '17 9 * * *'
+    - cron: '17 3,15 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,12 +18,22 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s backend -p test_catalog.py
+      - name: Discover internship and new graduate employers
+        continue-on-error: true
+        run: python backend/discover.py
       - run: python backend/catalog.py
+      - name: Verify additional employers on Sundays
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date -u +%u)" = 7 ] && [ "$(date -u +%H)" -lt 12 ]; then
+            python backend/expand.py --limit 40 && python backend/export_jobs.py
+          fi
+      - run: node test-search.cjs
       - name: Commit only public data
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- jobs.json employers.js
+          git add -- jobs.json employers.js backend/boards.json backend/open-ats-feed.LICENSE
           git diff --cached --quiet && exit 0
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public employer catalog'
           gh auth setup-git

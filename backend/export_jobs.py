@@ -11,6 +11,17 @@ def identity(link):
     return url.netloc.lower(), url.path.rstrip('/'), tuple(query)
 
 
+def guard_volume(path, boards):
+    """Avoid replacing a healthy snapshot with a partial provider response."""
+    if not path.exists():
+        return
+    previous = json.loads(path.read_text(encoding="utf-8"))
+    before = sum(len(board["jobs"]) for board in previous.values())
+    after = sum(len(board["jobs"]) for board in boards.values())
+    if before >= 1000 and (after < before * .75 or len(boards) < len(previous) * .75):
+        raise ValueError(f"Unexpected catalog drop ({before} to {after} jobs). Previous export retained.")
+
+
 def export(conn, directory, root):
     cutoff = datetime.now(timezone.utc) - timedelta(hours=24)
     boards, links, fingerprints = {}, set(), {}
@@ -34,6 +45,7 @@ def export(conn, directory, root):
             boards[key] = {"company": name, "checked": checked, "jobs": jobs}
     if not boards:
         raise ValueError("No current postings")
+    guard_volume(root / "jobs.json", boards)
     names = {k: directory[k] for k in sorted(boards, key=lambda k: directory[k].casefold())}
     for file, body in [('jobs.json', json.dumps(boards, separators=(',', ':'))),
                        ('employers.js', 'const nexusEmployers = '+json.dumps(names, indent=2)+';\n')]:
