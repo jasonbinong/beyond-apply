@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an improvement for Nexus AI
+about: Suggest an improvement for Beyond Apply
 title: "[Feature] "
 labels: enhancement
 assignees: ""
@@ -12,7 +12,7 @@ What student workflow or product gap does this solve?
 
 ## Proposed Solution
 
-What should Nexus AI do?
+What should Beyond Apply do?
 
 ## Acceptance Criteria
 

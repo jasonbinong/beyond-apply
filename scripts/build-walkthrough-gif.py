@@ -68,7 +68,7 @@ def centered_text(draw, box, value, fill=INK, font_obj=F_BODY):
 def draw_header(draw):
     rounded(draw, (44, 34, 104, 94), 16, GREEN)
     text(draw, (59, 50), "NX", (255, 255, 255), F_LOGO)
-    text(draw, (122, 40), "NEXUS AI", INK, F_H2)
+    text(draw, (122, 40), "NEXUS", INK, F_H2)
     text(draw, (122, 72), "Career command center for college students", MUTED, F_SMALL)
 
 
@@ -135,7 +135,7 @@ def shell_slide():
     draw_header(draw)
 
     text(draw, (56, 150), "CAREER OPERATING SYSTEM", GOLD, F_SMALL)
-    text(draw, (54, 190), "Nexus AI", INK, F_TITLE)
+    text(draw, (54, 190), "Beyond Apply", INK, F_TITLE)
     text(draw, (58, 280), "One workspace for applications,", MUTED, F_BODY)
     text(draw, (58, 316), "projects, networking, resumes,", MUTED, F_BODY)
     text(draw, (58, 352), "interviews, skills, and goals.", MUTED, F_BODY)
@@ -170,7 +170,7 @@ def dashboard_slide():
     text(draw, (56, 150), "READINESS DASHBOARD", GREEN, F_SMALL)
     text(draw, (54, 188), "From tracking", INK, F_H1)
     text(draw, (54, 238), "to next steps", INK, F_H1)
-    text(draw, (58, 326), "Nexus turns your saved career data", MUTED, F_BODY)
+    text(draw, (58, 326), "Beyond Apply turns your saved career data", MUTED, F_BODY)
     text(draw, (58, 362), "into a readiness score and plan.", MUTED, F_BODY)
 
     draw_window(draw, 502, 112, 724, 540)
@@ -203,7 +203,7 @@ def resume_slide():
 
     draw_window(draw, 502, 112, 724, 540)
     card(draw, (532, 176, 842, 620), "Resume Vault")
-    text(draw, (562, 260), "Nexus AI | JavaScript, Python,", INK, F_SMALL)
+    text(draw, (562, 260), "Beyond Apply | JavaScript, Python,", INK, F_SMALL)
     text(draw, (562, 292), "FastAPI, SQLite", INK, F_SMALL)
     bullets = [
         "Built a full-stack career OS",

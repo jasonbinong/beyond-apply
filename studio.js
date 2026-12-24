@@ -10,7 +10,7 @@ const bar=n=>'<div class="track"><div style="width:'+n+'%"></div></div>'
 const hero=(label,title,body)=>'<section class="pitch"><small>'+e(label)+'</small><h2>'+e(title)+'</h2>'+body+'</section>'
 $('quickMatch').onclick=()=>switchView('focus')
 const brand=document.querySelector('.sidebar .brand')
-brand.tabIndex=0;brand.setAttribute('role','button');brand.setAttribute('aria-label','Nexus AI home')
+brand.tabIndex=0;brand.setAttribute('role','button');brand.setAttribute('aria-label','Beyond Apply home')
 brand.onclick=()=>switchView('journey')
 brand.onkeydown=ev=>{if(['Enter',' '].includes(ev.key)){ev.preventDefault();brand.click()}}
 const strip=$('profileForm').closest('.profile-strip')
@@ -58,7 +58,7 @@ if(demoMode)document.querySelector('.workspace').prepend(demo)
 else $('journeyView').after(demo)
 function identity(){
  const p=state.profile
- mast.innerHTML=banner('Career profile',p.displayName||'Make Nexus yours',[p.major,p.targetRole].filter(Boolean).join(' / ')||'Choose a target role to personalize your search and skill plan.',btn('Edit profile','profileEdit')+btn('Resume','go:resume')+btn('Projects','go:projects'))
+ mast.innerHTML=banner('Career profile',p.displayName||'Make Beyond Apply yours',[p.major,p.targetRole].filter(Boolean).join(' / ')||'Choose a target role to personalize your search and skill plan.',btn('Edit profile','profileEdit')+btn('Resume','go:resume')+btn('Projects','go:projects'))
  const steps=[
   ['Target role',p.targetRole?.trim(),'profileEdit'],
   ['Skills',state.skills.length,'go:skills'],
@@ -73,7 +73,7 @@ window.simulateCoverage=(report,hits,gaps)=>{
  const sim=document.createElement('section')
  sim.className='studio scenario'
  const total=hits.length+gaps.length
- sim.innerHTML='<small>Nexus What If</small><h2>What if you added evidence?</h2><div aria-live="polite"></div><p>Try adding missing terms to see projected keyword coverage. Your resume stays unchanged. This does not predict hiring outcomes.</p>'+
+ sim.innerHTML='<small>Beyond Apply What If</small><h2>What if you added evidence?</h2><div aria-live="polite"></div><p>Try adding missing terms to see projected keyword coverage. Your resume stays unchanged. This does not predict hiring outcomes.</p>'+
  gaps.map(x=>'<label><input type="checkbox"> '+e(x.name)+'</label>').join('')+
  (gaps.length?btn('Reset scenario','reset'):'All recognized terms appear in your resume.')
  function draw(){
@@ -587,7 +587,7 @@ async function dashboard(){
   return '<button class="marketRow" data-do="drill:'+type+'" data-key="'+e(String(label))+'"><span>'+e(label)+'</span><strong>'+num(n)+'</strong><small>'+(100*n/base).toFixed(1)+'%</small><i style="width:'+100*n/items[0][1]+'%"></i></button>'
  }).join('')+'</section>'
  intel.innerHTML='<div class="marketHead"><small>MARKET INTELLIGENCE</small><h2>Who’s hiring?</h2><p>Oldest board check '+new Date(check).toLocaleString()+(Date.now()-check>86400000?' · Snapshot older than 24 hours':'')+'</p><div>'+segments.map((s,i)=>'<button aria-pressed="'+(segment===s)+'" data-do="segment:'+i+'">'+s+'</button>').join('')+'</div><div class="marketStats">'+[['Listings',m.total],['Employers',m.companies],['Internships',m.interns],['Pay mentioned',m.pay]].map(([label,n])=>'<div><b>'+num(n)+'</b>'+label+'</div>').join('')+'</div></div>'+
- '<p>Select a row to open matching jobs in Explore. Bars compare counts with the leading result. Percentages use the total shown in each panel.</p><div class="marketGrid">'+chart('Skills mentioned',m.terms,'terms',m.scanned)+chart('Top employers',m.orgs,'orgs',m.total)+chart('Work arrangement',m.modes,'modes',m.total)+'</div><p>One snapshot of the Nexus catalog. Skill mentions may be optional. Internship and entry-level labels come from titles.</p>'
+ '<p>Select a row to open matching jobs in Explore. Bars compare counts with the leading result. Percentages use the total shown in each panel.</p><div class="marketGrid">'+chart('Skills mentioned',m.terms,'terms',m.scanned)+chart('Top employers',m.orgs,'orgs',m.total)+chart('Work arrangement',m.modes,'modes',m.total)+'</div><p>One snapshot of the Beyond Apply catalog. Skill mentions may be optional. Internship and entry-level labels come from titles.</p>'
 }
 function drill(type,key){
  const entry=Array(controls.length).fill('')

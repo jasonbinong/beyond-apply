@@ -1,8 +1,12 @@
-# Nexus AI
+# Beyond Apply
 
-![Nexus AI career path thumbnail](assets/nexus-thumbnail.png)
+[Open the app](https://jasonbinong.github.io/Nexus-AI/) · [Market Intelligence](https://jasonbinong.github.io/Nexus-AI/?view=intelligence) · [Case study](https://jasonbinong.github.io/nexus-case-study.html)
 
-Nexus AI is a student career operating system for college students preparing for internships, fellowships, and early-career opportunities. It brings applications, certifications, projects, networking, interview prep, resume notes, goals, readiness scoring, and coaching into one organized workspace.
+![Beyond Apply career intelligence](assets/beyond-apply.png)
+
+Beyond Apply helps students explore employer postings, compare similar openings and track applications. Try **Intelligence → Internships → Python**, then open a listing and select **Find similar roles**.
+
+The catalog refresh workflow runs twice daily. Check the displayed timestamps and confirm availability on the employer’s site. The original Nexus-AI repository address preserves existing links.
 
 ## Career Journey
 
@@ -25,7 +29,7 @@ The workflow is scheduled for 03:17 and 15:17 UTC on the GitHub default branch w
 
 ## IBM SkillsBuild AI Builders Challenge
 
-Nexus AI was submitted and published for the July 2026 IBM SkillsBuild AI Builders Challenge. The challenge version frames Nexus as an AI-assisted career readiness coach for students.
+Beyond Apply was submitted and published for the July 2026 IBM SkillsBuild AI Builders Challenge. The challenge version frames Beyond Apply as an AI-assisted career readiness coach for students.
 
 Challenge materials:
 
@@ -38,7 +42,7 @@ Challenge materials:
 
 Challenge pitch:
 
-> Nexus AI helps college students turn scattered internship preparation into a trackable career workspace with readiness scoring, skill-gap analysis, priority alerts, and weekly next actions.
+> Beyond Apply helps college students turn scattered internship preparation into a trackable career workspace with readiness scoring, skill-gap analysis, priority alerts, and weekly next actions.
 
 ## Live Links
 
@@ -51,7 +55,7 @@ Challenge pitch:
 
 Students often manage career preparation across scattered tools: job boards, spreadsheets, notes apps, resume drafts, calendar reminders, saved links, and disconnected advice. That makes it hard to know what is urgent, what proof is missing, and what to do next.
 
-Nexus AI turns that scattered workflow into a single dashboard where a student can track progress, save evidence, compare readiness, and generate a weekly action plan.
+Beyond Apply turns that scattered workflow into a single dashboard where a student can track progress, save evidence, compare readiness, and generate a weekly action plan.
 
 ## What It Does
 
@@ -67,7 +71,7 @@ Nexus AI turns that scattered workflow into a single dashboard where a student c
 
 ## Privacy And First-Run Behavior
 
-Nexus AI should never open with a real person's profile as the default workspace.
+Beyond Apply should never open with a real person's profile as the default workspace.
 
 - New users start with blank profile fields
 - Name, email, major, target role, graduation, and weekly hours are not prefilled
@@ -89,7 +93,7 @@ Nexus AI should never open with a real person's profile as the default workspace
 
 ## Product Walkthrough
 
-![Nexus AI product walkthrough](assets/nexus-ai-product-walkthrough.gif)
+![Beyond Apply product walkthrough](assets/nexus-ai-product-walkthrough.gif)
 
 ## Feature Modules
 
@@ -234,7 +238,7 @@ https://nexus-ai-api-upkl.onrender.com/health
 - Add authentication with Clerk or Firebase
 - Move production persistence from SQLite to PostgreSQL
 - Add private user accounts and role-based access controls
-- Connect CareerLens recommendations into Nexus skill planning
+- Connect CareerLens recommendations into Beyond Apply skill planning
 - Add LLM-powered resume feedback and weekly coaching
 - Add frontend unit tests and broader backend coverage
 - Add mentor/peer feedback workflows

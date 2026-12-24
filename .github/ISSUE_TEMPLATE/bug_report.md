@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a problem in Nexus AI
+about: Report a problem in Beyond Apply
 title: "[Bug] "
 labels: bug
 assignees: ""

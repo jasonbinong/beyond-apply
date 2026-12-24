@@ -1,8 +1,8 @@
-# Nexus AI Resume Entry
+# Beyond Apply Resume Entry
 
 ## Recommended Project Entry
 
-**Nexus AI | JavaScript, Python, FastAPI, SQLite, Render, GitHub Pages**
+**Beyond Apply | JavaScript, Python, FastAPI, SQLite, Render, GitHub Pages**
 
 - Built and deployed a full-stack student career operating system that tracks applications, certifications, projects, networking, interviews, skills, resume notes, and goals in one workspace.
 - Developed a FastAPI + SQLite backend with workspace import/export, CRUD endpoints, readiness analytics, and production CORS configuration for a GitHub Pages frontend.
@@ -10,7 +10,7 @@
 
 ## Shorter Version
 
-**Nexus AI | JavaScript, Python, FastAPI, SQLite, Render**
+**Beyond Apply | JavaScript, Python, FastAPI, SQLite, Render**
 
 - Built a full-stack career dashboard for college students with application tracking, project proof, resume feedback, skill-gap analysis, and weekly planning.
 - Deployed a FastAPI backend on Render and connected it to a GitHub Pages frontend with automatic production API detection.

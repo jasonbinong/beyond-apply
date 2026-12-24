@@ -1,8 +1,8 @@
-# Nexus AI Auth + PostgreSQL Upgrade Plan
+# Beyond Apply Auth + PostgreSQL Upgrade Plan
 
 ## Goal
 
-Turn Nexus AI from a portfolio-grade full-stack product into a multi-user student career platform where each student has a private workspace.
+Turn Beyond Apply from a portfolio-grade full-stack product into a multi-user student career platform where each student has a private workspace.
 
 ## Recommended Stack
 
@@ -32,4 +32,4 @@ Turn Nexus AI from a portfolio-grade full-stack product into a multi-user studen
 
 ## Why This Matters
 
-Authentication and PostgreSQL are the two upgrades that make Nexus AI feel like a real startup product instead of a single-user dashboard. They create the foundation for accounts, persistence, student privacy, cohort analytics, and future AI coaching.
+Authentication and PostgreSQL are the two upgrades that make Beyond Apply feel like a real startup product instead of a single-user dashboard. They create the foundation for accounts, persistence, student privacy, cohort analytics, and future AI coaching.

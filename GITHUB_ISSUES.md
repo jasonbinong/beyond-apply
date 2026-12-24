@@ -4,11 +4,11 @@ Copy these into GitHub Issues when you want to show the public roadmap more visi
 
 ## Issue 1: Add Clerk Authentication And Private Student Workspaces
 
-**Goal:** Add user accounts so each student can save a private Nexus AI workspace.
+**Goal:** Add user accounts so each student can save a private Beyond Apply workspace.
 
 **Tasks:**
 - Add Clerk sign-in and sign-up to the frontend
-- Send Clerk JWTs with Nexus API requests
+- Send Clerk JWTs with Beyond Apply API requests
 - Verify Clerk tokens in FastAPI using the JWKS endpoint
 - Create or fetch a `users` row from the verified auth subject
 - Scope every profile, application, project, skill, goal, resume note, and activity query by `user_id`
@@ -66,12 +66,12 @@ Copy these into GitHub Issues when you want to show the public roadmap more visi
 
 ### Connect CareerLens AI Reports
 
-**Goal:** Let students import CareerLens AI outputs into Nexus AI.
+**Goal:** Let students import CareerLens AI outputs into Beyond Apply.
 
 **Tasks:**
 - Define CareerLens report format
 - Add import UI
-- Convert missing skills into Nexus skill gaps
+- Convert missing skills into Beyond Apply skill gaps
 - Convert project recommendations into goals
 
 **Labels:** integration, product

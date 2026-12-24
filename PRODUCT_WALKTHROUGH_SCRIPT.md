@@ -1,12 +1,12 @@
-# Nexus AI Product Walkthrough Script
+# Beyond Apply Product Walkthrough Script
 
 Use this for a 60-90 second LinkedIn, portfolio, or application walkthrough.
 
 ## Opening
 
-Hi, I am Jason Binong, and this is Nexus AI, a student career operating system I built to help college students manage the full internship preparation process in one place.
+Hi, I am Jason Binong, and this is Beyond Apply, a student career operating system I built to help college students manage the full internship preparation process in one place.
 
-Instead of tracking applications, certifications, projects, networking, interview prep, resume notes, and goals across scattered documents, Nexus AI brings those workflows into one dashboard.
+Instead of tracking applications, certifications, projects, networking, interview prep, resume notes, and goals across scattered documents, Beyond Apply brings those workflows into one dashboard.
 
 ## Walkthrough
 
@@ -24,7 +24,7 @@ Students can store portfolio projects with tech stacks, links, stages, and impac
 
 Next, show the Skills Lab.
 
-Nexus AI compares the student's target role against their saved skills and shows gaps. For example, if the target role is Data Analyst Intern, the app checks for skills like SQL, Excel, Power BI, data analysis, and communication.
+Beyond Apply compares the student's target role against their saved skills and shows gaps. For example, if the target role is Data Analyst Intern, the app checks for skills like SQL, Excel, Power BI, data analysis, and communication.
 
 Next, mention backend mode.
 
@@ -34,4 +34,4 @@ The public GitHub Pages version works with browser localStorage, but I also buil
 
 This project helped me practice JavaScript state management, frontend UX, API design, database modeling, and full-stack integration. More importantly, it solves a real problem I see for students: career preparation is not one task, it is a system.
 
-My next steps are authentication, PostgreSQL deployment, and connecting CareerLens AI recommendations directly into Nexus AI.
+My next steps are authentication, PostgreSQL deployment, and connecting CareerLens AI recommendations directly into Beyond Apply.

@@ -1,15 +1,15 @@
 :root {
-  --bg: #f3f7f2;
+  --bg: #f8f9fc;
   --paper: #fffefa;
-  --paper-2: #eef5ee;
-  --ink: #1e241f;
-  --muted: #637066;
-  --line: #d4dfd4;
-  --charcoal: #17231f;
-  --blue: #2f6f73;
-  --green: #4f7d42;
+  --paper-2: #ede9fe;
+  --ink: #101828;
+  --muted: #5146db;
+  --line: #dfe2f1;
+  --charcoal: #101828;
+  --blue: #393392;
+  --green: #393392;
   --gold: #b8842c;
-  --mint: #a9dfbf;
+  --mint: #c9c4ff;
   --coral: #c56f4f;
   --red: #a64c4c;
   --shadow: 0 24px 70px rgba(23, 35, 31, 0.12);
@@ -112,7 +112,7 @@ textarea {
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
-  color: #425047;
+  color: #393392;
   font-size: 0.82rem;
   font-weight: 800;
   cursor: pointer;
@@ -171,7 +171,7 @@ textarea {
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
-  color: #425047;
+  color: #393392;
   font-size: 0.82rem;
   font-weight: 800;
   cursor: pointer;
@@ -362,7 +362,7 @@ h3 {
 }
 
 .primary-button:hover {
-  background: #0f1815;
+  background: #101828;
 }
 
 .secondary-button {
@@ -419,7 +419,7 @@ h3 {
   border-radius: 50%;
   background:
     radial-gradient(circle at center, var(--paper) 0 52%, transparent 53%),
-    conic-gradient(var(--green) 0 calc(var(--score, 0) * 1%), #dce7dc calc(var(--score, 0) * 1%) 100%);
+    conic-gradient(var(--green) 0 calc(var(--score, 0) * 1%), #dfe2f1 calc(var(--score, 0) * 1%) 100%);
   color: var(--charcoal);
   font-weight: 900;
 }
@@ -979,7 +979,7 @@ textarea {
   padding: 5px 9px;
   border-radius: 6px;
   background: rgba(169, 223, 191, 0.28);
-  color: #244c3a;
+  color: #393392;
   font-size: 0.78rem;
   font-weight: 900;
 }
@@ -988,7 +988,7 @@ textarea {
   height: 10px;
   margin-top: 10px;
   overflow: hidden;
-  background: #dce7dc;
+  background: #dfe2f1;
 }
 
 .progress-fill {
@@ -1124,15 +1124,15 @@ a:hover {
 :root {
   --bg: #f7f9fc;
   --paper: #ffffff;
-  --paper-2: #f3f6fb;
+  --paper-2: #f8f9fc;
   --ink: #101828;
   --muted: #667085;
-  --line: #e4e7ec;
+  --line: #ede9fe;
   --charcoal: #101828;
   --blue: #155eef;
-  --green: #16866f;
+  --green: #393392;
   --gold: #b7791f;
-  --mint: #dff6ea;
+  --mint: #ede9fe;
   --coral: #c96f52;
   --red: #b42318;
   --shadow: 0 16px 42px rgba(16, 24, 40, 0.08);
@@ -1292,8 +1292,8 @@ h2 {
 }
 
 .sync-pill.online {
-  background: #e8f7f1;
-  border-color: #b7e4d3;
+  background: #ede9fe;
+  border-color: #dfe2f1;
   color: var(--green);
 }
 

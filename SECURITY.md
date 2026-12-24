@@ -6,7 +6,7 @@ This is a student-built portfolio project. The current public version is the onl
 
 ## Data Stored
 
-Nexus AI may store:
+Beyond Apply may store:
 
 - Career profile details
 - Internship applications
@@ -18,7 +18,7 @@ Nexus AI may store:
 - Resume notes
 - Career goals
 
-Do not store passwords, financial information, government IDs, private health information, or other sensitive personal data in Nexus AI.
+Do not store passwords, financial information, government IDs, private health information, or other sensitive personal data in Beyond Apply.
 
 ## Public App Security
 

@@ -1,6 +1,6 @@
-# Nexus AI Backend
+# Beyond Apply Backend
 
-This folder adds a working backend/database layer to Nexus AI. It uses FastAPI and SQLite so the product can move beyond browser-only storage while staying simple enough to run locally.
+This folder adds a working backend/database layer to Beyond Apply. It uses FastAPI and SQLite so the product can move beyond browser-only storage while staying simple enough to run locally.
 
 ## What The API Supports
 
@@ -86,7 +86,7 @@ curl -X POST http://127.0.0.1:8000/applications ^
 | `PUT` | `/{collection}/{item_id}` | Editable collection fields | Updated record |
 | `DELETE` | `/{collection}/{item_id}` | None | `204 No Content` |
 | `POST` | `/ai/coach` | `tool`, `snapshot`, optional `application`, `extra_context` | AI career coaching response |
-| `POST` | `/workspace/import` | Nexus JSON snapshot | Imported workspace snapshot |
+| `POST` | `/workspace/import` | Beyond Apply JSON snapshot | Imported workspace snapshot |
 | `DELETE` | `/workspace/reset` | None | `204 No Content` |
 
 Allowed collections:

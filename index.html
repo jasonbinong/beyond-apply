@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nexus AI</title>
+  <title>Beyond Apply</title><link rel="icon" type="image/svg+xml" href="offset.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=taxonomy-1">
-<link rel="stylesheet" href="focus.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="explore.css"><link rel="stylesheet" href="workspace.css?v=6"></head>
+<link rel="stylesheet" href="focus.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="explore.css"><link rel="stylesheet" href="workspace.css?v=6"><link rel="stylesheet" href="indigo.css?v=2"></head>
 <body>
   <main class="app-shell">
-    <aside class="sidebar" aria-label="Nexus AI navigation">
+    <aside class="sidebar" aria-label="Beyond Apply navigation">
       <div class="brand">
-        <div class="brand-mark">NX</div>
+        <div class="brand-mark"><img src="offset.svg" width="38" height="38" alt=""></div>
         <div>
-          <h1>Nexus AI</h1>
+          <h1>Beyond <span>Apply</span></h1>
           <p>Career workspace</p>
         </div>
       </div>
@@ -27,7 +27,7 @@
       <nav id="sectionNav" aria-label="Section"></nav><h2 id="viewTitle" hidden>Home</h2>
 <section class="view active" id="journeyView"></section>
 <section class="view" id="focusView">
-<div class="intro"><div><small>ROLE MATCH &nbsp; / &nbsp; NEXUS AI</small><h2>What does your resume prove?</h2><p>Compare one job with your experience. Find the evidence, then choose a next step.</p></div><button id="tryMatch">Try an example ↗</button></div>
+<div class="intro"><div><small>ROLE MATCH &nbsp; / &nbsp; BEYOND APPLY</small><h2>What does your resume prove?</h2><p>Compare one job with your experience. Find the evidence, then choose a next step.</p></div><button id="tryMatch">Try an example ↗</button></div>
 <form id="matchForm"><div class="pair">
 <div><div class="cap"><label for="cv">01 &nbsp; Your resume</label><button type="button" id="loadCv">Use saved resume</button></div>
 <textarea required id="cv" maxlength="60000" placeholder="Paste your resume or load a PDF below."></textarea>
@@ -54,9 +54,9 @@
         <section class="challenge-strip" aria-label="IBM AI Builders Challenge overview">
           <div>
             <p class="eyebrow">IBM SkillsBuild AI Builders Challenge</p>
-            <h3>Nexus AI turns scattered career prep into explainable next steps.</h3>
+            <h3>Beyond Apply turns scattered career prep into explainable next steps.</h3>
             <p>
-              Built as a student-focused AI solution, Nexus combines profile data, applications, skills,
+              Built as a student-focused AI solution, Beyond Apply combines profile data, applications, skills,
               projects, resume notes, and deadlines to produce readiness signals, priority alerts, and a weekly action plan.
             </p>
           </div>
@@ -245,7 +245,7 @@
           <div>
             <p class="eyebrow">Career taxonomy</p>
             <h3>Explore career families, compare fit, and save opportunities into your pipeline.</h3>
-            <p>Nexus maps target roles across AI, data, software, cybersecurity, cloud, product, business, research, and public-sector paths so you know what to pursue next.</p>
+            <p>Beyond Apply maps target roles across AI, data, software, cybersecurity, cloud, product, business, research, and public-sector paths so you know what to pursue next.</p>
           </div>
           <div class="market-search">
             <label>
@@ -296,7 +296,7 @@
           <div>
             <p class="eyebrow">Saved job board</p>
             <h3>Browse opportunity templates and save the strongest matches to your pipeline.</h3>
-            <p>This board is a functional career-search layer for Nexus. It uses role fit, skill proof, deadlines, and application status to recommend where to focus.</p>
+            <p>This board is a functional career-search layer for Beyond Apply. It uses role fit, skill proof, deadlines, and application status to recommend where to focus.</p>
           </div>
           <div class="market-search">
             <label>
@@ -551,7 +551,7 @@
           <div>
             <p class="eyebrow">AI career tools</p>
             <h3>Get role-aware feedback on your resume, interviews, applications, and weekly plan.</h3>
-            <p>Nexus uses your saved profile, applications, projects, skills, and resume notes to produce explainable career guidance. No data is sent to an AI provider unless you click a tool.</p>
+            <p>Beyond Apply uses your saved profile, applications, projects, skills, and resume notes to produce explainable career guidance. No data is sent to an AI provider unless you click a tool.</p>
           </div>
           <div class="market-search">
             <label>
@@ -610,7 +610,7 @@
                 <input id="jobDeadlineInput" type="date">
               </label>
             </div>
-            <textarea id="jobDescriptionInput" placeholder="Paste the job description. Nexus will extract skills, keywords, resume gaps, and interview topics."></textarea>
+            <textarea id="jobDescriptionInput" placeholder="Paste the job description. Beyond Apply will extract skills, keywords, resume gaps, and interview topics."></textarea>
             <div class="button-row">
               <button class="primary-button" id="analyzeJobButton" type="button">Analyze Job Posting</button>
               <button class="secondary-button" id="saveAnalyzedJobButton" type="button">Save To Pipeline</button>
@@ -623,7 +623,7 @@
               <h3>AI Output</h3>
               <span id="aiProviderLabel">Local fallback ready</span>
             </div>
-            <textarea id="aiPromptInput" placeholder="Paste a resume bullet, interview focus, or any extra context you want Nexus to use."></textarea>
+            <textarea id="aiPromptInput" placeholder="Paste a resume bullet, interview focus, or any extra context you want Beyond Apply to use."></textarea>
             <div class="button-row">
               <button class="primary-button" id="runAiToolButton" type="button">Run AI Tool</button>
               <button class="secondary-button" id="copyAiOutputButton" type="button">Copy Output</button>
@@ -639,7 +639,7 @@
           </div>
           <div class="chat-thread" id="chatThread"></div>
           <form class="chat-form" id="chatCoachForm">
-            <input name="message" placeholder="Ask Nexus what to do today, how to improve a bullet, or how ready you are." required>
+            <input name="message" placeholder="Ask Beyond Apply what to do today, how to improve a bullet, or how ready you are." required>
             <button class="primary-button" type="submit">Send</button>
           </form>
         </article>
@@ -649,7 +649,7 @@
         <section class="profile-hero panel">
           <div>
             <p class="eyebrow">Student profile</p>
-            <h3 id="profileNameHeading">Your Nexus profile</h3>
+            <h3 id="profileNameHeading">Your Beyond Apply profile</h3>
             <p id="profileSummary">Add your profile, target role, skills, and project proof to build a recruiter-ready career profile.</p>
           </div>
           <div class="score-ring">
@@ -778,8 +778,8 @@
         <section class="hero-card case-study-hero">
           <div>
             <p class="eyebrow">Product case study</p>
-            <h3>Nexus AI turns career prep into a trackable system.</h3>
-            <p>Students usually spread applications, projects, certifications, networking, and resume drafts across disconnected tools. Nexus brings those workflows into one operating system and generates readiness signals from the data students already maintain.</p>
+            <h3>Beyond Apply turns career prep into a trackable system.</h3>
+            <p>Students usually spread applications, projects, certifications, networking, and resume drafts across disconnected tools. Beyond Apply brings those workflows into one operating system and generates readiness signals from the data students already maintain.</p>
           </div>
           <div class="score-ring">
             <span id="caseStudyScore">0</span>
@@ -858,5 +858,5 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="app.js?v=market1"></script><script src="focus.js?v=market1"></script>
-<script src="journey.js"></script><script src="assets/brands/icons.js"></script><script src="employers.js"></script><script src="skills.js"></script><script src="search-engine.js?v=5"></script><script src="intelligence.js"></script><script src="studio.js?v=market1"></script><script src="practice.js"></script><script src="navigation.js?v=market1"></script></body>
+<script src="journey.js"></script><script src="assets/brands/icons.js"></script><script src="employers.js"></script><script src="skills.js"></script><script src="search-engine.js?v=5"></script><script src="intelligence.js"></script><script src="studio.js?v=market1"></script><script src="practice.js"></script><script src="navigation.js?v=offset"></script></body>
 </html>

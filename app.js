@@ -59,7 +59,7 @@ const sampleWorkspace = {
       status: "Interviewing",
       deadline: "2026-07-18",
       link: "https://www.capitalonecareers.com/",
-      notes: "Prepare STAR story for Nexus AI backend and CareerLens market analysis."
+      notes: "Prepare STAR story for Beyond Apply backend and CareerLens market analysis."
     },
     {
       id: "sample-app-2",
@@ -97,7 +97,7 @@ const sampleWorkspace = {
       organization: "Major League Hacking",
       deadline: "2026-07-31",
       link: "https://fellowship.mlh.io/",
-      notes: "Use Nexus AI as the code sample and explain full-stack architecture."
+      notes: "Use Beyond Apply as the code sample and explain full-stack architecture."
     },
     {
       id: "sample-opp-2",
@@ -106,7 +106,7 @@ const sampleWorkspace = {
       organization: "IBM SkillsBuild",
       deadline: "2026-07-31",
       link: "",
-      notes: "Submit Nexus as a student career operating system."
+      notes: "Submit Beyond Apply as a student career operating system."
     }
   ],
   certifications: [
@@ -138,10 +138,10 @@ const sampleWorkspace = {
   projects: [
     {
       id: "sample-project-1",
-      name: "Nexus AI",
+      name: "Beyond Apply",
       stack: "JavaScript, FastAPI, SQLite, Render, GitHub Pages",
       stage: "Published",
-      link: "https://example.com/Nexus-AI/",
+      link: "https://example.com/Beyond Apply-AI/",
       impact: "Centralized 8 career workflows into one dashboard with live backend sync and readiness scoring."
     },
     {
@@ -175,14 +175,14 @@ const sampleWorkspace = {
       name: "SQL",
       category: "Data",
       level: 72,
-      evidence: "Nexus AI SQLite schema and backend endpoints"
+      evidence: "Beyond Apply SQLite schema and backend endpoints"
     },
     {
       id: "sample-skill-2",
       name: "JavaScript",
       category: "Software",
       level: 82,
-      evidence: "Nexus AI, CareerLens, and LearnWise frontends"
+      evidence: "Beyond Apply, CareerLens, and LearnWise frontends"
     },
     {
       id: "sample-skill-3",
@@ -210,7 +210,7 @@ const sampleWorkspace = {
       name: "FastAPI",
       category: "Software",
       level: 58,
-      evidence: "Nexus AI backend API deployed on Render"
+      evidence: "Beyond Apply backend API deployed on Render"
     }
   ],
   networking: [
@@ -220,7 +220,7 @@ const sampleWorkspace = {
       organization: "Career Center",
       status: "Follow up",
       next: "2026-07-09",
-      notes: "Ask for feedback on Nexus AI as a student career tool."
+      notes: "Ask for feedback on Beyond Apply as a student career tool."
     },
     {
       id: "sample-network-2",
@@ -236,7 +236,7 @@ const sampleWorkspace = {
       organization: "Major League Hacking",
       status: "To contact",
       next: "2026-07-20",
-      notes: "Prepare code sample explanation for Nexus AI backend and frontend state management."
+      notes: "Prepare code sample explanation for Beyond Apply backend and frontend state management."
     }
   ],
   interviews: [
@@ -246,7 +246,7 @@ const sampleWorkspace = {
       company: "Capital One",
       type: "Behavioral",
       date: "2026-07-16",
-      notes: "Practice STAR story: built Nexus AI from static app into deployed full-stack product."
+      notes: "Practice STAR story: built Beyond Apply from static app into deployed full-stack product."
     },
     {
       id: "sample-interview-2",
@@ -263,7 +263,7 @@ const sampleWorkspace = {
   goals: [
     {
       id: "sample-goal-1",
-      goal: "Ship PostgreSQL-backed Nexus AI prototype",
+      goal: "Ship PostgreSQL-backed Beyond Apply prototype",
       category: "Backend",
       progress: 35,
       due: "2026-08-01",
@@ -286,12 +286,12 @@ const sampleWorkspace = {
       nextStep: "Add screenshots, architecture diagram, and before-after product decisions."
     }
   ],
-  resume: "Nexus AI | JavaScript, Python, FastAPI, SQLite, Render, GitHub Pages\n- Built a full-stack student career operating system that tracks applications, certifications, projects, networking, interviews, skills, resume notes, and goals in one workspace.\n- Designed readiness scoring, skill-gap analysis, weekly action planning, and portfolio proof tracking from live workspace data.\n- Deployed a FastAPI + SQLite backend on Render and connected the GitHub Pages frontend through production CORS configuration.",
+  resume: "Beyond Apply | JavaScript, Python, FastAPI, SQLite, Render, GitHub Pages\n- Built a full-stack student career operating system that tracks applications, certifications, projects, networking, interviews, skills, resume notes, and goals in one workspace.\n- Designed readiness scoring, skill-gap analysis, weekly action planning, and portfolio proof tracking from live workspace data.\n- Deployed a FastAPI + SQLite backend on Render and connected the GitHub Pages frontend through production CORS configuration.",
   activity: [
     {
       id: "sample-activity-1",
       at: "2026-07-02T19:54:39.000Z",
-      message: "Deployed Nexus AI backend to Render"
+      message: "Deployed Beyond Apply backend to Render"
     },
     {
       id: "sample-activity-2",
@@ -683,7 +683,7 @@ const careerPaths = [
     summary: "Designs tables, writes queries, validates records, and supports reporting systems.",
     skills: ["SQL", "Database Management", "Data Modeling", "Documentation", "Data Quality", "Business Analysis"],
     proof: ["relational schema", "query examples", "data validation checklist"],
-    next: "Add a database case study explaining Nexus tables, relationships, and query use cases."
+    next: "Add a database case study explaining Beyond Apply tables, relationships, and query use cases."
   },
   {
     id: "frontend-engineer",
@@ -693,7 +693,7 @@ const careerPaths = [
     summary: "Builds user-facing interfaces with accessible components, clean state, and responsive layouts.",
     skills: ["JavaScript", "React", "HTML", "CSS", "Accessibility", "Testing"],
     proof: ["responsive UI", "component states", "accessibility notes"],
-    next: "Add a React or component-based version of one Nexus workflow with documented states."
+    next: "Add a React or component-based version of one Beyond Apply workflow with documented states."
   },
   {
     id: "backend-engineer",
@@ -703,7 +703,7 @@ const careerPaths = [
     summary: "Builds APIs, database workflows, validation, tests, and service documentation.",
     skills: ["Python", "FastAPI", "APIs", "SQLite", "Testing", "Documentation"],
     proof: ["API routes", "schema", "contract tests"],
-    next: "Add endpoint tests and a clear API contract table to Nexus."
+    next: "Add endpoint tests and a clear API contract table to Beyond Apply."
   },
   {
     id: "full-stack-engineer",
@@ -723,7 +723,7 @@ const careerPaths = [
     summary: "Tests software manually and automatically, writes bug reports, and protects product quality.",
     skills: ["Testing", "Documentation", "APIs", "Troubleshooting", "Communication", "JavaScript"],
     proof: ["test plan", "bug reports", "QA checklist"],
-    next: "Create a QA test plan for Nexus with expected results, edge cases, and bug severity."
+    next: "Create a QA test plan for Beyond Apply with expected results, edge cases, and bug severity."
   },
   {
     id: "devops-intern",
@@ -733,7 +733,7 @@ const careerPaths = [
     summary: "Improves deployments, environment setup, monitoring, automation, and reliability.",
     skills: ["Cloud Computing", "GitHub", "APIs", "Docker", "Troubleshooting", "Documentation"],
     proof: ["deployment guide", "environment variables", "health checks"],
-    next: "Add a deployment diagram and environment variable guide for Nexus."
+    next: "Add a deployment diagram and environment variable guide for Beyond Apply."
   },
   {
     id: "cloud-engineer",
@@ -753,7 +753,7 @@ const careerPaths = [
     summary: "Identifies risks, reviews system behavior, documents findings, and supports safer operations.",
     skills: ["Security", "Networking", "Risk Analysis", "Python", "Documentation", "Troubleshooting"],
     proof: ["risk register", "security checklist", "incident-style analysis"],
-    next: "Add a security checklist for Nexus covering auth, data privacy, CORS, and input validation."
+    next: "Add a security checklist for Beyond Apply covering auth, data privacy, CORS, and input validation."
   },
   {
     id: "security-engineer",
@@ -763,7 +763,7 @@ const careerPaths = [
     summary: "Builds or tests secure systems, reviews code paths, and improves defensive controls.",
     skills: ["Security", "APIs", "Testing", "Python", "Cloud Computing", "Documentation"],
     proof: ["secure API review", "threat model", "validation tests"],
-    next: "Create a threat model for Nexus with assets, risks, controls, and residual concerns."
+    next: "Create a threat model for Beyond Apply with assets, risks, controls, and residual concerns."
   },
   {
     id: "product-manager",
@@ -773,7 +773,7 @@ const careerPaths = [
     summary: "Defines user problems, prioritizes features, coordinates execution, and measures outcomes.",
     skills: ["Product Thinking", "User Research", "Communication", "Data Analysis", "Agile", "Systems Analysis"],
     proof: ["product case study", "roadmap", "success metrics"],
-    next: "Write a one-page product requirements doc for Nexus AI Tools."
+    next: "Write a one-page product requirements doc for Beyond Apply Tools."
   },
   {
     id: "technical-product-manager",
@@ -783,7 +783,7 @@ const careerPaths = [
     summary: "Connects user needs to technical architecture, API decisions, and measurable product outcomes.",
     skills: ["Product Thinking", "Systems Analysis", "APIs", "Data Analysis", "Communication", "Agile"],
     proof: ["technical PRD", "architecture tradeoffs", "roadmap"],
-    next: "Document why Nexus uses local fallback plus API-backed AI tools."
+    next: "Document why Beyond Apply uses local fallback plus API-backed AI tools."
   },
   {
     id: "ux-researcher",
@@ -803,7 +803,7 @@ const careerPaths = [
     summary: "Designs interfaces, workflows, wireframes, and accessible user experiences.",
     skills: ["Wireframing", "Accessibility", "User Research", "Product Thinking", "Communication", "HTML"],
     proof: ["wireframes", "prototype", "design rationale"],
-    next: "Create a before-after design case study for the Nexus modern platform refresh."
+    next: "Create a before-after design case study for the Beyond Apply modern platform refresh."
   },
   {
     id: "business-systems-analyst",
@@ -813,7 +813,7 @@ const careerPaths = [
     summary: "Maps requirements, processes, data flows, and system changes for business teams.",
     skills: ["Systems Analysis", "Business Analysis", "SQL", "Documentation", "Agile", "Communication"],
     proof: ["requirements document", "workflow map", "data model"],
-    next: "Add a workflow map showing how Nexus converts student inputs into recommendations."
+    next: "Add a workflow map showing how Beyond Apply converts student inputs into recommendations."
   },
   {
     id: "it-support-analyst",
@@ -823,7 +823,7 @@ const careerPaths = [
     summary: "Troubleshoots user issues, documents fixes, supports systems, and communicates clearly.",
     skills: ["Troubleshooting", "Documentation", "Communication", "Networking", "Security", "Systems Analysis"],
     proof: ["support playbook", "ticket examples", "knowledge base article"],
-    next: "Create a support-style troubleshooting guide for Nexus setup and API connection issues."
+    next: "Create a support-style troubleshooting guide for Beyond Apply setup and API connection issues."
   },
   {
     id: "crm-operations",
@@ -833,75 +833,75 @@ const careerPaths = [
     summary: "Manages operational workflows, reporting, customer data, and process improvements.",
     skills: ["Excel", "SQL", "Business Analysis", "Data Analysis", "Communication", "Systems Analysis"],
     proof: ["tracker workflow", "dashboard", "process improvement note"],
-    next: "Frame Nexus as a CRM for student career prep and document the workflow metrics."
+    next: "Frame Beyond Apply as a CRM for student career prep and document the workflow metrics."
   }
 ];
 
 careerPaths.push(
   ...[
     ["ai-ml-engineer", "AI / ML Engineering Intern", "AI", ["ai engineer", "ml engineer", "machine learning engineer"], "Builds AI-powered product features, prototypes model workflows, and connects AI outputs to user-facing applications.", ["Python", "Machine Learning", "APIs", "JavaScript", "Testing", "AI Model Evaluation"], ["AI feature prototype", "model evaluation notes", "API-backed app"], "Add one AI feature that accepts user input, returns a scored result, and explains the output."],
-    ["generative-ai-engineer", "Generative AI Engineering Intern", "AI", ["generative ai", "rag", "llm app"], "Builds LLM-powered workflows with retrieval, prompt design, evaluation, and user experience safeguards.", ["Generative AI", "Prompt Engineering", "Python", "APIs", "AI Model Evaluation", "Documentation"], ["LLM workflow", "prompt test cases", "evaluation rubric"], "Add retrieval or source-grounded responses to one Nexus coaching workflow."],
-    ["ai-solutions-engineer", "AI Solutions Engineer Intern", "AI", ["solutions engineer", "ai solutions", "technical customer"], "Translates user problems into AI workflows, demos, implementation plans, and technical recommendations.", ["Generative AI", "Systems Analysis", "APIs", "Communication", "Documentation", "Product Thinking"], ["implementation plan", "customer workflow map", "AI use case brief"], "Write a solution brief showing how Nexus supports a specific student career workflow."],
-    ["ai-governance-analyst", "AI Governance Analyst Intern", "AI", ["ai governance", "responsible ai", "compliance"], "Evaluates AI risks, documentation, policies, privacy concerns, and responsible deployment practices.", ["AI Model Evaluation", "Risk Analysis", "Documentation", "Data Privacy", "Communication", "Systems Analysis"], ["risk register", "model card", "governance checklist"], "Create a responsible AI checklist for Nexus recommendations and user data handling."],
-    ["ai-policy-analyst", "AI Policy Analyst Intern", "AI", ["ai policy", "governance", "policy"], "Researches AI regulation, social impact, governance practices, and organizational AI risk decisions.", ["AI Governance", "Research", "Writing", "Risk Analysis", "Communication", "Data Privacy"], ["policy memo", "regulation comparison", "ethics brief"], "Add a policy memo connecting Nexus to student privacy and AI coaching transparency."],
+    ["generative-ai-engineer", "Generative AI Engineering Intern", "AI", ["generative ai", "rag", "llm app"], "Builds LLM-powered workflows with retrieval, prompt design, evaluation, and user experience safeguards.", ["Generative AI", "Prompt Engineering", "Python", "APIs", "AI Model Evaluation", "Documentation"], ["LLM workflow", "prompt test cases", "evaluation rubric"], "Add retrieval or source-grounded responses to one Beyond Apply coaching workflow."],
+    ["ai-solutions-engineer", "AI Solutions Engineer Intern", "AI", ["solutions engineer", "ai solutions", "technical customer"], "Translates user problems into AI workflows, demos, implementation plans, and technical recommendations.", ["Generative AI", "Systems Analysis", "APIs", "Communication", "Documentation", "Product Thinking"], ["implementation plan", "customer workflow map", "AI use case brief"], "Write a solution brief showing how Beyond Apply supports a specific student career workflow."],
+    ["ai-governance-analyst", "AI Governance Analyst Intern", "AI", ["ai governance", "responsible ai", "compliance"], "Evaluates AI risks, documentation, policies, privacy concerns, and responsible deployment practices.", ["AI Model Evaluation", "Risk Analysis", "Documentation", "Data Privacy", "Communication", "Systems Analysis"], ["risk register", "model card", "governance checklist"], "Create a responsible AI checklist for Beyond Apply recommendations and user data handling."],
+    ["ai-policy-analyst", "AI Policy Analyst Intern", "AI", ["ai policy", "governance", "policy"], "Researches AI regulation, social impact, governance practices, and organizational AI risk decisions.", ["AI Governance", "Research", "Writing", "Risk Analysis", "Communication", "Data Privacy"], ["policy memo", "regulation comparison", "ethics brief"], "Add a policy memo connecting Beyond Apply to student privacy and AI coaching transparency."],
     ["ai-research-assistant", "AI Research Assistant", "AI", ["ai research", "research assistant", "llm"], "Supports experiments, literature reviews, evaluation design, and analysis of AI system behavior.", ["Research", "Python", "AI Model Evaluation", "Data Analysis", "Statistics", "Documentation"], ["research notes", "experiment log", "evaluation table"], "Create a small experiment comparing two AI coaching prompt strategies."],
     ["computer-vision-intern", "Computer Vision Intern", "AI", ["computer vision", "opencv", "image"], "Works on image/video understanding, labeling, model testing, and visual data workflows.", ["Python", "Machine Learning", "Data Annotation", "Model Evaluation", "Statistics", "Documentation"], ["labeled dataset", "model metrics", "annotation guide"], "Build a small visual classification project with labeled examples and error analysis."],
     ["nlp-intern", "NLP Intern", "AI", ["nlp", "language model", "text classification"], "Builds and evaluates text-processing workflows for classification, extraction, summarization, or search.", ["Python", "Natural Language Processing", "LLMs", "Data Analysis", "AI Model Evaluation", "Prompt Engineering"], ["text classifier", "extraction workflow", "evaluation notes"], "Turn job descriptions into structured fields and benchmark extraction quality."],
     ["data-analyst", "Data Analyst Intern", "Data", ["data analyst", "analytics", "excel"], "Uses SQL, spreadsheets, dashboards, and communication to answer business or product questions.", ["SQL", "Excel", "Data Analysis", "Data Visualization", "Communication", "Business Analysis"], ["analysis brief", "dashboard", "recommendation"], "Create one public analysis with a clear question, chart, insight, and recommendation."],
-    ["analytics-engineer", "Analytics Engineering Intern", "Data", ["analytics engineer", "dbt", "metrics"], "Builds trusted data models, metric definitions, and reporting layers for analytics teams.", ["SQL", "Data Modeling", "Data Quality", "Documentation", "GitHub", "Business Analysis"], ["metric layer", "data model", "quality checks"], "Document a clean data model for Nexus applications, skills, and goals."],
+    ["analytics-engineer", "Analytics Engineering Intern", "Data", ["analytics engineer", "dbt", "metrics"], "Builds trusted data models, metric definitions, and reporting layers for analytics teams.", ["SQL", "Data Modeling", "Data Quality", "Documentation", "GitHub", "Business Analysis"], ["metric layer", "data model", "quality checks"], "Document a clean data model for Beyond Apply applications, skills, and goals."],
     ["business-analytics", "Business Analytics Intern", "Data", ["business analytics", "business analyst", "reporting"], "Turns business data into insights, dashboards, and process recommendations.", ["SQL", "Excel", "Power BI", "Business Analysis", "Communication", "Data Visualization"], ["Power BI report", "business memo", "metric definitions"], "Build a business analytics view for application conversion and follow-up rates."],
-    ["marketing-analyst", "Marketing Analyst Intern", "Marketing", ["marketing analyst", "campaign", "growth"], "Measures campaign performance, audience behavior, funnels, and marketing channel outcomes.", ["Data Analysis", "Excel", "SQL", "Data Visualization", "Communication", "A/B Testing"], ["campaign dashboard", "audience analysis", "funnel recommendation"], "Add a campaign-style analysis of how students discover and use Nexus."],
-    ["growth-analyst", "Growth Analyst Intern", "Marketing", ["growth analyst", "retention", "activation"], "Analyzes activation, retention, engagement loops, and growth experiments.", ["SQL", "Data Analysis", "Product Thinking", "A/B Testing", "Data Visualization", "Communication"], ["growth experiment", "retention chart", "activation metric"], "Define activation and retention metrics for Nexus and show how they would be tracked."],
-    ["financial-analyst", "Financial Analyst Intern", "Finance", ["financial analyst", "finance", "forecast"], "Builds financial models, analyzes performance, and communicates business implications.", ["Excel", "Data Analysis", "Financial Modeling", "Communication", "Business Analysis", "Power BI"], ["financial model", "variance analysis", "recommendation memo"], "Create a simple revenue or pricing model for Nexus as a startup concept."],
+    ["marketing-analyst", "Marketing Analyst Intern", "Marketing", ["marketing analyst", "campaign", "growth"], "Measures campaign performance, audience behavior, funnels, and marketing channel outcomes.", ["Data Analysis", "Excel", "SQL", "Data Visualization", "Communication", "A/B Testing"], ["campaign dashboard", "audience analysis", "funnel recommendation"], "Add a campaign-style analysis of how students discover and use Beyond Apply."],
+    ["growth-analyst", "Growth Analyst Intern", "Marketing", ["growth analyst", "retention", "activation"], "Analyzes activation, retention, engagement loops, and growth experiments.", ["SQL", "Data Analysis", "Product Thinking", "A/B Testing", "Data Visualization", "Communication"], ["growth experiment", "retention chart", "activation metric"], "Define activation and retention metrics for Beyond Apply and show how they would be tracked."],
+    ["financial-analyst", "Financial Analyst Intern", "Finance", ["financial analyst", "finance", "forecast"], "Builds financial models, analyzes performance, and communicates business implications.", ["Excel", "Data Analysis", "Financial Modeling", "Communication", "Business Analysis", "Power BI"], ["financial model", "variance analysis", "recommendation memo"], "Create a simple revenue or pricing model for Beyond Apply as a startup concept."],
     ["quantitative-analyst", "Quantitative Analyst Intern", "Finance", ["quant", "quantitative", "statistics"], "Uses math, statistics, programming, and data analysis to model financial or operational behavior.", ["Python", "Statistics", "Data Analysis", "SQL", "Machine Learning", "Communication"], ["statistical model", "backtest summary", "risk analysis"], "Build a small scoring model and explain assumptions, limitations, and evaluation metrics."],
-    ["risk-analyst", "Risk Analyst Intern", "Finance", ["risk analyst", "compliance", "controls"], "Identifies operational, financial, technology, or compliance risks and recommends controls.", ["Risk Analysis", "Excel", "Documentation", "Data Analysis", "Communication", "Systems Analysis"], ["risk register", "control matrix", "audit notes"], "Create a risk register for Nexus covering privacy, storage, AI advice, and security."],
-    ["backend-api-engineer", "API Engineering Intern", "Software", ["api engineer", "rest api", "backend"], "Designs reliable API endpoints, validation, contracts, database access, and service documentation.", ["Python", "FastAPI", "APIs", "Testing", "Database Management", "Documentation"], ["API contract", "endpoint tests", "schema notes"], "Add examples for every Nexus API endpoint and document request/response fields."],
-    ["web-developer", "Web Developer Intern", "Software", ["web developer", "html", "css", "javascript"], "Builds accessible, responsive web experiences with clean JavaScript behavior and polished UI.", ["HTML", "CSS", "JavaScript", "Accessibility", "Testing", "GitHub"], ["responsive site", "interaction states", "accessibility notes"], "Improve one Nexus workflow on mobile and document the before-after UX change."],
-    ["react-developer", "React Developer Intern", "Software", ["react", "frontend", "component"], "Builds component-based interfaces, manages state, and connects UI workflows to APIs.", ["React", "JavaScript", "APIs", "CSS", "Testing", "Accessibility"], ["React component", "state flow", "API integration"], "Rebuild one Nexus module as reusable React components."],
-    ["mobile-app-developer", "Mobile App Developer Intern", "Software", ["mobile", "ios", "android"], "Builds mobile app screens, state flows, APIs, and user-friendly interactions.", ["JavaScript", "APIs", "UI Design", "Testing", "Product Thinking", "GitHub"], ["mobile prototype", "screen flow", "API-backed feature"], "Design a mobile-first version of the Nexus application tracker."],
+    ["risk-analyst", "Risk Analyst Intern", "Finance", ["risk analyst", "compliance", "controls"], "Identifies operational, financial, technology, or compliance risks and recommends controls.", ["Risk Analysis", "Excel", "Documentation", "Data Analysis", "Communication", "Systems Analysis"], ["risk register", "control matrix", "audit notes"], "Create a risk register for Beyond Apply covering privacy, storage, AI advice, and security."],
+    ["backend-api-engineer", "API Engineering Intern", "Software", ["api engineer", "rest api", "backend"], "Designs reliable API endpoints, validation, contracts, database access, and service documentation.", ["Python", "FastAPI", "APIs", "Testing", "Database Management", "Documentation"], ["API contract", "endpoint tests", "schema notes"], "Add examples for every Beyond Apply API endpoint and document request/response fields."],
+    ["web-developer", "Web Developer Intern", "Software", ["web developer", "html", "css", "javascript"], "Builds accessible, responsive web experiences with clean JavaScript behavior and polished UI.", ["HTML", "CSS", "JavaScript", "Accessibility", "Testing", "GitHub"], ["responsive site", "interaction states", "accessibility notes"], "Improve one Beyond Apply workflow on mobile and document the before-after UX change."],
+    ["react-developer", "React Developer Intern", "Software", ["react", "frontend", "component"], "Builds component-based interfaces, manages state, and connects UI workflows to APIs.", ["React", "JavaScript", "APIs", "CSS", "Testing", "Accessibility"], ["React component", "state flow", "API integration"], "Rebuild one Beyond Apply module as reusable React components."],
+    ["mobile-app-developer", "Mobile App Developer Intern", "Software", ["mobile", "ios", "android"], "Builds mobile app screens, state flows, APIs, and user-friendly interactions.", ["JavaScript", "APIs", "UI Design", "Testing", "Product Thinking", "GitHub"], ["mobile prototype", "screen flow", "API-backed feature"], "Design a mobile-first version of the Beyond Apply application tracker."],
     ["game-developer", "Game Developer Intern", "Software", ["game developer", "game", "unity"], "Builds interactive gameplay systems, UI, state, feedback loops, and polished player experiences.", ["JavaScript", "Object-Oriented Programming", "Game Design", "Testing", "UI Design", "GitHub"], ["playable game", "mechanics", "state management"], "Document the decision engine and balancing logic behind Campus Photo Journal."],
-    ["automation-engineer", "Automation Engineering Intern", "Software", ["automation", "workflow", "scripting"], "Automates repeated workflows, testing, reporting, data movement, or operations tasks.", ["Python", "JavaScript", "APIs", "Testing", "Documentation", "Troubleshooting"], ["automation script", "time saved estimate", "error handling"], "Build a script that imports application data from CSV into Nexus."],
-    ["sre-intern", "Site Reliability Engineering Intern", "Cloud", ["sre", "reliability", "monitoring"], "Improves reliability, monitoring, incident response, automation, and service health.", ["Cloud Computing", "APIs", "Monitoring", "Troubleshooting", "Python", "Documentation"], ["health checks", "runbook", "incident scenario"], "Add a reliability runbook for Nexus backend outages and fallback behavior."],
-    ["platform-engineer", "Platform Engineering Intern", "Cloud", ["platform", "developer experience", "infra"], "Builds internal platforms, tooling, deployment workflows, and developer experience improvements.", ["Cloud Computing", "GitHub", "APIs", "Documentation", "Automation", "Troubleshooting"], ["deployment workflow", "environment guide", "developer docs"], "Create a one-command setup guide and environment checklist for Nexus."],
-    ["cloud-support", "Cloud Support Intern", "Cloud", ["cloud support", "technical support", "support engineer"], "Troubleshoots cloud services, explains technical issues, and documents fixes for users.", ["Cloud Computing", "Networking", "Troubleshooting", "Communication", "Documentation", "Security"], ["support article", "incident notes", "configuration checklist"], "Write support docs for common Nexus backend, CORS, and environment variable issues."],
-    ["network-engineer", "Network Engineering Intern", "IT", ["network", "networking", "infrastructure"], "Supports network systems, connectivity, monitoring, troubleshooting, and documentation.", ["Networking", "Security", "Troubleshooting", "Documentation", "Cloud Computing", "Communication"], ["network diagram", "troubleshooting guide", "security notes"], "Create a network-style architecture diagram for Nexus frontend, backend, and database."],
-    ["systems-administrator", "Systems Administrator Intern", "IT", ["sysadmin", "systems administrator", "it systems"], "Maintains systems, access, troubleshooting, documentation, and operational reliability.", ["Systems Analysis", "Troubleshooting", "Security", "Documentation", "Cloud Computing", "Communication"], ["admin checklist", "access plan", "runbook"], "Create an admin runbook for managing a Nexus production environment."],
-    ["information-security-analyst", "Information Security Analyst Intern", "Cybersecurity", ["information security", "security analyst", "soc"], "Monitors risks, reviews alerts, documents incidents, and supports security controls.", ["Security", "Risk Analysis", "Networking", "Documentation", "Troubleshooting", "Communication"], ["security checklist", "incident report", "risk matrix"], "Write a security review for Nexus data storage, auth roadmap, and API behavior."],
-    ["soc-analyst", "SOC Analyst Intern", "Cybersecurity", ["soc analyst", "security operations", "incident"], "Reviews security events, triages incidents, escalates findings, and documents response steps.", ["Security", "Networking", "Troubleshooting", "Documentation", "Risk Analysis", "Communication"], ["alert triage", "incident timeline", "response notes"], "Build a mock incident response timeline for suspicious Nexus API activity."],
-    ["privacy-analyst", "Privacy Analyst Intern", "Cybersecurity", ["privacy analyst", "data privacy", "compliance"], "Evaluates data collection, consent, retention, privacy risks, and user-facing policies.", ["Data Privacy", "Risk Analysis", "Documentation", "Communication", "Systems Analysis", "Security"], ["privacy notice", "data map", "retention policy"], "Add a data map showing what Nexus stores locally, through the API, and in exports."],
+    ["automation-engineer", "Automation Engineering Intern", "Software", ["automation", "workflow", "scripting"], "Automates repeated workflows, testing, reporting, data movement, or operations tasks.", ["Python", "JavaScript", "APIs", "Testing", "Documentation", "Troubleshooting"], ["automation script", "time saved estimate", "error handling"], "Build a script that imports application data from CSV into Beyond Apply."],
+    ["sre-intern", "Site Reliability Engineering Intern", "Cloud", ["sre", "reliability", "monitoring"], "Improves reliability, monitoring, incident response, automation, and service health.", ["Cloud Computing", "APIs", "Monitoring", "Troubleshooting", "Python", "Documentation"], ["health checks", "runbook", "incident scenario"], "Add a reliability runbook for Beyond Apply backend outages and fallback behavior."],
+    ["platform-engineer", "Platform Engineering Intern", "Cloud", ["platform", "developer experience", "infra"], "Builds internal platforms, tooling, deployment workflows, and developer experience improvements.", ["Cloud Computing", "GitHub", "APIs", "Documentation", "Automation", "Troubleshooting"], ["deployment workflow", "environment guide", "developer docs"], "Create a one-command setup guide and environment checklist for Beyond Apply."],
+    ["cloud-support", "Cloud Support Intern", "Cloud", ["cloud support", "technical support", "support engineer"], "Troubleshoots cloud services, explains technical issues, and documents fixes for users.", ["Cloud Computing", "Networking", "Troubleshooting", "Communication", "Documentation", "Security"], ["support article", "incident notes", "configuration checklist"], "Write support docs for common Beyond Apply backend, CORS, and environment variable issues."],
+    ["network-engineer", "Network Engineering Intern", "IT", ["network", "networking", "infrastructure"], "Supports network systems, connectivity, monitoring, troubleshooting, and documentation.", ["Networking", "Security", "Troubleshooting", "Documentation", "Cloud Computing", "Communication"], ["network diagram", "troubleshooting guide", "security notes"], "Create a network-style architecture diagram for Beyond Apply frontend, backend, and database."],
+    ["systems-administrator", "Systems Administrator Intern", "IT", ["sysadmin", "systems administrator", "it systems"], "Maintains systems, access, troubleshooting, documentation, and operational reliability.", ["Systems Analysis", "Troubleshooting", "Security", "Documentation", "Cloud Computing", "Communication"], ["admin checklist", "access plan", "runbook"], "Create an admin runbook for managing a Beyond Apply production environment."],
+    ["information-security-analyst", "Information Security Analyst Intern", "Cybersecurity", ["information security", "security analyst", "soc"], "Monitors risks, reviews alerts, documents incidents, and supports security controls.", ["Security", "Risk Analysis", "Networking", "Documentation", "Troubleshooting", "Communication"], ["security checklist", "incident report", "risk matrix"], "Write a security review for Beyond Apply data storage, auth roadmap, and API behavior."],
+    ["soc-analyst", "SOC Analyst Intern", "Cybersecurity", ["soc analyst", "security operations", "incident"], "Reviews security events, triages incidents, escalates findings, and documents response steps.", ["Security", "Networking", "Troubleshooting", "Documentation", "Risk Analysis", "Communication"], ["alert triage", "incident timeline", "response notes"], "Build a mock incident response timeline for suspicious Beyond Apply API activity."],
+    ["privacy-analyst", "Privacy Analyst Intern", "Cybersecurity", ["privacy analyst", "data privacy", "compliance"], "Evaluates data collection, consent, retention, privacy risks, and user-facing policies.", ["Data Privacy", "Risk Analysis", "Documentation", "Communication", "Systems Analysis", "Security"], ["privacy notice", "data map", "retention policy"], "Add a data map showing what Beyond Apply stores locally, through the API, and in exports."],
     ["digital-forensics", "Digital Forensics Intern", "Cybersecurity", ["forensics", "incident response", "security"], "Investigates events, preserves evidence, analyzes system behavior, and documents findings.", ["Security", "Troubleshooting", "Documentation", "Python", "Risk Analysis", "Communication"], ["forensics notes", "timeline", "evidence summary"], "Create a mock investigation of a broken application sync event."],
-    ["product-operations", "Product Operations Intern", "Product", ["product operations", "ops", "product"], "Improves product feedback loops, processes, user data, documentation, and launch readiness.", ["Product Thinking", "Systems Analysis", "Data Analysis", "Documentation", "Communication", "Agile"], ["feedback tracker", "launch checklist", "process map"], "Build a feedback intake workflow for Nexus user requests and bug reports."],
-    ["program-manager", "Technical Program Manager Intern", "Product", ["program manager", "tpm", "technical program"], "Coordinates technical projects, timelines, risks, dependencies, and stakeholder communication.", ["Agile", "Systems Analysis", "Communication", "Documentation", "Risk Analysis", "Product Thinking"], ["project plan", "risk log", "status update"], "Create a release plan for the next Nexus milestone with scope, risks, and timeline."],
-    ["customer-success-technical", "Technical Customer Success Intern", "Business", ["customer success", "technical customer", "implementation"], "Helps users adopt technical products through onboarding, troubleshooting, education, and feedback.", ["Communication", "Systems Analysis", "Documentation", "Product Thinking", "Troubleshooting", "Data Analysis"], ["onboarding guide", "user success metrics", "support workflow"], "Write a student onboarding playbook for first-week Nexus usage."],
-    ["solutions-consultant", "Solutions Consultant Intern", "Business", ["solutions consultant", "consulting", "implementation"], "Maps user problems to product workflows, explains value, and supports technical implementation.", ["Systems Analysis", "Communication", "Product Thinking", "APIs", "Business Analysis", "Documentation"], ["solution map", "implementation brief", "workflow diagram"], "Create a solutions brief for a campus career center using Nexus."],
-    ["technology-consultant", "Technology Consulting Intern", "Business", ["technology consulting", "consultant", "systems"], "Analyzes business problems, recommends technology solutions, and documents implementation plans.", ["Systems Analysis", "Business Analysis", "Communication", "Data Analysis", "Documentation", "Agile"], ["client memo", "systems diagram", "requirements"], "Write a consulting-style case study for Nexus as a campus career-prep system."],
-    ["erp-analyst", "ERP Analyst Intern", "Business", ["erp", "enterprise systems", "business systems"], "Supports enterprise workflows, requirements, data, process improvements, and system configuration.", ["Systems Analysis", "Database Management", "Business Analysis", "Documentation", "SQL", "Communication"], ["workflow map", "requirements table", "data model"], "Map Nexus modules as enterprise-style workflows with inputs, owners, and outputs."],
-    ["sales-operations", "Sales Operations Intern", "Business", ["sales operations", "revenue operations", "crm"], "Manages pipeline data, reporting, CRM hygiene, forecasting, and process improvements.", ["Excel", "Data Analysis", "CRM", "SQL", "Business Analysis", "Communication"], ["pipeline dashboard", "CRM process", "forecast summary"], "Frame Nexus applications as a CRM pipeline and report stage conversion metrics."],
+    ["product-operations", "Product Operations Intern", "Product", ["product operations", "ops", "product"], "Improves product feedback loops, processes, user data, documentation, and launch readiness.", ["Product Thinking", "Systems Analysis", "Data Analysis", "Documentation", "Communication", "Agile"], ["feedback tracker", "launch checklist", "process map"], "Build a feedback intake workflow for Beyond Apply user requests and bug reports."],
+    ["program-manager", "Technical Program Manager Intern", "Product", ["program manager", "tpm", "technical program"], "Coordinates technical projects, timelines, risks, dependencies, and stakeholder communication.", ["Agile", "Systems Analysis", "Communication", "Documentation", "Risk Analysis", "Product Thinking"], ["project plan", "risk log", "status update"], "Create a release plan for the next Beyond Apply milestone with scope, risks, and timeline."],
+    ["customer-success-technical", "Technical Customer Success Intern", "Business", ["customer success", "technical customer", "implementation"], "Helps users adopt technical products through onboarding, troubleshooting, education, and feedback.", ["Communication", "Systems Analysis", "Documentation", "Product Thinking", "Troubleshooting", "Data Analysis"], ["onboarding guide", "user success metrics", "support workflow"], "Write a student onboarding playbook for first-week Beyond Apply usage."],
+    ["solutions-consultant", "Solutions Consultant Intern", "Business", ["solutions consultant", "consulting", "implementation"], "Maps user problems to product workflows, explains value, and supports technical implementation.", ["Systems Analysis", "Communication", "Product Thinking", "APIs", "Business Analysis", "Documentation"], ["solution map", "implementation brief", "workflow diagram"], "Create a solutions brief for a campus career center using Beyond Apply."],
+    ["technology-consultant", "Technology Consulting Intern", "Business", ["technology consulting", "consultant", "systems"], "Analyzes business problems, recommends technology solutions, and documents implementation plans.", ["Systems Analysis", "Business Analysis", "Communication", "Data Analysis", "Documentation", "Agile"], ["client memo", "systems diagram", "requirements"], "Write a consulting-style case study for Beyond Apply as a campus career-prep system."],
+    ["erp-analyst", "ERP Analyst Intern", "Business", ["erp", "enterprise systems", "business systems"], "Supports enterprise workflows, requirements, data, process improvements, and system configuration.", ["Systems Analysis", "Database Management", "Business Analysis", "Documentation", "SQL", "Communication"], ["workflow map", "requirements table", "data model"], "Map Beyond Apply modules as enterprise-style workflows with inputs, owners, and outputs."],
+    ["sales-operations", "Sales Operations Intern", "Business", ["sales operations", "revenue operations", "crm"], "Manages pipeline data, reporting, CRM hygiene, forecasting, and process improvements.", ["Excel", "Data Analysis", "CRM", "SQL", "Business Analysis", "Communication"], ["pipeline dashboard", "CRM process", "forecast summary"], "Frame Beyond Apply applications as a CRM pipeline and report stage conversion metrics."],
     ["research-data-analyst", "Research Data Analyst Intern", "Research", ["research data", "research analyst", "data"], "Supports research projects through data collection, cleaning, analysis, and clear documentation.", ["Data Analysis", "Statistics", "Research", "Excel", "SQL", "Documentation"], ["research dataset", "analysis memo", "methods notes"], "Create a research-style analysis of student career-prep pain points."],
     ["computational-social-science", "Computational Social Science Intern", "Research", ["computational social science", "social data", "research"], "Uses data and computation to study social behavior, technology, platforms, or institutions.", ["Python", "Data Analysis", "Research", "Statistics", "Data Visualization", "Ethics"], ["research question", "dataset analysis", "ethics notes"], "Analyze how AI career tools affect student decision-making and confidence."],
-    ["human-computer-interaction", "HCI Research Intern", "Research", ["hci", "human computer interaction", "user research"], "Studies how people use technology through research methods, prototypes, and usability evaluation.", ["User Research", "Product Thinking", "Data Analysis", "Accessibility", "Communication", "Documentation"], ["usability study", "prototype findings", "research synthesis"], "Run a usability study on the Nexus onboarding and job importer."],
+    ["human-computer-interaction", "HCI Research Intern", "Research", ["hci", "human computer interaction", "user research"], "Studies how people use technology through research methods, prototypes, and usability evaluation.", ["User Research", "Product Thinking", "Data Analysis", "Accessibility", "Communication", "Documentation"], ["usability study", "prototype findings", "research synthesis"], "Run a usability study on the Beyond Apply onboarding and job importer."],
     ["education-technology", "EdTech Product Intern", "Education", ["edtech", "education technology", "learning"], "Builds or evaluates learning products, student workflows, progress tracking, and academic support tools.", ["Product Thinking", "User Research", "Data Analysis", "Generative AI", "Communication", "Systems Analysis"], ["learning workflow", "student feedback", "product metrics"], "Connect learning and career planning into a learning-to-career pathway case study."],
     ["learning-analytics", "Learning Analytics Intern", "Education", ["learning analytics", "student success", "education data"], "Analyzes learning behavior, student progress, intervention signals, and educational outcomes.", ["Data Analysis", "SQL", "Data Visualization", "Education Analytics", "Communication", "Research"], ["student dashboard", "intervention model", "analytics memo"], "Build a learning analytics view that maps skills progress to career readiness."],
-    ["health-informatics", "Health Informatics Intern", "Healthcare", ["health informatics", "health data", "clinical data"], "Works with healthcare data, systems, privacy, reporting, and workflow improvement.", ["Data Analysis", "Database Management", "Data Privacy", "Systems Analysis", "SQL", "Communication"], ["workflow map", "privacy notes", "health data dashboard"], "Adapt Nexus privacy and data mapping ideas to a healthcare-style workflow."],
-    ["public-sector-tech", "Public Sector Technology Intern", "Government", ["public sector", "government technology", "civic tech"], "Supports digital services, data systems, public-interest technology, and user-centered government workflows.", ["Systems Analysis", "Data Analysis", "Communication", "Documentation", "Accessibility", "Security"], ["civic tech case study", "requirements brief", "accessibility review"], "Write a civic-tech version of Nexus for public college career support."],
+    ["health-informatics", "Health Informatics Intern", "Healthcare", ["health informatics", "health data", "clinical data"], "Works with healthcare data, systems, privacy, reporting, and workflow improvement.", ["Data Analysis", "Database Management", "Data Privacy", "Systems Analysis", "SQL", "Communication"], ["workflow map", "privacy notes", "health data dashboard"], "Adapt Beyond Apply privacy and data mapping ideas to a healthcare-style workflow."],
+    ["public-sector-tech", "Public Sector Technology Intern", "Government", ["public sector", "government technology", "civic tech"], "Supports digital services, data systems, public-interest technology, and user-centered government workflows.", ["Systems Analysis", "Data Analysis", "Communication", "Documentation", "Accessibility", "Security"], ["civic tech case study", "requirements brief", "accessibility review"], "Write a civic-tech version of Beyond Apply for public college career support."],
     ["transportation-data", "Transportation Data Analyst Intern", "Government", ["transportation", "traffic", "mobility data"], "Analyzes transportation data, dashboards, safety signals, and public infrastructure workflows.", ["Data Analysis", "SQL", "Data Visualization", "Python", "Systems Analysis", "Communication"], ["transportation dashboard", "data cleaning notes", "insight memo"], "Build a transportation-style analytics case study using public data."],
-    ["technical-writer", "Technical Writing Intern", "Product", ["technical writer", "documentation", "developer docs"], "Explains product behavior, APIs, setup steps, user workflows, and technical decisions clearly.", ["Documentation", "Communication", "APIs", "Systems Analysis", "GitHub", "User Research"], ["developer docs", "user guide", "API reference"], "Turn the Nexus setup and API behavior into polished docs for new contributors."],
-    ["developer-advocate", "Developer Advocate Intern", "Product", ["developer advocate", "community", "api"], "Creates tutorials, examples, community resources, and product education for technical users.", ["Communication", "APIs", "JavaScript", "Documentation", "Product Thinking", "GitHub"], ["tutorial", "sample app", "technical post"], "Write a tutorial showing how a student can extend Nexus with a new tracker module."],
+    ["technical-writer", "Technical Writing Intern", "Product", ["technical writer", "documentation", "developer docs"], "Explains product behavior, APIs, setup steps, user workflows, and technical decisions clearly.", ["Documentation", "Communication", "APIs", "Systems Analysis", "GitHub", "User Research"], ["developer docs", "user guide", "API reference"], "Turn the Beyond Apply setup and API behavior into polished docs for new contributors."],
+    ["developer-advocate", "Developer Advocate Intern", "Product", ["developer advocate", "community", "api"], "Creates tutorials, examples, community resources, and product education for technical users.", ["Communication", "APIs", "JavaScript", "Documentation", "Product Thinking", "GitHub"], ["tutorial", "sample app", "technical post"], "Write a tutorial showing how a student can extend Beyond Apply with a new tracker module."],
     ["data-annotation-specialist", "AI Data Annotation Specialist", "AI", ["data annotation", "ai trainer", "annotator"], "Labels, reviews, and improves data quality for AI systems using detailed guidelines and judgment.", ["Data Annotation", "AI Model Evaluation", "Attention To Detail", "Documentation", "Communication", "Quality Assurance"], ["annotation examples", "quality rubric", "review notes"], "Create an annotation case study showing how guidelines improve AI output quality."],
-    ["llm-operations", "LLM Operations Analyst", "AI", ["llm ops", "ai operations", "model operations"], "Monitors AI workflows, evaluates quality, manages feedback loops, and documents model behavior.", ["LLMs", "AI Model Evaluation", "Data Analysis", "Documentation", "Prompt Engineering", "Quality Assurance"], ["quality dashboard", "feedback loop", "evaluation report"], "Add an AI quality dashboard concept to Nexus with tracked model-output issues."],
+    ["llm-operations", "LLM Operations Analyst", "AI", ["llm ops", "ai operations", "model operations"], "Monitors AI workflows, evaluates quality, manages feedback loops, and documents model behavior.", ["LLMs", "AI Model Evaluation", "Data Analysis", "Documentation", "Prompt Engineering", "Quality Assurance"], ["quality dashboard", "feedback loop", "evaluation report"], "Add an AI quality dashboard concept to Beyond Apply with tracked model-output issues."],
     ["trust-safety-analyst", "Trust and Safety Analyst Intern", "AI", ["trust and safety", "safety analyst", "moderation"], "Reviews platform risks, harmful content patterns, policy enforcement, and user safety workflows.", ["Risk Analysis", "Policy", "AI Model Evaluation", "Documentation", "Communication", "Data Analysis"], ["policy analysis", "risk taxonomy", "moderation workflow"], "Build a taxonomy for unsafe AI coaching advice and prevention rules."],
-    ["prompt-evaluator", "Prompt Evaluation Specialist", "AI", ["prompt evaluation", "prompt analyst", "ai evaluator"], "Tests prompts, compares outputs, tracks failure modes, and recommends better prompt patterns.", ["Prompt Engineering", "AI Model Evaluation", "Data Analysis", "Documentation", "Quality Assurance", "Communication"], ["prompt benchmark", "scorecard", "iteration log"], "Create a benchmark comparing Nexus coaching prompts across common student questions."],
-    ["scrum-master", "Agile Project Coordinator Intern", "Business", ["agile", "scrum", "project coordinator"], "Supports sprint planning, task tracking, documentation, blockers, and team communication.", ["Agile", "Communication", "Documentation", "Product Thinking", "Systems Analysis", "GitHub"], ["sprint board", "status report", "release notes"], "Create a sprint board and release notes for the next Nexus improvement cycle."],
+    ["prompt-evaluator", "Prompt Evaluation Specialist", "AI", ["prompt evaluation", "prompt analyst", "ai evaluator"], "Tests prompts, compares outputs, tracks failure modes, and recommends better prompt patterns.", ["Prompt Engineering", "AI Model Evaluation", "Data Analysis", "Documentation", "Quality Assurance", "Communication"], ["prompt benchmark", "scorecard", "iteration log"], "Create a benchmark comparing Beyond Apply coaching prompts across common student questions."],
+    ["scrum-master", "Agile Project Coordinator Intern", "Business", ["agile", "scrum", "project coordinator"], "Supports sprint planning, task tracking, documentation, blockers, and team communication.", ["Agile", "Communication", "Documentation", "Product Thinking", "Systems Analysis", "GitHub"], ["sprint board", "status report", "release notes"], "Create a sprint board and release notes for the next Beyond Apply improvement cycle."],
     ["operations-analyst", "Operations Analyst Intern", "Business", ["operations analyst", "process", "ops"], "Analyzes operational processes, bottlenecks, data quality, and workflow improvements.", ["Excel", "Data Analysis", "Systems Analysis", "Business Analysis", "Communication", "Documentation"], ["process map", "operations dashboard", "improvement memo"], "Analyze the application workflow from saved role to interview and identify bottlenecks."],
-    ["procurement-analyst", "Procurement Analyst Intern", "Business", ["procurement", "vendor", "supply"], "Analyzes vendor data, contracts, purchasing workflows, and process improvements.", ["Excel", "Data Analysis", "Business Analysis", "Documentation", "Communication", "SQL"], ["vendor analysis", "cost summary", "process map"], "Create a vendor-style comparison of AI, hosting, and database tools for Nexus."],
+    ["procurement-analyst", "Procurement Analyst Intern", "Business", ["procurement", "vendor", "supply"], "Analyzes vendor data, contracts, purchasing workflows, and process improvements.", ["Excel", "Data Analysis", "Business Analysis", "Documentation", "Communication", "SQL"], ["vendor analysis", "cost summary", "process map"], "Create a vendor-style comparison of AI, hosting, and database tools for Beyond Apply."],
     ["hr-people-analytics", "People Analytics Intern", "Business", ["people analytics", "hr analytics", "talent"], "Analyzes talent, recruiting, retention, survey, and workforce data to support people decisions.", ["Data Analysis", "Excel", "SQL", "Data Visualization", "Communication", "Research"], ["HR dashboard", "survey analysis", "talent insight"], "Build a people-analytics view for student application outcomes and career readiness."],
-    ["recruiting-operations", "Recruiting Operations Intern", "Business", ["recruiting operations", "talent operations", "ats"], "Improves recruiting workflows, candidate pipelines, data quality, and operational reporting.", ["CRM", "Data Analysis", "Systems Analysis", "Excel", "Communication", "Documentation"], ["pipeline report", "ATS workflow", "data cleanup plan"], "Map Nexus as a student-side applicant tracking system and define pipeline stages."],
-    ["content-strategy", "Content Strategy Intern", "Marketing", ["content strategy", "communications", "brand"], "Plans content, audience messaging, product storytelling, and performance measurement.", ["Writing", "Communication", "Marketing Analytics", "Product Thinking", "Data Analysis", "Research"], ["content calendar", "audience brief", "performance report"], "Create a launch content plan for Nexus with target audiences and success metrics."],
-    ["social-media-analytics", "Social Media Analytics Intern", "Marketing", ["social media", "analytics", "content"], "Measures social performance, engagement, audience growth, and content strategy outcomes.", ["Data Analysis", "Excel", "Marketing Analytics", "Communication", "Data Visualization", "Research"], ["social dashboard", "engagement analysis", "content recommendation"], "Track LinkedIn posts about building Nexus and analyze what content performs best."],
+    ["recruiting-operations", "Recruiting Operations Intern", "Business", ["recruiting operations", "talent operations", "ats"], "Improves recruiting workflows, candidate pipelines, data quality, and operational reporting.", ["CRM", "Data Analysis", "Systems Analysis", "Excel", "Communication", "Documentation"], ["pipeline report", "ATS workflow", "data cleanup plan"], "Map Beyond Apply as a student-side applicant tracking system and define pipeline stages."],
+    ["content-strategy", "Content Strategy Intern", "Marketing", ["content strategy", "communications", "brand"], "Plans content, audience messaging, product storytelling, and performance measurement.", ["Writing", "Communication", "Marketing Analytics", "Product Thinking", "Data Analysis", "Research"], ["content calendar", "audience brief", "performance report"], "Create a launch content plan for Beyond Apply with target audiences and success metrics."],
+    ["social-media-analytics", "Social Media Analytics Intern", "Marketing", ["social media", "analytics", "content"], "Measures social performance, engagement, audience growth, and content strategy outcomes.", ["Data Analysis", "Excel", "Marketing Analytics", "Communication", "Data Visualization", "Research"], ["social dashboard", "engagement analysis", "content recommendation"], "Track LinkedIn posts about building Beyond Apply and analyze what content performs best."],
     ["web-analytics", "Web Analytics Intern", "Marketing", ["web analytics", "seo", "traffic"], "Analyzes website traffic, funnels, conversion, SEO signals, and audience behavior.", ["Data Analysis", "Google Analytics", "SQL", "Data Visualization", "A/B Testing", "Communication"], ["traffic dashboard", "conversion funnel", "SEO recommendations"], "Define portfolio analytics for visits, project clicks, resume views, and contact clicks."],
-    ["accessibility-specialist", "Accessibility Intern", "UX", ["accessibility", "a11y", "inclusive design"], "Reviews products for accessible design, keyboard support, readable UI, and inclusive workflows.", ["Accessibility", "HTML", "CSS", "User Research", "Testing", "Documentation"], ["accessibility audit", "WCAG checklist", "fix plan"], "Run an accessibility audit on Nexus navigation, forms, contrast, and keyboard behavior."],
+    ["accessibility-specialist", "Accessibility Intern", "UX", ["accessibility", "a11y", "inclusive design"], "Reviews products for accessible design, keyboard support, readable UI, and inclusive workflows.", ["Accessibility", "HTML", "CSS", "User Research", "Testing", "Documentation"], ["accessibility audit", "WCAG checklist", "fix plan"], "Run an accessibility audit on Beyond Apply navigation, forms, contrast, and keyboard behavior."],
     ["service-designer", "Service Design Intern", "UX", ["service design", "journey map", "user journey"], "Maps end-to-end user journeys, service touchpoints, pain points, and improvement opportunities.", ["User Research", "Systems Analysis", "Product Thinking", "Communication", "Documentation", "Accessibility"], ["journey map", "service blueprint", "research findings"], "Create a service blueprint from a student's first saved role to interview preparation."],
-    ["design-systems", "Design Systems Intern", "UX", ["design system", "components", "ui"], "Creates reusable components, style rules, documentation, and consistent product patterns.", ["UI Design", "CSS", "Accessibility", "Documentation", "Product Thinking", "Testing"], ["component library", "style guide", "usage rules"], "Turn Nexus cards, buttons, forms, and dashboard widgets into a documented design system."]
+    ["design-systems", "Design Systems Intern", "UX", ["design system", "components", "ui"], "Creates reusable components, style rules, documentation, and consistent product patterns.", ["UI Design", "CSS", "Accessibility", "Documentation", "Product Thinking", "Testing"], ["component library", "style guide", "usage rules"], "Turn Beyond Apply cards, buttons, forms, and dashboard widgets into a documented design system."]
   ].map(([id, title, cluster, matchTerms, summary, skills, proof, next]) => ({
     id,
     title,
@@ -921,7 +921,7 @@ const opportunityTemplates = [
     cluster: "Product",
     deadlineOffset: 10,
     tags: ["student support", "dashboards", "workflow"],
-    notes: "Position Nexus as proof that you can build student career tools."
+    notes: "Position Beyond Apply as proof that you can build student career tools."
   },
   {
     company: "Transportation Analytics Lab",
@@ -937,7 +937,7 @@ const opportunityTemplates = [
     cluster: "AI",
     deadlineOffset: 21,
     tags: ["LLM evaluation", "rubrics", "data quality"],
-    notes: "Lead with AI Data Trainer experience and Nexus coaching/evaluation logic."
+    notes: "Lead with AI Data Trainer experience and Beyond Apply coaching/evaluation logic."
   },
   {
     company: "Cloud Operations Team",
@@ -945,7 +945,7 @@ const opportunityTemplates = [
     cluster: "Cloud",
     deadlineOffset: 28,
     tags: ["APIs", "Render", "databases"],
-    notes: "Use Nexus backend deployment, health checks, CORS, SQLite, and PostgreSQL plan as proof."
+    notes: "Use Beyond Apply backend deployment, health checks, CORS, SQLite, and PostgreSQL plan as proof."
   }
 ];
 
@@ -1249,7 +1249,7 @@ function getOnboardingChecklist() {
   return [
     {
       title: "Save a target role",
-      body: "This lets Nexus judge your skills, projects, and weekly priorities against a specific direction.",
+      body: "This lets Beyond Apply judge your skills, projects, and weekly priorities against a specific direction.",
       time: "2 min",
       done: Boolean(state.profile.targetRole)
     },
@@ -2056,7 +2056,7 @@ function generateOpportunityStrategy() {
         ? `${urgent[0].name} is due ${formatDate(urgent[0].deadline)}. Decide today whether to apply, archive, or move it to applications.`
         : active[0]
         ? `${active[0].name} is the next opportunity by deadline. Add a concrete next step before it becomes urgent.`
-        : "Add 3-5 opportunities so Nexus can help you choose what deserves application time."
+        : "Add 3-5 opportunities so Beyond Apply can help you choose what deserves application time."
     },
     {
       title: "Pipeline balance",
@@ -2150,7 +2150,7 @@ function generatePriorityAlerts() {
   const projectsWithoutLinks = state.projects.filter(project => !project.link);
 
   if (!state.profile.targetRole) {
-    alerts.push({ tone: "danger", title: "Choose a target role", body: "Nexus needs a role before it can judge skills, projects, and next moves." });
+    alerts.push({ tone: "danger", title: "Choose a target role", body: "Beyond Apply needs a role before it can judge skills, projects, and next moves." });
   }
   if (overdue.length) {
     alerts.push({ tone: "danger", title: `${overdue.length} overdue item${overdue.length === 1 ? "" : "s"}`, body: "Update dates or resolve old tasks so the dashboard stays trustworthy." });
@@ -2606,7 +2606,7 @@ function renderChatThread() {
   if (!els.chatThread) return;
   els.chatThread.innerHTML = state.chat.map(item => `
     <div class="chat-message ${item.role === "user" ? "from-user" : "from-coach"}">
-      <strong>${item.role === "user" ? "You" : "Nexus Coach"}</strong>
+      <strong>${item.role === "user" ? "You" : "Beyond Apply Coach"}</strong>
       <p>${escapeHtml(item.message)}</p>
     </div>
   `).join("") || emptyState("Ask a question like: What should I do today? How do I improve this bullet? Am I ready for AI internships?");
@@ -2639,7 +2639,7 @@ function generateChatResponse(message) {
     return `Your current readiness score is ${score}/100. Your role-fit coverage is ${fit.coverage}%. Biggest gap: ${fit.gaps[0]?.name || "make your proof more measurable"}.`;
   }
   if (lower.includes("bullet") || lower.includes("resume")) {
-    return "Use action + tool + result. Example: Built Nexus AI using JavaScript, FastAPI, and SQLite to centralize career workflows and generate role-aware next steps.";
+    return "Use action + tool + result. Example: Built Beyond Apply using JavaScript, FastAPI, and SQLite to centralize career workflows and generate role-aware next steps.";
   }
   if (lower.includes("interview")) {
     return `Practice a 90-second walkthrough of ${state.projects[0]?.name || "your project"}: problem, users, technical choices, tradeoffs, result, and next improvement.`;
@@ -2653,7 +2653,7 @@ function renderProfileView() {
   const fit = calculateSkillFit();
   els.profileScore.textContent = score;
   els.profileScore.closest(".score-ring").style.setProperty("--score", score);
-  els.profileNameHeading.textContent = state.profile.displayName ? `${state.profile.displayName}'s Career Profile` : "Your Nexus profile";
+  els.profileNameHeading.textContent = state.profile.displayName ? `${state.profile.displayName}'s Career Profile` : "Your Beyond Apply profile";
   els.profileSummary.textContent = state.profile.targetRole
     ? `${state.profile.major || "Student"} targeting ${state.profile.targetRole} with ${fit.coverage}% role-fit coverage.`
     : "Add your target role, major, projects, and skills to build a recruiter-ready profile.";
@@ -2825,7 +2825,7 @@ function generateLocalAiResponse(payload) {
   const toolResponses = {
     resume_review: [
       [`Honest score: ${resumeReview.score}/100`, `${resumeReview.verdict} ${resumeReview.summary}`],
-      ["What is working", resumeReview.strengths?.length ? resumeReview.strengths.join(", ") : "Nexus found enough structure to review the resume. Keep the strongest project and experience proof near the top."],
+      ["What is working", resumeReview.strengths?.length ? resumeReview.strengths.join(", ") : "Beyond Apply found enough structure to review the resume. Keep the strongest project and experience proof near the top."],
       ["Most important fix", resumeReview.nextEdit],
       ...resumeReview.issues.slice(0, 5).map(issue => [`${issue.level}: ${issue.title}`, issue.body])
     ],
@@ -3016,7 +3016,7 @@ function getSkillGapAction(skill) {
     "Communication": "Write a short case study for one project using problem, action, and result.",
     "AI Model Evaluation": "Create a rubric and score sample AI responses for accuracy, usefulness, and safety.",
     "Prompt Engineering": "Document prompt versions and explain why one output improved.",
-    "Business Analysis": "Add user stories, requirements, and acceptance criteria for Nexus AI.",
+    "Business Analysis": "Add user stories, requirements, and acceptance criteria for Beyond Apply.",
     "Systems Analysis": "Document the entities, workflows, and data model behind this app.",
     "Testing": "Add a QA checklist or bug report table for one project.",
     "Cloud Computing": "Document deployment choices and compare GitHub Pages, Vercel, Render, and OCI."
@@ -3112,13 +3112,13 @@ function generateDashboardRecommendations() {
     title: "Recommended for you",
     body: bestOpportunity
       ? `Promote or decide on ${bestOpportunity.name} at ${bestOpportunity.organization}. It is saved as an opportunity and needs an apply/archive decision.`
-      : "Save one opportunity from Explore Roles or Job Board so Nexus can start ranking what deserves application time."
+      : "Save one opportunity from Explore Roles or Job Board so Beyond Apply can start ranking what deserves application time."
   });
   cards.push({
     title: "Best application move",
     body: bestApplication
       ? `${bestApplication.company} - ${bestApplication.role} is your strongest tracked match at ${bestApplication.match}%. Next: ${getApplicationStatusAdvice(bestApplication)}`
-      : "Add your first application with a status, deadline, link, and notes so Nexus can generate a role-specific plan."
+      : "Add your first application with a status, deadline, link, and notes so Beyond Apply can generate a role-specific plan."
   });
   cards.push({
     title: dueSoon ? "Deadline focus" : "Skill gap focus",
@@ -3181,7 +3181,7 @@ function generateCoachCards() {
     title: "Goal execution",
     body: weakestGoal
       ? `Lowest-progress goal: ${weakestGoal.goal}. Next move: ${weakestGoal.nextStep || "define one concrete next step and due date."}`
-      : "Add one semester goal so Nexus can connect your weekly plan to a measurable outcome."
+      : "Add one semester goal so Beyond Apply can connect your weekly plan to a measurable outcome."
   });
 
   return cards;
@@ -3202,7 +3202,7 @@ function generateWeeklyPlan() {
   if (!state.profile.targetRole) {
     plan.push(actionItem(
       "Set your target role",
-      "Nexus needs a target role before it can judge skill gaps, project proof, and application quality.",
+      "Beyond Apply needs a target role before it can judge skill gaps, project proof, and application quality.",
       "10 min",
       "Today"
     ));
@@ -3347,7 +3347,7 @@ function analyzeResumeText(rawResume) {
       verdict: "No resume text found.",
       summary: "Upload a text-based PDF or paste your resume text to get a real review.",
       nextEdit: "Start by importing your current PDF resume.",
-      issues: [{ level: "Critical", title: "Resume missing", body: "Nexus cannot review an empty resume." }]
+      issues: [{ level: "Critical", title: "Resume missing", body: "Beyond Apply cannot review an empty resume." }]
     };
   }
 
@@ -3545,7 +3545,7 @@ function generateInterviewPrompt(item) {
 function exportSnapshot() {
   const snapshot = {
     exportedAt: new Date().toISOString(),
-    product: "Nexus AI",
+    product: "Beyond Apply",
     careerScore: calculateCareerScore(),
     ...state
   };
@@ -3553,7 +3553,7 @@ function exportSnapshot() {
 }
 
 function downloadSqlSchema() {
-  const sql = `-- Nexus AI portfolio schema
+  const sql = `-- Beyond Apply portfolio schema
 CREATE TABLE profiles (
   id INTEGER PRIMARY KEY,
   target_role TEXT NOT NULL,
@@ -3613,7 +3613,7 @@ function downloadCareerPlan() {
   const fit = calculateSkillFit();
   const weeklyPlan = generateWeeklyPlan();
   const lines = [
-    "Nexus AI Career Plan",
+    "Beyond Apply Career Plan",
     `Target role: ${state.profile.targetRole || "Not set"}`,
     `Career readiness score: ${calculateCareerScore()}/100`,
     `Skill coverage: ${fit.coverage}%`,
@@ -3630,7 +3630,7 @@ function downloadCareerPlan() {
 async function copyWeeklyPlan() {
   const weeklyPlan = generateWeeklyPlan();
   const text = [
-    "Nexus AI Weekly Career Plan",
+    "Beyond Apply Weekly Career Plan",
     `Target role: ${state.profile.targetRole || "Not set"}`,
     "",
     ...weeklyPlan.map((item, index) => `${index + 1}. ${item.action}\n   Time: ${item.time}\n   Due: ${item.due}\n   Why: ${item.reason}`)
@@ -3656,7 +3656,7 @@ function importSnapshot(event) {
     try {
       importSnapshotData(JSON.parse(reader.result), file.name);
     } catch {
-      window.alert("That file could not be imported. Use a Nexus AI JSON snapshot.");
+      window.alert("That file could not be imported. Use a Beyond Apply JSON snapshot.");
     } finally {
       els.importFile.value = "";
     }
@@ -3833,5 +3833,5 @@ function escapeAttribute(value) {
 function showError(error) {
   console.error(error);
   updateSyncStatus("Action failed");
-  window.alert(`Nexus AI could not complete that action. ${error.message || "Check that the backend is running, then try again."}`);
+  window.alert(`Beyond Apply could not complete that action. ${error.message || "Check that the backend is running, then try again."}`);
 }

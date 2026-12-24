@@ -1,0 +1,23 @@
+body,body:has(.active){background:#f8f9fc;color:#101828}
+body,body *:not(svg *){font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif!important}
+.sidebar .brand h1{white-space:nowrap;letter-spacing:-.055em;font-size:20px;color:#101828}
+.brand h1 span{color:#554be2}
+.sidebar .brand-mark,#quick #newApp{background:#574ce4!important;color:white!important}
+.sidebar .brand-mark{background:linear-gradient(140deg,#8079ff,#4839d7)!important;box-shadow:0 4px 12px #635bff30}
+#mainNav button.nav-item.active,#quick #initials{background:#ede9fe;color:#4939cc}
+#mainNav button.nav-item{padding-inline:10px}
+.jgrid .mission,#market .pitch,.studio .pitch{background:radial-gradient(ellipse at 92% 110%,#635bff,transparent 66%),linear-gradient(120deg,#101828,#312b85)}
+.jgrid article,.app-shell>.sidebar{box-shadow:0 6px 24px #10182806;border-color:#e5e7f2}
+#journeyView #nextMission{background:transparent;color:white;border:1px solid #ffffff80;border-radius:14px;padding:12px 14px;margin:6px 0 6px 10px}
+#journeyView #nextMission:hover{background:#ffffff22;text-decoration:none}
+@media(min-width:1100px){
+ body main.app-shell:not(.compact),body main.app-shell:not(.compact):has(#journeyView.active){grid-template-columns:258px minmax(0,1fr)}
+ .app-shell:not(.compact) .sidebar .brand h1{font-size:18px}
+ .app-shell:not(.compact) .sidebar .brand{margin-right:38px;gap:7px;padding-left:0}
+}
+.mission small{color:#b9afff}
+.track>div{background:#10b981}
+:focus-visible{outline:3px solid #635bff;outline-offset:3px}
+.sidebar #mainNav button.nav-item.active,.sidebar #mainNav button.active svg{color:#4939cc;background:#ede9fe}
+
+.app-shell .sidebar .brand-mark{background:transparent!important;box-shadow:none;padding:0}

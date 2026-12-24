@@ -1,6 +1,6 @@
 # Contributing
 
-Nexus AI is a student-built career operating system. Contributions should improve the product's usefulness, clarity, reliability, or privacy.
+Beyond Apply is a student-built career operating system. Contributions should improve the product's usefulness, clarity, reliability, or privacy.
 
 ## Development Setup
 

@@ -107,8 +107,8 @@ class AiCoachRequest(BaseModel):
 
 
 app = FastAPI(
-    title="Nexus AI Backend",
-    description="SQLite-backed API for the Nexus AI student career operating system.",
+    title="Beyond Apply Backend",
+    description="SQLite-backed API for the Beyond Apply student career operating system.",
     version="1.0.0",
 )
 
@@ -302,7 +302,7 @@ def build_career_report(snapshot: dict[str, Any]) -> dict[str, Any]:
 
     alerts = []
     if not profile.get("target_role"):
-        alerts.append("Save a target role so Nexus can judge your workspace against one career direction.")
+        alerts.append("Save a target role so Beyond Apply can judge your workspace against one career direction.")
     if analytics["active_applications"] < 3:
         alerts.append("Add at least three active applications to create a useful pipeline.")
     if len([project for project in projects if project.get("link")]) < 2:
@@ -359,7 +359,7 @@ def analyze_resume_for_fallback(raw_resume: str, role: str) -> dict[str, Any]:
             "summary": "No resume text found.",
             "strengths": "",
             "next_edit": "Import a text-based PDF or paste resume text before running the review.",
-            "top_issue": "Nexus cannot review an empty resume.",
+            "top_issue": "Beyond Apply cannot review an empty resume.",
         }
 
     text = raw.lower()
@@ -493,7 +493,7 @@ def fallback_ai_sections(request: AiCoachRequest) -> dict[str, Any]:
     options = {
         "resume_review": [
             (f"Honest score: {resume_review['score']}/100", resume_review["summary"] if has_resume else "Upload or paste resume text before running review."),
-            ("What already works", resume_review["strengths"] or "Nexus found some profile/project context, but the resume text is too thin to review confidently."),
+            ("What already works", resume_review["strengths"] or "Beyond Apply found some profile/project context, but the resume text is too thin to review confidently."),
             ("Most important improvement", resume_review["next_edit"] or f"Target the resume toward {role}. Lead with deployed AI/data/software projects and make every major bullet follow action + tool + result."),
             ("Best evidence to feature", f"Feature {project_name}: {project_impact}"),
             ("Next edit", resume_review["top_issue"] or f"Add stronger proof for {gap_name}, but keep it truthful and tied to a project, course, certification, or work example."),
@@ -582,7 +582,7 @@ def call_openai_ai_coach(request: AiCoachRequest) -> dict[str, Any]:
                 if isinstance(image, str) and image.startswith("data:image/")
             ]
     prompt = (
-        "You are Nexus AI, a practical career coach for college students. "
+        "You are Beyond Apply, a practical career coach for college students. "
         "Use the student's workspace data to produce specific, honest, role-aware guidance. "
         "Do not promise jobs or invent credentials. Avoid sending overly personal content. "
         f"{resume_instruction}"

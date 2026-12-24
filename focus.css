@@ -9,8 +9,8 @@
 #focusView .intro{background:radial-gradient(ellipse at 85% 150%,#285adb,transparent 58%),#101f41;color:white;padding:clamp(24px,4vw,58px);border-radius:22px;justify-content:space-between}
 #focusView .intro h2{color:white;font-size:clamp(27px,3.6vw,48px);letter-spacing:-.045em;line-height:1.12;margin:15px 0}
 #focusView .intro p{color:#d1def9;line-height:1.6;margin:0}
-#focusView .intro small{color:#99f4d8;font-weight:800;letter-spacing:.14em}
-#focusView #tryMatch{background:#a3f0d4;color:#0c2c36}
+#focusView .intro small{color:#c9c4ff;font-weight:800;letter-spacing:.14em}
+#focusView #tryMatch{background:#c9c4ff;color:#0c2c36}
 #matchForm,#reportMatch{display:block;margin:18px 0;background:white;padding:clamp(16px,3vw,32px);border-radius:20px;border:1px solid #d8e0f0}
 #focusView .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
 #focusView .cap{justify-content:space-between;min-height:46px}

@@ -1,8 +1,8 @@
 # LinkedIn Post Draft
 
-I upgraded Nexus AI into a full-stack student career operating system.
+I upgraded Beyond Apply into a full-stack student career operating system.
 
-Nexus AI helps college students track internship applications, certifications, projects, skills, networking, interview prep, resume notes, and semester career goals in one workspace.
+Beyond Apply helps college students track internship applications, certifications, projects, skills, networking, interview prep, resume notes, and semester career goals in one workspace.
 
 The app now includes:
 
@@ -20,7 +20,7 @@ This project helped me practice frontend state management, API design, database 
 
 The biggest lesson: career preparation is not one task. It is a system. Students need a way to connect applications, projects, skills, deadlines, and follow-ups so they can see what to do next.
 
-Next steps: authentication, PostgreSQL deployment, and connecting CareerLens AI recommendations directly into Nexus AI.
+Next steps: authentication, PostgreSQL deployment, and connecting CareerLens AI recommendations directly into Beyond Apply.
 
 GitHub: https://github.com/jasonbinong/Nexus-AI
 

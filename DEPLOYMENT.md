@@ -1,4 +1,4 @@
-# Nexus AI Deployment Guide
+# Beyond Apply Deployment Guide
 
 The frontend runs in local browser mode by default. API URLs in query parameters are ignored.
 
@@ -20,7 +20,7 @@ https://nexus-ai-api-upkl.onrender.com
 
 ## Deploy Backend On Render
 
-Nexus AI includes a Render blueprint at:
+Beyond Apply includes a Render blueprint at:
 
 ```text
 render.yaml

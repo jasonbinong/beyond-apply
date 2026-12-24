@@ -1,4 +1,4 @@
-# Nexus AI Product Video Script
+# Beyond Apply Product Video Script
 
 ## 45-60 Second Walkthrough
 
@@ -10,7 +10,7 @@ Use these README screenshots as your visual anchors:
 
 ### 1. Open With The Problem
 
-"Nexus AI is a career operating system for college students. Instead of tracking internships, projects, certifications, networking, interviews, and resume notes across separate tools, Nexus puts the entire career workflow in one dashboard."
+"Beyond Apply is a career operating system for college students. Instead of tracking internships, projects, certifications, networking, interviews, and resume notes across separate tools, Beyond Apply puts the entire career workflow in one dashboard."
 
 ### 2. Show The Blank Workspace
 
@@ -20,7 +20,7 @@ Open the live site and point out that the app starts blank so each student build
 
 Open AI Tools and use the Job Importer.
 
-"Here I can paste a real posting from LinkedIn, Intern List, Handshake, Simplify, or a company site. Nexus extracts role keywords, compares them to my resume notes, and saves the opportunity into my application pipeline."
+"Here I can paste a real posting from LinkedIn, Intern List, Handshake, Simplify, or a company site. Beyond Apply extracts role keywords, compares them to my resume notes, and saves the opportunity into my application pipeline."
 
 ### 4. Explain The Dashboard
 
@@ -37,7 +37,7 @@ Show:
 
 Recommended line:
 
-"This is the part I wanted to feel different from a normal tracker. Nexus does not just store tasks; it turns the student's career activity into readiness signals and next actions."
+"This is the part I wanted to feel different from a normal tracker. Beyond Apply does not just store tasks; it turns the student's career activity into readiness signals and next actions."
 
 ### 5. Show Resume Feedback
 

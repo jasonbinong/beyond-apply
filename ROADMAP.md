@@ -1,6 +1,6 @@
-# Nexus AI Roadmap
+# Beyond Apply Roadmap
 
-Nexus AI is being built as a student career operating system: a single workspace for applications, projects, certifications, networking, interviews, resume notes, goals, and AI-assisted career planning.
+Beyond Apply is being built as a student career operating system: a single workspace for applications, projects, certifications, networking, interviews, resume notes, goals, and AI-assisted career planning.
 
 ## Current Version
 
@@ -37,11 +37,11 @@ Acceptance criteria:
 
 ### 3. CareerLens Integration
 
-Connect CareerLens AI role recommendations into Nexus AI skill planning.
+Connect CareerLens AI role recommendations into Beyond Apply skill planning.
 
 Acceptance criteria:
 - User can import a CareerLens report
-- Skill gaps become Nexus AI goals or skill tasks
+- Skill gaps become Beyond Apply goals or skill tasks
 - Project recommendations appear in the weekly plan
 
 ### 4. Frontend Testing

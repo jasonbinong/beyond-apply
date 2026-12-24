@@ -16,7 +16,7 @@
   b.setAttribute('aria-label',b.title)
   b.innerHTML=svg(paths[b.dataset.view||b.id])+'<span>'+b.title+'</span>'
  })
- rail.querySelector('.brand-mark').innerHTML=svg('M4 19V5l16 14V5M4 19l5-5m6-4 5-5')
+
  const toggle=document.createElement('button')
  toggle.id='railToggle'
  toggle.innerHTML=svg('M3 4h18v16H3zM9 4v16M16 9l-3 3 3 3')

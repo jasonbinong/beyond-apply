@@ -1,6 +1,6 @@
 # Privacy Notes
 
-Nexus AI is designed around student control of career data.
+Beyond Apply is designed around student control of career data.
 
 ## Public App
 
@@ -10,7 +10,7 @@ Broad searches use the public catalog on the hosting site. A live employer check
 
 ## Local Backend Mode
 
-When the FastAPI backend is explicitly configured and running locally, Nexus AI stores workspace data in a local SQLite database at:
+When the FastAPI backend is explicitly configured and running locally, Beyond Apply stores workspace data in a local SQLite database at:
 
 ```text
 backend/nexus.db
@@ -41,4 +41,4 @@ Future AI coaching features should:
 
 ## Data Minimization
 
-Nexus AI should only collect data needed to help students organize career preparation and make better decisions.
+Beyond Apply should only collect data needed to help students organize career preparation and make better decisions.

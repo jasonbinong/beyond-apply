@@ -45,10 +45,10 @@ window.showJourney=()=>{
  by('initials').textContent=name?name.split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase():'Me'
  home.innerHTML=`<div class="jhead"><div><h2>${name?'Welcome back, '+e(name.split(' ')[0])+'.':'Your career journey'}</h2><p>${count?count+' upcoming '+(count===1?'item':'items')+' in the next seven days.':'No deadlines this week. Choose a skill to work on.'}</p></div><button data-page="profile">${e(state.profile.targetRole||'Set target role')} ↗</button></div>
  <div class="jgrid"><article class="mission">
- <svg viewBox="0 0 350 300" aria-hidden="true">${Array.from({length:17},(_,i)=>`<path d="M0 ${335-i*9} Q90 ${130-i*11} 190 ${202-i*9} T370 ${32-i*7}" stroke="#348478" fill="none"/>`).join('')}
- <path d="M22 307 C32 200 173 295 170 176 S314 173 307 45" fill="none" stroke="#d7ffc2" stroke-dasharray="6 7" stroke-width="3"/>
- <path d="M307 48V5L346 17 307 31" stroke="#c5f477" fill="#c5f477" stroke-width="3"/>
- ${[[80,247],[170,176],[270,111]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="8" fill="${progress>i*33?'#c5f477':'#114743'}" stroke="#d7ffc2" stroke-width="4"/>`).join('')}</svg>
+ <svg viewBox="0 0 350 300" aria-hidden="true">${Array.from({length:17},(_,i)=>`<path d="M0 ${335-i*9} Q90 ${130-i*11} 190 ${202-i*9} T370 ${32-i*7}" stroke="#5146db" fill="none"/>`).join('')}
+ <path d="M22 307 C32 200 173 295 170 176 S314 173 307 45" fill="none" stroke="#c9c4ff" stroke-dasharray="6 7" stroke-width="3"/>
+ <path d="M307 48V5L346 17 307 31" stroke="#c9c4ff" fill="#c9c4ff" stroke-width="3"/>
+ ${[[80,247],[170,176],[270,111]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="8" fill="${progress>i*33?'#c9c4ff':'#101828'}" stroke="#c9c4ff" stroke-width="4"/>`).join('')}</svg>
  <small>THIS WEEK’S MISSION</small><h3>${e(title)}</h3><p>${e(detail)}</p>
  <button id="startMission">${cta} →</button><button id="nextMission">Change focus</button>
  <span class="step">${goal?progress+'% complete':(pick+1)+' / '+tasks.length+' ideas'}</span></article>

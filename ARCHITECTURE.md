@@ -1,6 +1,6 @@
-# Nexus AI Architecture
+# Beyond Apply Architecture
 
-Nexus AI is designed as a hybrid static/full-stack application.
+Beyond Apply is designed as a hybrid static/full-stack application.
 
 ## System Overview
 
@@ -75,7 +75,7 @@ These entities model career preparation as connected data instead of disconnecte
 
 ### GitHub Pages Mode
 
-When opened from GitHub Pages, Nexus AI uses browser localStorage. This keeps the public app deployable without a hosted backend.
+When opened from GitHub Pages, Beyond Apply uses browser localStorage. This keeps the public app deployable without a hosted backend.
 
 ### API Mode
 
@@ -107,4 +107,4 @@ AI Layer: Claude/OpenAI API with transparent recommendation explanations
 
 ## Design Principle
 
-The AI layer should support student decision-making, not replace it. Nexus AI should explain recommendations, show the data behind them, and keep students in control of their career plan.
+The AI layer should support student decision-making, not replace it. Beyond Apply should explain recommendations, show the data behind them, and keep students in control of their career plan.
