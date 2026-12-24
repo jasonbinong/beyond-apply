@@ -22,6 +22,6 @@ The biggest lesson: career preparation is not one task. It is a system. Students
 
 Next steps: authentication, PostgreSQL deployment, and connecting CareerLens AI recommendations directly into Beyond Apply.
 
-GitHub: https://github.com/jasonbinong/Nexus-AI
+GitHub: https://github.com/jasonbinong/beyond-apply
 
-Live product: https://jasonbinong.github.io/Nexus-AI/
+Live product: https://jasonbinong.github.io/beyond-apply/

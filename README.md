@@ -1,12 +1,12 @@
 # Beyond Apply
 
-[Open the app](https://jasonbinong.github.io/beyond-apply/) · [Market Intelligence](https://jasonbinong.github.io/Nexus-AI/?view=intelligence) · [Case study](https://jasonbinong.github.io/beyond-apply-case-study.html)
+[Open the app](https://jasonbinong.github.io/beyond-apply/) · [Market Intelligence](https://jasonbinong.github.io/beyond-apply/?view=intelligence) · [Case study](https://jasonbinong.github.io/beyond-apply-case-study.html)
 
 ![Beyond Apply career intelligence](assets/beyond-apply.png)
 
 Beyond Apply helps students explore employer postings, compare similar openings and track applications. Try **Intelligence → Internships → Python**, then open a listing and select **Find similar roles**.
 
-The catalog refresh workflow runs twice daily. Check the displayed timestamps and confirm availability on the employer’s site. The original Nexus-AI repository address preserves existing links.
+The catalog refresh workflow runs twice daily. Check the displayed timestamps and confirm availability on the employer’s site.
 
 ## Career Journey
 
@@ -34,7 +34,7 @@ Beyond Apply was submitted and published for the July 2026 IBM SkillsBuild AI Bu
 Challenge materials:
 
 - [Published Challenge Page](https://aibuilderschallenge-bobhub.bemyapp.com/#/projects/6a640b7cc60ad6cff6085095)
-- [Product Walkthrough Video](https://raw.githubusercontent.com/jasonbinong/Nexus-AI/main/assets/nexus-ai-ibm-walkthrough.webm)
+- [Product Walkthrough Video](https://raw.githubusercontent.com/jasonbinong/beyond-apply/main/assets/nexus-ai-ibm-walkthrough.webm)
 - [IBM SkillsBuild Credential](https://www.credly.com/badges/148ff22f-6c4f-4d73-bdac-06cd532d004d)
 - [IBM AI Builders Submission Notes](IBM_AI_BUILDERS_SUBMISSION.md)
 - [IBM Walkthrough Video Script](IBM_WALKTHROUGH_VIDEO_SCRIPT.md)

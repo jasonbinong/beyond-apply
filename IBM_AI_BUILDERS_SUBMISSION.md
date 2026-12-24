@@ -70,9 +70,9 @@ This approach keeps the AI accountable: recommendations are tied to visible stud
 
 ## Current Links
 
-- Live app: https://jasonbinong.github.io/Nexus-AI/
+- Live app: https://jasonbinong.github.io/beyond-apply/
 - Backend health check: https://nexus-ai-api-upkl.onrender.com/health
-- GitHub repository: https://github.com/jasonbinong/Nexus-AI
+- GitHub repository: https://github.com/jasonbinong/beyond-apply
 - Portfolio case study: https://jasonbinong.github.io/nexus-case-study.html
 
 ## Walkthrough Video Requirements

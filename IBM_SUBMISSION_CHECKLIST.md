@@ -5,8 +5,8 @@ Deadline: July 31, 2026 at 11:59 PM ET
 ## Required Before Publishing
 
 - [ ] Confirm the project page title is `Nexus AI: Career Readiness Coach for College Students`
-- [ ] Add the live app link: `https://jasonbinong.github.io/Nexus-AI/`
-- [ ] Add the GitHub repository link: `https://github.com/jasonbinong/Nexus-AI`
+- [ ] Add the live app link: `https://jasonbinong.github.io/beyond-apply/`
+- [ ] Add the GitHub repository link: `https://github.com/jasonbinong/beyond-apply`
 - [ ] Add the backend health check link: `https://nexus-ai-api-upkl.onrender.com/health`
 - [ ] Add the portfolio case study link: `https://jasonbinong.github.io/nexus-case-study.html`
 - [ ] Upload or link a public walkthrough video under 3 minutes
