@@ -4,6 +4,7 @@ const groups=[
 'journey:Home,focus:Role match,dashboard:Career overview,aiTools:AI coach',
 'explore:Find roles,jobBoard:Job board,opportunities:Opportunities',
 'applications:Tracker,interviews:Interviews,networking:Contacts',
+'intelligence:Market intelligence',
 'goals:Goals,skills:Skills,projects:Projects,certifications:Certifications,resume:Resume',
 'profile:My profile,account:Account & data,onboarding:Setup,caseStudy:Case study'
 ].map(s=>s.split(',').map(t=>t.split(':')))
@@ -14,8 +15,8 @@ window.focusNav=view=>{
  const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',k===view)
  b.onclick=()=>switchView(k);return b
  }))
- $('viewTitle').hidden=['focus','journey','profile','goals','applications','explore','interviews'].includes(view)
- $('sectionNav').hidden=view==='journey'
+ $('viewTitle').hidden=['intelligence','focus','journey','profile','goals','applications','explore','interviews'].includes(view)
+ $('sectionNav').hidden=view==='journey'||view==='intelligence'
 }
 window.focusNav(currentView)
 const vocab='SQL|structured query language;Python;Java;JavaScript|js;TypeScript;C++;C#;HTML;CSS;Tableau;Power BI|powerbi;Excel;BigQuery;PostgreSQL|postgres;SQLite;MySQL;Snowflake;AWS|amazon web services;Azure;Google Cloud|gcp;Docker;Git;GitHub;GitHub Actions;REST API|restful api|rest apis;FastAPI;React|react.js;Node.js|nodejs;Pandas;NumPy;ETL;Data visualization|data visualisation;Data analysis|data analytics;Statistics|statistical analysis;Machine learning|ml;Data quality;Communication;Agile;Testing;PowerPoint;Linux;Spark|pyspark;dbt;Airflow;Figma;Kubernetes;Salesforce;Jira;Data pipelines;LLMs|llm|large language models;Generative AI|genai;TensorFlow;PyTorch;Data modeling;Regression;A/B testing;Pivot tables|pivottables;VLOOKUP;VBA;DAX'.split(';')

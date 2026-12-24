@@ -3699,7 +3699,7 @@ function switchView(view) {
   const titles = {
     journey: "Home", focus: "Role match",
     dashboard: "Career overview",
-    explore: "Explore Roles",
+    intelligence: "Intelligence", explore: "Explore Roles",
     jobBoard: "Job Board",
     opportunities: "Opportunities",
     applications: "Applications",

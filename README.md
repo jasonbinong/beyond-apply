@@ -250,3 +250,9 @@ Read job description and Compare resume request a posting directly from Greenhou
 Explore counts each recognized skill once per available job description in the filtered results. Selecting a skill narrows the current search. Keyword coverage compares those mentions against the saved resume locally. Mentions can include preferred skills and are not a hiring prediction. The vocabulary in skills.js is shared with the Python importer. Keep existing indexes stable when extending it.
 
 Published filters use the original publication timestamp when provided, never the feed refresh or last update. Missing dates stay visible in unrestricted searches. Work arrangements come from the provider field or explicit labels in the title or location. Missing or conflicting labels stay unspecified. New live-only listings may lack these fields until the next catalog import.
+
+## Market Intelligence
+
+Select Internships and a skill to open the corresponding Explore results. Counts describe the catalog snapshot and depend on coverage of employer boards and skill extraction. They do not measure historical trends.
+
+Find similar roles ranks listings by cosine similarity using binary TF-IDF weights for title words and skill IDs. Scores describe posting similarity, not hiring odds. Run `node test-intelligence.cjs` and `node test-search.cjs` to check the catalog and search behavior.

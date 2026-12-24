@@ -330,6 +330,20 @@ $('fitJobs').onclick=()=>{
 }
 $('freshJobs').onclick=()=>search(true)
 form.onsubmit=ev=>{ev.preventDefault();search(false)}
+ const patterns={'Internship':/\bintern(s|ships?)?\b/i,'Entry level':/\b(entry[ -]level|junior|new grad(uate)?|early career|campus hire)\b/i,'Senior':/\b(senior|staff|principal|sr|lead)\b/i}
+async function getCatalog(){
+ let catalog={}
+ try{
+ if(!cached||Date.now()>expires){
+ loadingCatalog??=fetch('jobs.json',{cache:'no-cache',signal:AbortSignal.timeout(40000)})
+ .then(result=>{if(!result.ok)throw Error();return result.json()})
+ .finally(()=>{loadingCatalog=null})
+ cached=await loadingCatalog;expires=Date.now()+900000
+ }
+ catalog=cached||{}
+ }catch{catalog=cached||{}}
+ return catalog
+}
 async function search(force){
  clearTimeout(timer);started=true;updateTools();signature=profileKey();const ticket=++seq
  const [company,query,place,submit]=form.elements
@@ -337,7 +351,6 @@ async function search(force){
  if(force&&!selectedCompany){notice.textContent='Choose one employer to check its board live.';company.focus();return}
  const level=$('level').value,year=$('grad').value,visa=$('visa').value,pay=$('pay').value
  const work=$('work').value,days=periodDays[$('recent').value],skillIndex=marketNames.indexOf($('skillFilter').value),now=Date.now()/1000
- const patterns={'Internship':/\bintern(s|ships?)?\b/i,'Entry level':/\b(entry[ -]level|junior|new grad(uate)?|early career|campus hire)\b/i,'Senior':/\b(senior|staff|principal|sr|lead)\b/i}
  const request=parseJobRequest(query.value)
  const bar=$('intentBar')
  bar.replaceChildren()
@@ -357,16 +370,7 @@ async function search(force){
  const order=$('orderJobs').value
  submit.disabled=$('freshJobs').disabled=$('fitJobs').disabled=true
  $('trends').hidden=true;notice.textContent=force?'Checking live jobs...':cached?'Updating matches...':'Loading job catalog...'
- let catalog={}
- try{
- if(!cached||Date.now()>expires){
- loadingCatalog??=fetch('jobs.json',{cache:'no-cache',signal:AbortSignal.timeout(40000)})
- .then(result=>{if(!result.ok)throw Error();return result.json()})
- .finally(()=>{loadingCatalog=null})
- cached=await loadingCatalog;expires=Date.now()+900000
- }
- catalog=cached||{}
- }catch{catalog=cached||{}}
+ const catalog=await getCatalog()
  if(ticket!==seq)return
  if(catalog!==directorySnapshot&&Object.values(catalog)[0]?.company){
  directorySnapshot=catalog
@@ -428,7 +432,8 @@ async function search(force){
  submit.disabled=$('freshJobs').disabled=$('fitJobs').disabled=false
  const failed=keys.filter((_,i)=>results[i].status==='rejected')
  const tokens=[...new Set([state.profile.targetRole,...state.skills.map(s=>s.name)].join(' ').toLowerCase().split(/[^a-z0-9+#]+/).filter(t=>t.length>=2&&!['and','the','for','in','of','to','at'].includes(t)))]
- const seen=new Set()
+ const identity=job=>job.company.toLowerCase().replace(/[.\s]+/g,'')+'|'+job.role.trim().toLowerCase()
+  const seen=new Set([identity(source)])
  const tracked=new Set(state.applications.map(a=>a.link))
  const generic=new Set(['intern','internship','junior','senior','entry','level','new','grad','graduate','associate','assistant','and','the','for','with'])
  const specific=tokens.filter(t=>!generic.has(t))
@@ -436,6 +441,7 @@ async function search(force){
  const priority=reasons=>reasons.length+3*reasons.filter(t=>target.includes(t)).length
  const internTarget=/\bintern(ship)?\b/i.test(state.profile.targetRole)
  const relevant=x=>!personal||(!tracked.has(x.link)&&x.reasons.some(t=>specific.includes(t))&&(!internTarget||patterns.Internship.test(x.role)))
+ modelRows=null;neighbors=null
  listings=results.flatMap(r=>r.value||[])
  .filter(x=>(!level||patterns[level].test(x.role))&&(!year||x.years?.includes(year))&&(!visa||(x.sponsor||'Unknown')===visa)&&(!pay||x.salary))
  .filter(x=>(!work||(x.work||'Unspecified')===work)&&(!days||(x.posted&&x.posted<=now&&now-x.posted<=days*86400))&&(skillIndex<0||x.ids?.includes(skillIndex)))
@@ -490,7 +496,7 @@ function drawFeed(){
  const count=org.filter(r=>r[4]).length
  const tags=[x.work,x.posted?'Published '+new Date(x.posted*1000).toLocaleDateString():'',x.salary?'Pay mention · '+x.salary:'',x.sponsor,x.years?.length?'Graduation mention · '+x.years.join(', '):''].filter(Boolean)
  feed.innerHTML=`<div class="results"><section class="jobList">
- ${listings.slice(page*10,page*10+10).map((job,i)=>`<button class="jobPick" aria-pressed="${page*10+i===selection}" data-do="pick:${page*10+i}">${logo(job.company)}<span><small>${e(job.company)}</small><b>${e(job.role)}</b><span>${e(job.location||'Location unspecified')}</span></span></button>`).join('')}
+ ${listings.slice(page*10,page*10+10).map((job,i)=>`<button class="jobPick" aria-pressed="${page*10+i===selection}" data-do="pick:${page*10+i}">${logo(job.company)}<span><small>${e(job.company)}</small><b>${e(job.role)}</b><span>${e(job.location||'Location unspecified')}</span><span class="jobMeta">${[job.work,...(job.ids||[]).slice(0,3).map(i=>marketNames[i])].filter(Boolean).map(term=>'<i>'+e(term)+'</i>').join('')}</span></span></button>`).join('')}
  <div class="pager"><button data-do="prev" ${!page?'disabled':''}>← Back</button> ${page+1} / ${total} <button data-do="next" ${page+1>=total?'disabled':''}>Next →</button></div></section>
  <div class="jobSide"><section class="paper"><button class="backResults" data-do="back">← Results</button>
  <div class="byline">${logo(x.company)}<b>${e(x.company)}</b><small>${x.key.startsWith('lever:')?'Lever':'Greenhouse'}</small></div>
@@ -499,6 +505,7 @@ function drawFeed(){
  ${x.reasons?.length?'<p>Title matches your profile · '+e(x.reasons.join(', '))+'</p>':''}
  ${evidence(x)}<div class="actions"><a href="${e(x.link)}" target="_blank" rel="noopener noreferrer">View posting ↗</a>
  ${btn(saved?'View tracker':'Save role',saved?'go:applications':'save')}${btn('Compare resume','compare')}</div>
+ <div id="relatedRoles">${btn('Find similar roles','similar')}</div>
  <button id="readPosting" data-do="read" aria-expanded="false">Read job description ↓</button>
  <div id="jobBody" tabindex="0" aria-label="Job description" role="region" hidden></div><p id="jobInfo" role="status"></p></section>
  <section class="lilac"><small>Company profile · Catalog snapshot</small><h3>${e(x.company)}</h3>
@@ -555,12 +562,63 @@ async function compareRole(read=false){
  switchView('focus')
  }catch{info.textContent='Description unavailable. Open the employer posting and paste it into Role match.'}
 }
+const intel=$('intelligenceView')
+let segment='All roles',dashTicket=0,modelRows,neighbors
+const segments=['All roles','Internships','Entry level','Remote']
+async function dashboard(){
+ const ticket=++dashTicket
+ intel.innerHTML='<p role="status">Reading the employer catalog...</p>'
+ const catalog=await getCatalog()
+ if(ticket!==dashTicket)return
+ const boards=Object.values(catalog)
+ if(!boards.length){intel.innerHTML='<p>Catalog unavailable.</p>'+btn('Retry','segment:0');return}
+ const check=Math.min(...boards.map(b=>Date.parse(b.checked)))
+ const data=[]
+ for(const board of boards)for(const row of board.jobs){
+  const role=row[1]
+  if(segment==='Internships'&&!patterns.Internship.test(role))continue
+  if(segment==='Entry level'&&!patterns['Entry level'].test(role))continue
+  if(segment==='Remote'&&row[8]!=='Remote')continue
+  data.push({company:board.company,role,work:row[8],salary:row[4],ids:row[9]?.map(canonicalSkill)})
+ }
+ const m=summarizeMarket(data),num=n=>n.toLocaleString()
+ const chart=(name,items,type,base)=>'<section class="paper"><h3>'+name+'</h3><p>'+num(base)+(type==='terms'?' descriptions checked':' listings')+'</p>'+items.map(([k,n])=>{
+  const label=type==='terms'?marketNames[k]:k
+  return '<button class="marketRow" data-do="drill:'+type+'" data-key="'+e(String(label))+'"><span>'+e(label)+'</span><strong>'+num(n)+'</strong><small>'+(100*n/base).toFixed(1)+'%</small><i style="width:'+100*n/items[0][1]+'%"></i></button>'
+ }).join('')+'</section>'
+ intel.innerHTML='<div class="marketHead"><small>MARKET INTELLIGENCE</small><h2>Who’s hiring?</h2><p>Oldest board check '+new Date(check).toLocaleString()+(Date.now()-check>86400000?' · Snapshot older than 24 hours':'')+'</p><div>'+segments.map((s,i)=>'<button aria-pressed="'+(segment===s)+'" data-do="segment:'+i+'">'+s+'</button>').join('')+'</div><div class="marketStats">'+[['Listings',m.total],['Employers',m.companies],['Internships',m.interns],['Pay mentioned',m.pay]].map(([label,n])=>'<div><b>'+num(n)+'</b>'+label+'</div>').join('')+'</div></div>'+
+ '<p>Select a row to open matching jobs in Explore. Bars compare counts with the leading result. Percentages use the total shown in each panel.</p><div class="marketGrid">'+chart('Skills mentioned',m.terms,'terms',m.scanned)+chart('Top employers',m.orgs,'orgs',m.total)+chart('Work arrangement',m.modes,'modes',m.total)+'</div><p>One snapshot of the Nexus catalog. Skill mentions may be optional. Internship and entry-level labels come from titles.</p>'
+}
+function drill(type,key){
+ const entry=Array(controls.length).fill('')
+ const set=(id,value)=>entry[controls.indexOf($(id))]=value
+ if(segment==='Internships')set('level','Internship')
+ if(segment==='Entry level')set('level','Entry level')
+ if(segment==='Remote')set('work','Remote')
+ if(type==='terms')set('skillFilter',key)
+ if(type==='orgs')entry[0]=key
+ if(type==='modes')set('work',key)
+ restore(entry)
+ switchView('explore')
+}
+function similar(){
+ const host=$('relatedRoles')
+ if(modelRows!==listings){neighbors=trainNeighbors(listings);modelRows=listings}
+ const matches=neighbors(listings[selection])
+ host.innerHTML='<h3>Similar roles in your results</h3><p>TF-IDF cosine similarity compares titles and skill mentions. Internships are compared with other internships. It does not estimate hiring chances.</p>'+(
+ matches.map(({job,similarity})=>btn(Math.round(similarity*100)+'% · '+job.role+' / '+job.company,'related:'+listings.indexOf(job))).join('')||'No shared terms. Broaden your search.')
+}
+
 document.addEventListener('click',async ev=>{
  const b=ev.target.closest('.studio button[data-do]')
  if(!b)return
  const [act,arg]=b.dataset.do.split(':')
  try{
  if(act==='go'){switchView(arg);if(arg==='profile')openProfile()}
+ if(act==='segment'){segment=segments[+arg];dashboard()}
+ if(act==='drill')drill(arg,b.dataset.key)
+ if(act==='similar')similar()
+ if(act==='related'){selection=+arg;page=Math.floor(selection/10);drawFeed();feed.querySelector('.jobSide').scrollIntoView()}
  if(act==='profileEdit')openProfile()
  if(act==='layout'){listMode=arg==='list';pipeline();board.querySelector('[aria-pressed=true]').focus()}
  if(act==='add')$('newApp').click()
@@ -582,10 +640,12 @@ document.addEventListener('click',async ev=>{
  }catch(error){showError(error)}finally{b.disabled=false}
 })
 window.renderStudio=()=>{
+ if(currentView==='intelligence')dashboard()
  if(currentView==='interviews')window.renderPractice?.()
  if(currentView==='applications')pipeline()
  if(currentView==='goals')roadmap()
  if(currentView==='profile')identity()
  if(currentView==='explore'){savedSearches();if(!started||Date.now()>expires||signature!==profileKey())search(false);else drawFeed()}
 }
+if(currentView==='intelligence')dashboard()
 })()

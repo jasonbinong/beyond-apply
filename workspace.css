@@ -124,3 +124,23 @@ body .app-shell{font-family:Inter,"Segoe UI",system-ui,sans-serif}
 #liveSearch #intentBar button{margin:0;background:#e7f5ee;color:#155846;padding:7px 12px;border:1px solid #c5e5d6;border-radius:16px;font-size:13px}
 #liveSearch #intentBar button:hover{background:#c3ead8}
 .finder details summary{cursor:pointer;width:fit-content}
+#intelligenceView{padding-top:16px}
+.marketHead{background:repeating-radial-gradient(ellipse at 110% -30%,transparent 0 16px,#97f2bb26 17px,transparent 18px 24px),linear-gradient(110deg,#102c31,#115c50);border-radius:24px;padding:clamp(20px,4vw,40px);color:white}
+#intelligenceView .marketHead h2{font-size:clamp(32px,4vw,50px);margin:8px 0;color:white;letter-spacing:-.045em}
+#intelligenceView .marketHead :is(p,small){color:#c8ede2}
+#intelligenceView .marketHead button{border:1px solid #ffffff55;background:#153c3b;color:white;border-radius:20px;margin:4px 6px 4px 0}
+#intelligenceView .marketHead button[aria-pressed=true]{background:#bcf3cc;color:#143831}
+.marketStats,.marketGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.marketStats{grid-template-columns:repeat(4,1fr);margin-top:24px;padding-top:18px;border-top:1px solid #ffffff44;font-size:14px}
+.marketStats b{display:block;font-size:clamp(23px,3vw,36px);letter-spacing:-.04em}
+#intelligenceView .marketRow{display:grid;grid-template-columns:1fr auto 54px;align-items:center;gap:10px;background:transparent;color:#193e39;width:100%;text-align:left;margin:0;padding:11px 5px;border:0}
+#intelligenceView .marketRow:hover{background:#eef6f0}
+#intelligenceView .marketRow i{grid-column:1/-1;height:7px;border-radius:5px;background:#20967b}
+#intelligenceView .paper:nth-child(2) i{background:#8576ce}
+#intelligenceView .marketRow small{text-align:right;font-size:12px}
+.marketGrid section:last-child{grid-column:1/-1}
+#feed .jobMeta{display:flex;gap:4px;flex-wrap:wrap}
+.jobMeta i{margin-top:6px;font:500 11px system-ui;background:#eff3f7;border-radius:6px;padding:4px 6px}
+#relatedRoles button{display:block;text-align:left;width:100%;background:#eeeafa;color:#44397a;margin:5px 0}
+@media(max-width:1099px){.sidebar #mainNav{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:740px){.marketGrid{grid-template-columns:1fr}.marketStats{grid-template-columns:1fr 1fr}.sidebar #mainNav{grid-template-columns:repeat(3,1fr)}}

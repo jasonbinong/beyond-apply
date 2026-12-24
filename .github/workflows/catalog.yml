@@ -29,6 +29,7 @@ jobs:
             python backend/expand.py --limit 40 && python backend/export_jobs.py
           fi
       - run: node test-search.cjs
+      - run: node test-intelligence.cjs
       - name: Commit only public data
         env:
           GH_TOKEN: ${{ github.token }}

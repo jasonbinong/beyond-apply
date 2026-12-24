@@ -4,6 +4,7 @@
   journey:'M3 10 12 3l9 7v10H15v-7H9v7H3Z',
   explore:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 8l-2.5 5.5L8 16l2.5-5.5Z',
   applications:'M3 7h18v14H3zM8 7V4h8v3M3 12q9 4 18 0M12 12v3',
+  intelligence:'M3 3v18h18M7 16v-5m5 5V5m5 11V8',
   goals:'M3 19h18M4 14l6-6 4 4 6-8M14 4h6v6',
   profile:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a8 5 0 0 1 16 0v2Z',
   quickMatch:'M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0',

@@ -1,0 +1,20 @@
+const fs=require('node:fs'),assert=require('node:assert/strict')
+const {trainNeighbors,summarizeMarket}=Function(fs.readFileSync('intelligence.js','utf8')+';return {trainNeighbors,summarizeMarket}')()
+const jobs=[{role:'Data analyst intern',link:'1',company:'A',ids:[0,1]},{role:'Data analyst internship',link:'2',company:'B',ids:[0,1]},{role:'Design intern',link:'3',company:'C',ids:null}]
+const similar=trainNeighbors(jobs)(jobs[0])
+assert.equal(similar[0].job.link,'2')
+assert(Math.abs(similar[0].similarity-1)<1e-8)
+assert.equal(summarizeMarket(jobs).scanned,2)
+assert.equal(summarizeMarket([]).total,0)
+const rows=Object.values(require('./jobs.json')).flatMap(b=>b.jobs.map(r=>({role:r[1],company:b.company,ids:r[9],work:r[8],link:r[3],salary:r[4]})))
+const m=summarizeMarket(rows)
+assert.equal(m.modes.reduce((s,x)=>s+x[1],0),rows.length)
+console.log(m.total,m.interns,m.companies,m.terms.slice(0,3))
+const source=rows.find(x=>/data analyst intern/i.test(x.role))||rows[0]
+const results=trainNeighbors(rows)(source)
+assert(results.length<=5)
+assert(results.every(x=>x.job.link!==source.link))
+console.log(source.role,results.map(x=>x.job.role))
+
+const aliases=['C3 AI','C3.ai'].map((company,i)=>({...jobs[0],company,link:String(i)}))
+assert.equal(trainNeighbors(aliases)(aliases[0]).length,0)
