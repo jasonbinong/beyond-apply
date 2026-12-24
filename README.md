@@ -1,5 +1,7 @@
 # Beyond Apply
 
+[![Project checks](https://github.com/jasonbinong/beyond-apply/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/jasonbinong/beyond-apply/actions/workflows/quality.yml)
+
 [Open the app](https://jasonbinong.github.io/beyond-apply/) · [Market Intelligence](https://jasonbinong.github.io/beyond-apply/?view=intelligence) · [Case study](https://jasonbinong.github.io/beyond-apply-case-study.html)
 
 ![Beyond Apply career intelligence](assets/beyond-apply.png)
@@ -113,15 +115,16 @@ Beyond Apply should never open with a real person's profile as the default works
 
 ## Architecture
 
-```text
-GitHub Pages frontend
-  |
-  | optional API connection
-  v
-FastAPI backend on Render
-  |
-  v
-SQLite workspace database
+```mermaid
+flowchart LR
+  A[Employer boards] --> B[Python catalog refresh]
+  B --> C[Validated jobs.json]
+  C --> D[Browser search and ranking]
+  D --> E[Related roles]
+  D --> F[Application tracker]
+  F --> G[Browser storage]
+  F -. Optional API .-> H[FastAPI]
+  H --> I[SQLite]
 ```
 
 The app works in two modes:
