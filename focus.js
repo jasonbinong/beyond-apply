@@ -11,7 +11,7 @@ const groups=[
 window.focusNav=view=>{
  const group=groups.find(g=>g.some(([k])=>k===view))||groups[0]
  document.querySelectorAll('#mainNav button').forEach(b=>b.classList.toggle('active',b.dataset.view===group[0][0]))
- $('sectionNav').replaceChildren(...group.filter(([key])=>key!=="jobBoard"||demoMode).map(([k,name])=>{
+ $('sectionNav').replaceChildren(...group.filter(([key])=>key!=="jobBoard").map(([k,name])=>{
  const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',k===view)
  b.onclick=()=>switchView(k);return b
  }))

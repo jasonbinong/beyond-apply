@@ -22,6 +22,16 @@ async function run() {
         assert.match(result, /^[1-9]/)
         assert.ok(await page.locator('#feed').innerText())
       }
+      await page.click('#resetJobs')
+      await page.waitForSelector('[data-do="versus"]')
+      await page.click('[data-do="versus"]')
+      await page.locator('.jobPick').nth(1).click()
+      await page.click('[data-do="versus"]')
+      assert.equal(await page.locator('#baCompare article').count(),2)
+      await page.goto(url+'?capture=1&view=applications')
+      assert.equal(await page.locator('.lanes article').count(),0)
+      assert.equal(await page.getByText(/Try a demo|Open demo/i).count(),0)
+      assert.deepEqual(errors,[])
       await page.close()
     }
   } finally {

@@ -51,11 +51,6 @@ listPane.querySelector('h3').textContent='All applications'
 $('profileSnapshot').closest('article').querySelector('h3').textContent='At a glance'
 const banner=(label,title,copy,actions)=>'<section class="nxBanner"><div><small>'+label+'</small><h2>'+e(title)+'</h2><p>'+e(copy)+'</p>'+actions+'</div></section>'
 const mast=mount('profile','identity')
-const demo=document.createElement('div')
-demo.className='demoNote'
-demo.innerHTML=demoMode?'Demo · Sample data · Changes reset on reload <a href="./">Exit demo</a>':'<a href="?capture=1&view=journey" target="_blank" rel="noopener">Try a demo ↗</a>'
-if(demoMode)document.querySelector('.workspace').prepend(demo)
-else $('journeyView').after(demo)
 function identity(){
  const p=state.profile
  mast.innerHTML=banner('Career profile',p.displayName||'Make Beyond Apply yours',[p.major,p.targetRole].filter(Boolean).join(' / ')||'Choose a target role to personalize your search and skill plan.',btn('Edit profile','profileEdit')+btn('Resume','go:resume')+btn('Projects','go:projects'))
@@ -135,6 +130,7 @@ function pipeline(){
  const tabs=['Board','List'].map((v,i)=>'<button data-do="layout:'+v.toLowerCase()+'" aria-pressed="'+(!!i===listMode)+'">'+v+'</button>').join('')
  board.innerHTML=banner('Applications',apps.length?apps.length+' tracked role'+(apps.length===1?'':'s'):'Start your shortlist',apps.length?counts[1]+' applied   /   '+counts[2]+' interviewing   /   '+counts[3]+' offers':'Save a role from Explore or add one you found elsewhere.',btn(apps.length?'+ Add application':'Explore roles',apps.length?'add':'go:explore')+btn(apps.length?'Explore roles':'+ Add application',apps.length?'go:explore':'add'))+
  '<header class="nxTools"><h3>Pipeline</h3><div>'+tabs+'</div></header>'
+ board.insertAdjacentHTML("beforeend",careerStats(apps,cached,marketNames,resumeSkills))
  if(listMode)return
  board.insertAdjacentHTML('beforeend','<div class="lanes">'+
  statuses.map((s,i)=>i>2&&!counts[i]?'':'<section data-lane="'+i+'"><h3>'+s+' · '+counts[i]+'</h3>'+
@@ -233,7 +229,7 @@ live.innerHTML=`
  <button id="interns">Internships</button><button id="onlyRemote">Remote</button><button id="thisWeek">Past week</button><button id="fitJobs">Use my target role</button>
  <button id="freshJobs" hidden>Check live</button><button id="resetJobs">Reset</button>
  <button id="saveSearch">＋ Save search</button></div>
- <div id="options" hidden>${filters}<p>Work arrangement uses employer labels or title and location text. Date filters omit roles without a publish date. Check pay and eligibility with the employer.</p></div>
+ <div id="options" hidden>${filters}<div class="filterRow"><label>Annual USD range reaches<select id="floor"><option value="">Any pay</option><option value="50000">$50k+</option><option value="75000">$75k+</option><option value="100000">$100k+</option><option value="150000">$150k+</option></select></label><label>Application deadline<select id="closing"><option value="">Any deadline</option><option value="7">Next 7 days</option><option value="30">Next 30 days</option><option value="known">Known future date</option></select></label></div><p>Pay uses the upper end of stated annual USD ranges. Deadline filters omit unconfirmed dates and use calendar days.</p><p>Work arrangement uses employer labels or title and location text. Date filters omit roles without a publish date. Check pay and eligibility with the employer.</p></div>
  <div id="searchMsg" role="status"></div></section>
  <div class="sortLine"><p id="feedNotice" role="status"></p><select id="orderJobs" aria-label="Sort jobs"><option value="">Best match</option><option value="date">Newest first</option><option value="name">Company A-Z</option></select></div><details id="trends" hidden><summary>Hiring insights</summary><div id="trendBody"></div></details><div id="feed"></div>
  <p class="sourceNote">Employer discovery via <a href="https://github.com/SimplifyJobs/Summer2027-Internships">Simplify and Pitt CSC</a> and <a href="https://github.com/veresk06/open-ats-feed">Open ATS Feed</a>.</p>`
@@ -291,13 +287,13 @@ $('saveSearch').onclick=()=>{
  if(!v.some(Boolean)){msg.textContent='Enter a keyword, location, employer or filter first.';return}
  if(state.searches.some(row=>JSON.stringify(row)===JSON.stringify(v))){msg.textContent='Already saved.';return}
  state.searches.push(v);saveState();savedSearches()
- msg.textContent=demoMode?'Saved for this demo.':'Search saved on this browser.'
+ msg.textContent='Search saved on this browser.'
  toggle('showSaved','savedList',true)
 }
 live.addEventListener('input',updateTools)
 live.addEventListener('change',ev=>{if(ev.target.tagName==='SELECT'){updateTools();search(false)}})
 let seq=0,personal=false,signature=''
-const profileKey=()=>JSON.stringify([state.profile.targetRole,state.skills.map(s=>s.name),state.applications.map(a=>a.link)])
+const profileKey=()=>JSON.stringify([state.resume,state.projects,state.profile.targetRole,state.skills.map(s=>s.name),state.applications.map(a=>a.link)])
 function mode(value){
  personal=value
  $('allJobs').setAttribute('aria-pressed',String(!value))
@@ -398,7 +394,7 @@ async function search(force){
  async function loadBoard(key){
  const bucket=catalog?.[key],stamp=Date.parse(bucket?.checked)
  if(!force&&bucket&&rowCache.has(bucket)){dates.push(stamp);return rowCache.get(bucket)}
- const rows=(bucket?.jobs||[]).filter(r=>/^https:\/\//i.test(r[3])).map(([id,role,location,link,salary,sponsor,years,posted,work,ids])=>({id,role,location,link,salary,sponsor,years,posted,work,ids:ids?.includes(reactAlias)?[...new Set(ids.map(canonicalSkill))]:ids,key,company:employers[key]}))
+ const rows=(bucket?.jobs||[]).filter(r=>/^https:\/\//i.test(r[3])).map(([id,role,location,link,salary,sponsor,years,posted,work,ids,deadline])=>({deadline,id,role,location,link,salary,sponsor,years,posted,work,ids:ids?.includes(reactAlias)?[...new Set(ids.map(canonicalSkill))]:ids,key,company:employers[key]}))
  if(!force&&bucket&&Number.isFinite(stamp)){
  dates.push(stamp)
  const indexed=rows.map(engine.index);rowCache.set(bucket,indexed);return indexed
@@ -433,15 +429,18 @@ async function search(force){
  const failed=keys.filter((_,i)=>results[i].status==='rejected')
  const tokens=[...new Set([state.profile.targetRole,...state.skills.map(s=>s.name)].join(' ').toLowerCase().split(/[^a-z0-9+#]+/).filter(t=>t.length>=2&&!['and','the','for','in','of','to','at'].includes(t)))]
  const seen=new Set()
+ const matchesExtra=extraFilters($('floor').value,$('closing').value)
+ const profileSkills=personal?matchSkills(resumeSkills,marketNames):null
  const tracked=new Set(state.applications.map(a=>a.link))
  const generic=new Set(['intern','internship','junior','senior','entry','level','new','grad','graduate','associate','assistant','and','the','for','with'])
  const specific=tokens.filter(t=>!generic.has(t))
  const target=String(state.profile.targetRole||"").toLowerCase().split(/[^a-z0-9+#]+/).filter(t=>specific.includes(t))
  const priority=reasons=>reasons.length+3*reasons.filter(t=>target.includes(t)).length
  const internTarget=/\bintern(ship)?\b/i.test(state.profile.targetRole)
- const relevant=x=>!personal||(!tracked.has(x.link)&&x.reasons.some(t=>specific.includes(t))&&(!internTarget||patterns.Internship.test(x.role)))
+ const relevant=x=>!personal||(!tracked.has(x.link)&&(x.skillScore>0||x.reasons.some(t=>specific.includes(t)))&&(!internTarget||patterns.Internship.test(x.role)))
  modelRows=null;neighbors=null
  listings=results.flatMap(r=>r.value||[])
+ .filter(matchesExtra)
  .filter(x=>(!level||patterns[level].test(x.role))&&(!year||x.years?.includes(year))&&(!visa||(x.sponsor||'Unknown')===visa)&&(!pay||x.salary))
  .filter(x=>(!work||(x.work||'Unspecified')===work)&&(!days||(x.posted&&x.posted<=now&&now-x.posted<=days*86400))&&(skillIndex<0||x.ids?.includes(skillIndex)))
  .filter(x=>{x.matchRank=rank(x)
@@ -460,7 +459,8 @@ async function search(force){
  if(!personal)return x
  const words=new Set(x.role.toLowerCase().split(/[^a-z0-9+#]+/))
  const reasons=tokens.filter(t=>words.has(t))
- return {...x,reasons,score:personal?priority(reasons):0}
+ const fit=profileSkills(x)
+ return {...x,reasons,...fit,score:priority(reasons)+fit.skillScore}
  })
  .filter(relevant)
  if(order==='date')listings.sort((a,b)=>(b.posted||0)-(a.posted||0))
@@ -472,14 +472,15 @@ async function search(force){
   })
  }
  showTrends();page=0;selection=0
- if(personal)$('searchMsg').textContent=specific.length?'Based on your target role and skills. Tracked postings are excluded.':'Add a specific role or skill to get recommendations.'
- notice.textContent=(failed.length===keys.length?'Could not reach the job boards. Try again later.':listings.length.toLocaleString()+' matching role'+(listings.length===1?'':'s')+' · '+dates.length+(dates.length===1?' board':' boards')+' · Oldest check '+new Date(Math.min(...dates)).toLocaleString()+(personal&&tokens.length?' · Ranked by shared title terms':''))+(failed.length?' · Unavailable: '+failed.slice(0,4).map(k=>employers[k]).join(', ')+(failed.length>4?' and '+(failed.length-4)+' more':''):'')
+ if(personal)$('searchMsg').textContent=(specific.length||profileSkills.size)?'Uses your target, projects, résumé and skills. Related skills are suggestions. Tracked roles are excluded.':'Add a specific role or skill to get recommendations.'
+ notice.textContent=(failed.length===keys.length?'Could not reach the job boards. Try again later.':listings.length.toLocaleString()+' matching role'+(listings.length===1?'':'s')+' · '+dates.length+(dates.length===1?' board':' boards')+' · Oldest check '+new Date(Math.min(...dates)).toLocaleString()+(personal&&tokens.length?' · Ranked by title and skill evidence':''))+(failed.length?' · Unavailable: '+failed.slice(0,4).map(k=>employers[k]).join(', ')+(failed.length>4?' and '+(failed.length-4)+' more':''):'')
  if(dates.length&&Date.now()-Math.min(...dates)>86400000)notice.textContent+=' · Snapshot older than 24 hours. Verify with employer.'
  if(fallback.length)notice.textContent+=' · Live check failed for '+fallback.length+' board(s). Showing saved listings for those boards.'
  else if(force&&dates.length)notice.textContent+=' · Details from catalog snapshot.'
  drawFeed()
 }
 function drawFeed(){
+ showComparison(feed,marketNames,drawFeed)
  const x=listings[selection]
  if(personal&&!x&&cached){feed.innerHTML='<section class="paper"><h3>No matching recommendations yet</h3><p>Set a target role, add skills or broaden your search.</p>'+btn('Edit profile','go:profile')+btn('Add skills','go:skills')+btn('Browse all','resetJobs')+'</section>';return}
  if(!x){feed.innerHTML='<section class="paper"><h3>No roles to display</h3><p>Remove a search tag above to broaden your results, or clear all filters.</p>'+btn('Clear filters','resetJobs')+'</section>';return}
@@ -493,7 +494,7 @@ function drawFeed(){
  const hubs=[...locations.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3)
  const internships=org.filter(r=>/\bintern(s|ships?)?\b/i.test(r[1])).length
  const count=org.filter(r=>r[4]).length
- const tags=[x.work,x.posted?'Published '+new Date(x.posted*1000).toLocaleDateString():'',x.salary?'Pay mention · '+x.salary:'',x.sponsor,x.years?.length?'Graduation mention · '+x.years.join(', '):''].filter(Boolean)
+ const tags=[x.deadline?"Apply by "+x.deadline:"",x.work,x.posted?'Published '+new Date(x.posted*1000).toLocaleDateString():'',x.salary?'Pay mention · '+x.salary:'',x.sponsor,x.years?.length?'Graduation mention · '+x.years.join(', '):''].filter(Boolean)
  feed.innerHTML=`<div class="results"><section class="jobList">
  ${listings.slice(page*10,page*10+10).map((job,i)=>`<button class="jobPick" aria-pressed="${page*10+i===selection}" data-do="pick:${page*10+i}">${logo(job.company)}<span><small>${e(job.company)}</small><b>${e(job.role)}</b><span>${e(job.location||'Location unspecified')}</span><span class="jobMeta">${[job.work,...(job.ids||[]).slice(0,3).map(i=>marketNames[i])].filter(Boolean).map(term=>'<i>'+e(term)+'</i>').join('')}</span></span></button>`).join('')}
  <div class="pager"><button data-do="prev" ${!page?'disabled':''}>← Back</button> ${page+1} / ${total} <button data-do="next" ${page+1>=total?'disabled':''}>Next →</button></div></section>
@@ -502,7 +503,7 @@ function drawFeed(){
  <h2>${e(x.role)}</h2><p>${e(x.location||'See employer for location')}</p>
  ${tags.map(t=>'<p class="fact">'+e(t)+'</p>').join('')}
  ${x.reasons?.length?'<p>Title matches your profile · '+e(x.reasons.join(', '))+'</p>':''}
- ${evidence(x)}<div class="actions"><a href="${e(x.link)}" target="_blank" rel="noopener noreferrer">View posting ↗</a>
+ ${jobTools(x,marketNames)}${evidence(x)}<div class="actions"><a href="${e(x.link)}" target="_blank" rel="noopener noreferrer">View posting ↗</a>
  ${btn(saved?'View tracker':'Save role',saved?'go:applications':'save')}${btn('Compare resume','compare')}</div>
  <div id="relatedRoles">${btn('Find similar roles','similar')}</div>
  <button id="readPosting" data-do="read" aria-expanded="false">Read job description ↓</button>
@@ -515,7 +516,7 @@ function drawFeed(){
 async function saveRole(){
  const x=listings[selection]
  if(state.applications.some(a=>a.link===x.link))return
- const item={company:x.company,role:x.role,link:x.link,status:'Saved',deadline:'',notes:x.location}
+ const item={company:x.company,role:x.role,link:x.link,status:'Saved',deadline:x.deadline||'',notes:x.location}
  if(backendOnline){
  await apiRequest('/applications',{method:'POST',body:JSON.stringify(item)})
  await refreshFromBackend()
@@ -617,6 +618,8 @@ document.addEventListener('click',async ev=>{
  if(act==='segment'){segment=segments[+arg];dashboard()}
  if(act==='drill')drill(arg,b.dataset.key)
  if(act==='similar')similar()
+ if(act==='versus')compareJobs(listings[selection],marketNames,drawFeed)
+ if(act==='coachRole')roleCoach(listings[selection],marketNames,descriptions.get(listings[selection].link))
  if(act==='related'){selection=+arg;page=Math.floor(selection/10);drawFeed();feed.querySelector('.jobSide').scrollIntoView()}
  if(act==='profileEdit')openProfile()
  if(act==='layout'){listMode=arg==='list';pipeline();board.querySelector('[aria-pressed=true]').focus()}
@@ -641,7 +644,10 @@ document.addEventListener('click',async ev=>{
 window.renderStudio=()=>{
  if(currentView==='intelligence')dashboard()
  if(currentView==='interviews')window.renderPractice?.()
- if(currentView==='applications')pipeline()
+ if(currentView==='applications'){
+  pipeline()
+  if(!cached&&state.applications.some(a=>a.link))getCatalog().then(()=>{if(currentView==='applications')pipeline()}).catch(()=>{})
+ }
  if(currentView==='goals')roadmap()
  if(currentView==='profile')identity()
  if(currentView==='explore'){savedSearches();if(!started||Date.now()>expires||signature!==profileKey())search(false);else drawFeed()}

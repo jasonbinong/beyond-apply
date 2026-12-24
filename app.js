@@ -1,5 +1,5 @@
 const STORAGE_KEY = "nexus-ai-state-v3";
-const demoMode = new URLSearchParams(location.search).get("capture") === "1";
+
 const API_BASE = getApiBase();
 
 const starterState = {
@@ -34,276 +34,6 @@ const starterState = {
   },
   resume: "",
   activity: []
-};
-
-const sampleWorkspace = {
-  profile: {
-    displayName: "Sample Student",
-    email: "student@example.edu",
-    targetRole: "Data Analyst Intern",
-    major: "Business Analytics",
-    graduation: "2028",
-    weeklyHours: 12
-  },
-  account: {
-    workspaceName: "Sample Student Career Workspace",
-    email: "student@example.edu",
-    mode: "Private",
-    lastSaved: "2026-07-02T19:54:39.000Z"
-  },
-  applications: [
-    {
-      id: "sample-app-1",
-      company: "Capital One",
-      role: "Technology Internship Program - Data Analyst",
-      status: "Interviewing",
-      deadline: "2026-07-18",
-      link: "https://www.capitalonecareers.com/",
-      notes: "Prepare STAR story for Beyond Apply backend and CareerLens market analysis."
-    },
-    {
-      id: "sample-app-2",
-      company: "Campus Career Center",
-      role: "Student Technology Assistant",
-      status: "Applied",
-      deadline: "2026-07-24",
-      link: "",
-      notes: "Follow up with portfolio link and ask about dashboard/reporting work."
-    },
-    {
-      id: "sample-app-3",
-      company: "Handshake",
-      role: "Product Data Intern",
-      status: "Saved",
-      deadline: "2026-08-02",
-      link: "https://joinhandshake.com/careers/",
-      notes: "Tailor resume bullets around career workflow data and student UX."
-    },
-    {
-      id: "sample-app-4",
-      company: "DoorDash",
-      role: "AI Research Fellowship",
-      status: "Saved",
-      deadline: "2026-08-15",
-      link: "https://careers.doordash.com/",
-      notes: "Draft proposal on AI coaching systems for local commerce learning loops."
-    }
-  ],
-  opportunities: [
-    {
-      id: "sample-opp-1",
-      name: "MLH Fellowship",
-      type: "Fellowship",
-      organization: "Major League Hacking",
-      deadline: "2026-07-31",
-      link: "https://fellowship.mlh.io/",
-      notes: "Use Beyond Apply as the code sample and explain full-stack architecture."
-    },
-    {
-      id: "sample-opp-2",
-      name: "AI Builders Challenge",
-      type: "Career Program",
-      organization: "IBM SkillsBuild",
-      deadline: "2026-07-31",
-      link: "",
-      notes: "Submit Beyond Apply as a student career operating system."
-    }
-  ],
-  certifications: [
-    {
-      id: "sample-cert-1",
-      name: "Google Data Analytics Professional Certificate",
-      provider: "Google",
-      progress: 100,
-      target: "2026-06-28",
-      link: "https://www.coursera.org/professional-certificates/google-data-analytics"
-    },
-    {
-      id: "sample-cert-2",
-      name: "Oracle Cloud Infrastructure Foundations Associate",
-      provider: "Oracle",
-      progress: 100,
-      target: "2026-07-01",
-      link: "https://education.oracle.com/"
-    },
-    {
-      id: "sample-cert-3",
-      name: "Power BI Data Analyst Learning Path",
-      provider: "Microsoft Learn",
-      progress: 45,
-      target: "2026-08-10",
-      link: "https://learn.microsoft.com/training/powerplatform/power-bi"
-    }
-  ],
-  projects: [
-    {
-      id: "sample-project-1",
-      name: "Beyond Apply",
-      stack: "JavaScript, FastAPI, SQLite, Render, GitHub Pages",
-      stage: "Published",
-      link: "https://example.com/Beyond Apply-AI/",
-      impact: "Centralized 8 career workflows into one dashboard with live backend sync and readiness scoring."
-    },
-    {
-      id: "sample-project-2",
-      name: "CareerLens",
-      stack: "JavaScript, HTML/CSS, labor-market analytics, LLM workflow design",
-      stage: "Published",
-      link: "https://example.com/CareerLens-AI/",
-      impact: "Turns job-posting patterns into skill, certification, and resume recommendations."
-    },
-    {
-      id: "sample-project-3",
-      name: "LearnWise",
-      stack: "JavaScript, decision logic, academic planning dashboard",
-      stage: "Improving",
-      link: "https://example.com/learnwise",
-      impact: "Ranks study resources by urgency, weak topics, and expected ROI for students."
-    },
-    {
-      id: "sample-project-4",
-      name: "Campus Photo Journal",
-      stack: "Java, Processing, game design",
-      stage: "Published",
-      link: "https://example.com/photo-journal/",
-      impact: "Built a choice-based campus life game that models health, grades, food, and money tradeoffs."
-    }
-  ],
-  skills: [
-    {
-      id: "sample-skill-1",
-      name: "SQL",
-      category: "Data",
-      level: 72,
-      evidence: "Beyond Apply SQLite schema and backend endpoints"
-    },
-    {
-      id: "sample-skill-2",
-      name: "JavaScript",
-      category: "Software",
-      level: 82,
-      evidence: "Beyond Apply, CareerLens, and LearnWise frontends"
-    },
-    {
-      id: "sample-skill-3",
-      name: "Data Analysis",
-      category: "Data",
-      level: 78,
-      evidence: "Google Data Analytics certificate and CareerLens market analysis"
-    },
-    {
-      id: "sample-skill-4",
-      name: "Generative AI",
-      category: "AI",
-      level: 74,
-      evidence: "Career coaching workflows and AI prompt design across projects"
-    },
-    {
-      id: "sample-skill-5",
-      name: "GitHub",
-      category: "Software",
-      level: 80,
-      evidence: "Public project repos with READMEs, thumbnails, and GitHub Pages deployments"
-    },
-    {
-      id: "sample-skill-6",
-      name: "FastAPI",
-      category: "Software",
-      level: 58,
-      evidence: "Beyond Apply backend API deployed on Render"
-    }
-  ],
-  networking: [
-    {
-      id: "sample-network-1",
-      name: "Campus Career Advisor",
-      organization: "Career Center",
-      status: "Follow up",
-      next: "2026-07-09",
-      notes: "Ask for feedback on Beyond Apply as a student career tool."
-    },
-    {
-      id: "sample-network-2",
-      name: "LinkedIn Alumni Contact",
-      organization: "Data Analytics",
-      status: "Messaged",
-      next: "2026-07-12",
-      notes: "Send concise note about analytics projects and internship search."
-    },
-    {
-      id: "sample-network-3",
-      name: "MLH Fellowship Reviewer",
-      organization: "Major League Hacking",
-      status: "To contact",
-      next: "2026-07-20",
-      notes: "Prepare code sample explanation for Beyond Apply backend and frontend state management."
-    }
-  ],
-  interviews: [
-    {
-      id: "sample-interview-1",
-      role: "Data Analyst Intern",
-      company: "Capital One",
-      type: "Behavioral",
-      date: "2026-07-16",
-      notes: "Practice STAR story: built Beyond Apply from static app into deployed full-stack product."
-    },
-    {
-      id: "sample-interview-2",
-      role: "Product Data Intern",
-      company: "Handshake",
-      type: "Portfolio review",
-      date: "2026-07-22",
-      notes: "Walk through dashboard problem, data model, user workflow, and next product decisions."
-    }
-  ],
-  onboarding: {
-    primaryGoal: "Land an internship"
-  },
-  goals: [
-    {
-      id: "sample-goal-1",
-      goal: "Ship PostgreSQL-backed Beyond Apply prototype",
-      category: "Backend",
-      progress: 35,
-      due: "2026-08-01",
-      nextStep: "Design user table and migrate workspace collections from SQLite."
-    },
-    {
-      id: "sample-goal-2",
-      goal: "Apply to 12 internships or fellowships",
-      category: "Career",
-      progress: 42,
-      due: "2026-08-15",
-      nextStep: "Add five new roles and tailor resume bullets for AI/data analyst keywords."
-    },
-    {
-      id: "sample-goal-3",
-      goal: "Publish one technical case study",
-      category: "Portfolio",
-      progress: 70,
-      due: "2026-07-25",
-      nextStep: "Add screenshots, architecture diagram, and before-after product decisions."
-    }
-  ],
-  resume: "Beyond Apply | JavaScript, Python, FastAPI, SQLite, Render, GitHub Pages\n- Built a full-stack student career operating system that tracks applications, certifications, projects, networking, interviews, skills, resume notes, and goals in one workspace.\n- Designed readiness scoring, skill-gap analysis, weekly action planning, and portfolio proof tracking from live workspace data.\n- Deployed a FastAPI + SQLite backend on Render and connected the GitHub Pages frontend through production CORS configuration.",
-  activity: [
-    {
-      id: "sample-activity-1",
-      at: "2026-07-02T19:54:39.000Z",
-      message: "Deployed Beyond Apply backend to Render"
-    },
-    {
-      id: "sample-activity-2",
-      at: "2026-07-02T18:30:00.000Z",
-      message: "Added optional starter workspace"
-    },
-    {
-      id: "sample-activity-3",
-      at: "2026-07-01T21:15:00.000Z",
-      message: "Updated project links and resume notes"
-    }
-  ]
 };
 
 const schemas = {
@@ -366,7 +96,7 @@ const schemas = {
   ]
 };
 
-let state = demoMode ? structuredClone(sampleWorkspace) : loadState();
+let state = loadState();
 let currentView = "journey";
 let editing = null;
 let backendOnline = false;
@@ -384,7 +114,7 @@ const els = {
   exportButton: document.querySelector("#exportButton"),
   importButton: document.querySelector("#importButton"),
   importFile: document.querySelector("#importFile"),
-  sampleButton: document.querySelector("#sampleButton"),
+
   clearButton: document.querySelector("#clearButton"),
   profileForm: document.querySelector("#profileForm"),
   careerScore: document.querySelector("#careerScore"),
@@ -514,7 +244,7 @@ els.copyWeeklyPlanButton.addEventListener("click", copyWeeklyPlan);
 els.exportButton.addEventListener("click", exportSnapshot);
 els.importButton.addEventListener("click", () => els.importFile.click());
 els.importFile.addEventListener("change", importSnapshot);
-els.sampleButton?.addEventListener("click", loadSampleWorkspace);
+
 els.clearButton.addEventListener("click", clearWorkspace);
 els.profileForm.addEventListener("submit", saveProfile);
 els.onboardingForm.addEventListener("submit", saveOnboarding);
@@ -953,16 +683,6 @@ document.addEventListener("DOMContentLoaded", initApp, {once:true});
 
 async function initApp() {
   const params = new URLSearchParams(window.location.search);
-  if (params.get("capture") === "1") {
-    if (params.get("view") !== "journey") document.body.classList.add("capture-shot");
-    backendOnline = false;
-    state = normalizeState(structuredClone(sampleWorkspace));
-    updateSyncStatus("Local mode");
-    render();
-    switchView(params.get("view") || "dashboard");
-    return;
-  }
-
   backendOnline = await detectBackend();
   updateSyncStatus();
   if (backendOnline) {
@@ -983,7 +703,7 @@ async function initApp() {
 
 function getApiBase() {
   // Never connect visitors to a shared snapshot or an endpoint supplied by a link.
-  if (demoMode) return "";
+
   return localStorage.getItem("nexus-ai-api-base")?.replace(/\/$/, "") || "";
 }
 
@@ -1097,7 +817,7 @@ function normalizeState(raw) {
   next.onboarding = { ...starterState.onboarding, ...(raw.onboarding || {}) };
   next.resume = typeof raw.resume === "string" ? raw.resume : starterState.resume;
   next.activity = Array.isArray(raw.activity) ? raw.activity.slice(0, 50) : [];
-  next.searches = next.searches.filter(row=>Array.isArray(row)&&[7,10].includes(row.length)&&row.every(v=>typeof v==="string")).map(row=>row.length===7?[...row,"","",""]:row);
+  next.searches = next.searches.filter(row=>Array.isArray(row)&&[7,10,12].includes(row.length)&&row.every(v=>typeof v==="string")).map(row=>row.length===7?[...row,"","",""]:row);
   next.savedRoles = Array.isArray(raw.savedRoles) ? raw.savedRoles : [];
   next.jobAnalyses = Array.isArray(raw.jobAnalyses) ? raw.jobAnalyses : [];
   next.chat = Array.isArray(raw.chat) ? raw.chat.slice(-20) : [];
@@ -1110,7 +830,8 @@ function normalizeState(raw) {
 }
 
 function saveState() {
-  if (demoMode) return;
+  window.trackStages?.();
+
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
@@ -1577,6 +1298,7 @@ function persistAndRender() {
 }
 
 function render() {
+  window.trackStages?.();
   window.showJourney?.();
   renderProfile();
   renderDashboard();
@@ -1824,7 +1546,7 @@ function renderExplore() {
     </article>
   `).join("") || emptyState("No paths match that search.");
 
-  currentRecommendations = demoMode ? getRecommendedOpportunities(filteredPaths) : [];
+  currentRecommendations = [];
   const opportunityCards = currentRecommendations.map((item, index) => `
     <div class="opportunity-card">
       <div class="role-card-top">
@@ -1896,37 +1618,7 @@ function getRecommendedOpportunities(paths) {
     .slice(0, 4);
 }
 
-function getExpandedJobBoard() {
-  if (!demoMode) return [];
-  const today = new Date();
-  return careerPaths.map((path, index) => {
-    const deadline = new Date(today);
-    deadline.setDate(today.getDate() + 7 + (index % 8) * 4);
-    const companies = {
-      AI: ["AI Platform Startup", "Handshake AI", "Responsible AI Lab", "Voice AI Studio"],
-      Data: ["Civic Data Lab", "Campus Analytics Team", "Commerce Insights Group", "Transportation Analytics Lab"],
-      Software: ["Product Engineering Team", "UMD CATT Lab", "Developer Tools Startup", "Student Success Platform"],
-      Cloud: ["Cloud Operations Team", "Infrastructure Lab", "Enterprise Systems Group", "Campus IT Cloud"],
-      Cybersecurity: ["Security Operations Center", "Cloud Security Team", "AI Governance Lab", "Risk Analytics Group"],
-      Product: ["Student Product Studio", "Career Tech Startup", "Learning Platform Team", "Campus Innovation Lab"],
-      UX: ["Human-Centered AI Lab", "Student Experience Team", "Product Design Studio", "Accessibility Research Group"],
-      Business: ["Operations Analytics Team", "CRM Systems Group", "Strategy and Insights Lab", "Business Systems Office"],
-      IT: ["Campus IT Services", "Technology Support Center", "Systems Operations Team", "Enterprise Support Desk"]
-    };
-    const companyList = companies[path.cluster] || companies.Software;
-    return {
-      id: `board-${path.id}`,
-      company: companyList[index % companyList.length],
-      role: path.title,
-      cluster: path.cluster,
-      deadline: deadline.toISOString().slice(0, 10),
-      fit: calculatePathFit(path).score,
-      skills: path.skills.slice(0, 4),
-      notes: path.next
-    };
-  });
-}
-
+function getExpandedJobBoard() { return [] }
 function renderJobBoard() {
   if (!els.jobBoardList) return;
   populateJobBoardClusterOptions();
@@ -3691,11 +3383,8 @@ async function importSnapshotData(snapshot, filename) {
   }
 }
 
-function loadSampleWorkspace() {
-  window.open("?capture=1&view=journey", "_blank", "noopener");
-}
-
 function switchView(view) {
+  if(view==="jobBoard") view="explore";
   const titles = {
     journey: "Home", focus: "Role match",
     dashboard: "Career overview",

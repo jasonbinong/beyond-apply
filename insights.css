@@ -1,0 +1,17 @@
+.baExtra{margin:16px 0;padding:20px;border:1px solid #dcdff1;border-radius:18px;background:#f7f8ff;color:#222344;line-height:1.5;overflow-wrap:anywhere}
+.baExtra[hidden],dialog.baExtra:not([open]){display:none!important}
+.baExtra small,.baExtra summary{color:#5149a0;font-weight:700}
+.baExtra summary{cursor:pointer}
+.baExtra h2,.baExtra h3{margin:6px 0 12px;color:#151936}
+.baCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-bottom:12px}
+.baCards article{background:white;border-radius:12px;padding:16px;min-width:0}
+.baExtra a{color:#4433b6;font-weight:700}
+.baExtra button,.studio .baExtra button{background:#4338ac;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0;min-height:42px}
+.baExtra button:disabled{opacity:.55}
+.baExtra input,.baExtra textarea{display:block;width:100%;background:white;color:#20233e;border:1px solid #bbc0d7;border-radius:10px;padding:12px;margin:6px 0 12px;font:inherit}
+dialog.baCoach{margin:auto;width:min(94vw,640px);max-height:88vh;overflow:auto;position:fixed;padding:24px}
+.baCoach::backdrop{background:#10133399}
+.baClose{float:right}
+.baAnswer{white-space:pre-wrap}
+.baSource,.baGaps{font-size:14px}
+@media(max-width:520px){.baExtra{padding:14px}.baCards{grid-template-columns:1fr}}

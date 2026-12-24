@@ -34,6 +34,11 @@ class CatalogTests(unittest.TestCase):
 
 
 class SignalsTests(unittest.TestCase):
+    def test_deadline(self):
+        self.assertEqual(signals({}, '', '', 'Apply by January 10, 2027')[3], '2027-01-10')
+        self.assertIsNone(signals({}, '', '', 'Graduation January 10, 2027')[3])
+        self.assertIsNone(signals({}, '', '', 'Apply by February 31, 2027')[3])
+
     def test_dates_and_location(self):
         self.assertEqual(signals({'updated_at':'2026-05-01'}, 'Designer', 'NY', '')[:2], [None,''])
         self.assertEqual(signals({'first_published':'2026-01-01T00:00:00Z'}, 'Hybrid role', 'NY', '')[:2], [1767225600,'Hybrid'])

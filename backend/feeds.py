@@ -13,6 +13,24 @@ aliases = {alias.lower(): i for i, group in enumerate(terms) for alias in group.
 pattern = re.compile(r'(?<![\w+#])(?:' + '|'.join(map(re.escape, sorted(aliases, key=len, reverse=True))) + r')(?![\w+#])', re.I)
 
 
+def closing_date(job, text):
+    """Only use explicit closing fields or a labelled date with a year."""
+    raw = job.get('applicationDeadline') or job.get('validThrough') or job.get('closesAt')
+    if isinstance(raw, str):
+        try:
+            return datetime.fromisoformat(raw[:10]).date().isoformat()
+        except ValueError:
+            pass
+    match = re.search(r'\b(?:application deadline|applications? (?:close|due)|apply by|deadline to apply)\s*[:\-]?\s*(?:on\s+)?(\d{4}-\d{2}-\d{2}|[A-Za-z]+ \d{1,2},? \d{4})\b', text, re.I)
+    if match:
+        for fmt in ('%Y-%m-%d', '%B %d %Y', '%b %d %Y'):
+            try:
+                return datetime.strptime(match[1].replace(',', ''), fmt).date().isoformat()
+            except ValueError:
+                continue
+    return None
+
+
 def signals(job, title, place, description):
     text = html.unescape(re.sub('<[^>]*>', ' ', html.unescape(description or ''))).strip()
     ids = sorted({aliases[m[0].lower()] for m in pattern.finditer(text)}) if text else None
@@ -30,7 +48,7 @@ def signals(job, title, place, description):
                 modes.add(label)
         if modes:
             break
-    return [posted, next(iter(modes)) if len(modes)==1 else '', ids]
+    return [posted, next(iter(modes)) if len(modes)==1 else '', ids, closing_date(job, ' '.join(text.split()))]
 
 
 def details(title, description, salary):

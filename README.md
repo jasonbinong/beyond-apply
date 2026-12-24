@@ -12,7 +12,17 @@ The catalog refresh workflow runs twice daily. Check the displayed timestamps an
 
 ## Career Journey
 
-Start with a blank local workspace or open **Try a demo**. The demo uses sample records in memory and resets on reload.
+New visitors start with an empty workspace. Existing browser data stays in place.
+
+## Personalization and privacy
+
+For You compares the target role and skills from the résumé and projects with catalog mentions. Exact skill matches receive three points and related skills receive half a point at a Nomic embedding cosine similarity of at least 0.88. Scores are normalized by the number of skills in the posting. These signals help sort results and do not measure hiring odds.
+
+Compare up to three roles across searches. Annual pay filters use the upper end of explicit USD ranges. Closing dates require a labeled date or provider field. Check the original listing. Status history starts at first observation. Follow-ups appear in Applications after seven days.
+
+AI interview prep uses the browser LanguageModel API when available. For local use, serve on localhost with Ollama running qwen3.5:2b. Review the posting and résumé before generating. AI output may be incorrect.
+
+The optional cloud integration uses Supabase Auth and owner-only database policies in backend/cloud.sql. Only configure sync.js with a project reference and publishable key after testing account isolation. Sessions stay in memory. Saves and restores are explicit.
 
 - Explore searches public Greenhouse and Lever boards and ranks titles by overlap with the target role and saved skills. Confirm availability on the employer site.
 - Role match compares recognized terms with your resume. What If previews keyword coverage without changing your resume.
