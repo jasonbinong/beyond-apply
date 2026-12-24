@@ -1,5 +1,5 @@
 (() => {
- const project = '', key = ''
+ const project = 'esdnnwanyvzdlbffmlhl', key = 'sb_publishable_P2XlvfZAM1lq5hU7DGAwhA_YkqEDMCH'
  const root = document.createElement('section')
  root.className = 'baExtra'
  document.getElementById('accountView').prepend(root)
@@ -32,14 +32,14 @@
  function login(){
    session=null;revision=null
    msg.textContent='Sign in to save or load across devices. Your browser keeps a separate local copy after sign-out.'
-   actions.innerHTML='<label>Email<input type="email" autocomplete="email"></label><label>Password<input type="password" minlength="10" autocomplete="current-password"></label>'
+   actions.innerHTML='<label>Email<input type="email" required autocomplete="email"></label><label>Password<input type="password" required minlength="10" placeholder="10+ characters" autocomplete="current-password"></label>'
    const [email,password]=actions.querySelectorAll('input')
    function auth(create){return async()=>{
-    if(!email.value||!email.reportValidity()||!password.value)return
+    if(!email.reportValidity()||!password.reportValidity())return
     const result=await request(create?'/auth/v1/signup':'/auth/v1/token?grant_type=password','POST',{email:email.value.trim(),password:password.value})
     password.value=''
     if(!result.access_token){msg.textContent='Check your inbox to confirm your email, then sign in.';return}
-    session=result;actions.replaceChildren()
+    session={access_token:result.access_token,user:result.user};actions.replaceChildren()
     const path='/rest/v1/career_workspaces', where='?owner_id=eq.'+session.user.id
     const check=async()=>{
      const [row]=await request(path+where+'&select=revision,updated_at')
