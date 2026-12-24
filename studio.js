@@ -432,8 +432,7 @@ async function search(force){
  submit.disabled=$('freshJobs').disabled=$('fitJobs').disabled=false
  const failed=keys.filter((_,i)=>results[i].status==='rejected')
  const tokens=[...new Set([state.profile.targetRole,...state.skills.map(s=>s.name)].join(' ').toLowerCase().split(/[^a-z0-9+#]+/).filter(t=>t.length>=2&&!['and','the','for','in','of','to','at'].includes(t)))]
- const identity=job=>job.company.toLowerCase().replace(/[.\s]+/g,'')+'|'+job.role.trim().toLowerCase()
-  const seen=new Set([identity(source)])
+ const seen=new Set()
  const tracked=new Set(state.applications.map(a=>a.link))
  const generic=new Set(['intern','internship','junior','senior','entry','level','new','grad','graduate','associate','assistant','and','the','for','with'])
  const specific=tokens.filter(t=>!generic.has(t))

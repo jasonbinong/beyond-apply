@@ -1,6 +1,6 @@
 # Beyond Apply
 
-[Open the app](https://jasonbinong.github.io/Nexus-AI/) · [Market Intelligence](https://jasonbinong.github.io/Nexus-AI/?view=intelligence) · [Case study](https://jasonbinong.github.io/nexus-case-study.html)
+[Open the app](https://jasonbinong.github.io/beyond-apply/) · [Market Intelligence](https://jasonbinong.github.io/Nexus-AI/?view=intelligence) · [Case study](https://jasonbinong.github.io/beyond-apply-case-study.html)
 
 ![Beyond Apply career intelligence](assets/beyond-apply.png)
 
@@ -46,9 +46,9 @@ Challenge pitch:
 
 ## Live Links
 
-- [Live App](https://jasonbinong.github.io/Nexus-AI/)
+- [Live App](https://jasonbinong.github.io/beyond-apply/)
 - [Backend Health Check](https://nexus-ai-api-upkl.onrender.com/health)
-- [Portfolio Case Study](https://jasonbinong.github.io/nexus-case-study.html)
+- [Portfolio Case Study](https://jasonbinong.github.io/beyond-apply-case-study.html)
 - [Portfolio](https://jasonbinong.github.io/)
 
 ## Problem
