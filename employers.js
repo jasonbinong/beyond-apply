@@ -924,7 +924,6 @@ const nexusEmployers = {
   "lever:prosper": "Prosper Funding",
   "protagonist": "Protagonist",
   "lever:protective": "Protective Life",
-  "lever:protolabs": "Protolabs",
   "lever:provectus": "Provectus",
   "purestorage": "Pure Storage",
   "lever:purvis": "Purvis Systems",
