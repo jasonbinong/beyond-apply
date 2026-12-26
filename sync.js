@@ -23,15 +23,58 @@
    const el=document.createElement('button')
    el.type='button';el.textContent=label
    el.onclick=async()=>{
-    if(busy)return
+    if(busy){msg.textContent='Sync in progress. Please try again shortly.';return}
     busy=true;el.disabled=true
     try{await fn()}catch(err){msg.textContent=err.message}finally{busy=false;el.disabled=false}
    }
    actions.append(el)
  }
- let upload
+ let upload, pollTimer, lastSaved, receiving=false
+ function pause(reason){
+   stop()
+   msg.textContent=reason+' Autosave paused. Local copy kept.'
+ }
+ // Never overwrite an in-progress form or echo a remote update.
+ const drafts=new Set()
+ document.addEventListener('input',event=>{
+   if(!root.contains(event.target)&&event.target.matches('form input:not([type=search]),textarea,[contenteditable=true]'))drafts.add(event.target)
+ })
+ document.addEventListener('submit',event=>{
+   for(const input of drafts)if(event.target.contains(input))drafts.delete(input)
+ },true)
+ function pendingDraft(){
+   for(const input of drafts){
+     if(!input.isConnected||input.value===''||input.value===input.defaultValue)drafts.delete(input)
+     else if(input.getClientRects().length)return true
+   }
+   return false
+ }
+ const editing=()=>pendingDraft()||document.activeElement?.matches('input,textarea,select,[contenteditable=true]') || document.querySelector('dialog[open]')
+ function install(row){
+   if(!Number.isInteger(row.revision)||row.revision<1||!row.payload?.profile||!Array.isArray(row.payload.activity))throw Error('Invalid cloud workspace.')
+   const next=normalizeState(row.payload)
+   const previous=state
+   receiving=true
+   try{
+     state=next
+     render()
+     saveState()
+     revision=row.revision
+     lastSaved=JSON.stringify(state)
+   }catch(error){
+     state=previous
+     render()
+     throw error
+   }finally{receiving=false}
+ }
+ window.addEventListener('storage',event=>{
+   if(automatic&&(event.key===STORAGE_KEY||event.key===null))pause('This workspace changed in another tab.')
+ })
+ window.addEventListener('beforeunload',event=>{
+   if(automatic&&(dirty||JSON.stringify(state)!==lastSaved)){event.preventDefault();event.returnValue=''}
+ })
  function queue(){
-  if(!automatic)return
+  if(!automatic||receiving)return
   dirty=true;clearTimeout(timer);timer=setTimeout(flush,1500)
  }
  async function flush(){
@@ -42,6 +85,7 @@
  }
  let timer,automatic=false,dirty=false,autoButton
  function stop(){
+   clearInterval(pollTimer)
    automatic=dirty=false
    clearTimeout(timer)
    if(autoButton)autoButton.textContent='Enable autosave'
@@ -65,6 +109,20 @@
     if(!result.access_token){msg.textContent='Check your inbox to confirm your email, then sign in.';return}
     session={access_token:result.access_token,user:result.user};actions.replaceChildren()
     const path='/rest/v1/career_workspaces', where='?owner_id=eq.'+session.user.id
+    async function pull(){
+     if(!automatic||dirty||busy||document.hidden||editing())return
+     if(backendOnline){pause('Local API connected.');return}
+     busy=true
+     try{
+      const [row]=await request(path+where+'&revision=gt.'+revision)
+      if(!automatic||!row||dirty||editing()||document.hidden||backendOnline)return
+      if(JSON.stringify(state)!==lastSaved){pause('Unsaved changes detected.');return}
+      if(row.revision>revision){
+       install(row)
+       msg.textContent='Updated from another device at '+new Date().toLocaleTimeString()
+      }
+     }catch(error){pause(error.message)}finally{busy=false}
+    }
     const check=async()=>{
      const [row]=await request(path+where+'&select=revision,updated_at')
      msg.textContent='Signed in as '+session.user.email+'. '+(row?'Cloud copy saved '+new Date(row.updated_at).toLocaleString()+'. Load it to continue.':'No cloud copy yet. Save when ready.')
@@ -76,7 +134,7 @@
      const [row]=await request(path+where)
      if(!row){revision=0;msg.textContent='No cloud copy yet.';return}
      if(!confirm('Replace this browser’s workspace with the cloud copy? Export local changes first.'))return
-     state=normalizeState(row.payload);saveState();revision=row.revision;render();msg.textContent='Cloud copy loaded.'
+     install(row);msg.textContent='Cloud copy loaded.'
     })
     upload=async(auto=false)=>{
      if(backendOnline)throw Error('Disconnect the local API first.')
@@ -87,16 +145,18 @@
      const [row]=await request(path+(revision?where+'&revision=eq.'+revision:''),revision?'PATCH':'POST',next)
      if(!row)throw Error('Another device saved changes. Export local changes and reload the cloud copy.')
      if(auto&&snapshot!==JSON.stringify(state)){dirty=true;if(automatic)queue()}
-     revision=row.revision;msg.textContent='Saved to '+session.user.email+' at '+new Date().toLocaleTimeString()
+     lastSaved=snapshot;revision=row.revision;msg.textContent='Saved to '+session.user.email+' at '+new Date().toLocaleTimeString()
     }
     button('Save to cloud',()=>upload(false))
     button('Enable autosave',async()=>{
       if(automatic){stop();msg.textContent='Autosave off.';return}
       if(revision===null||backendOnline)throw Error('Disconnect the local API and load your cloud copy first.')
-      if(!confirm('Automatically upload this entire workspace, including résumé, applications and notes, to '+session.user.email+' now and after edits for this tab session? Other devices must load changes manually.'))return
+      if(!confirm('Automatically upload this entire workspace, including résumé, applications and notes, to '+session.user.email+' now and after edits for this tab session? Newer cloud versions will also load automatically when this tab is idle. Export unsaved work first.'))return
       await upload(true)
       automatic=true
+      pollTimer=setInterval(pull,30000)
       autoButton.textContent='Disable autosave'
+      msg.textContent='Sync on. Checking for changes every 30 seconds while this tab is visible and idle.'
       window.addEventListener('workspace-saved',queue)
       if(dirty)queue()
     })

@@ -24,7 +24,7 @@ Compare up to three roles across searches. Annual pay filters use the upper end 
 
 AI interview prep uses the browser LanguageModel API when available. For local use, serve on localhost with Ollama running qwen3.5:2b. Review the posting and résumé before generating. AI output may be incorrect.
 
-The optional cloud integration uses Supabase Auth and owner-only database policies in backend/cloud.sql. Only configure sync.js with a project reference and publishable key after testing account isolation. Sessions stay in memory. Restores are manual. Users may enable automatic uploads for the signed-in tab session.
+The optional cloud integration uses Supabase Auth and owner-only database policies in backend/cloud.sql. Only configure sync.js with a project reference and publishable key after testing account isolation. Sessions stay in memory. Load an existing workspace once per signed-in session. Optional two-way sync uploads edits after 1.5 seconds and checks for newer revisions every 30 seconds while visible and idle. Conflicts pause syncing.
 
 - Explore searches public Greenhouse and Lever boards and ranks titles by overlap with the target role and saved skills. Confirm availability on the employer site.
 - Role match compares recognized terms with your resume. What If previews keyword coverage without changing your resume.
