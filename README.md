@@ -1,5 +1,7 @@
 # Beyond Apply
 
+[Architecture and decisions](#architecture-and-decisions)
+
 [![Project checks](https://github.com/jasonbinong/beyond-apply/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/jasonbinong/beyond-apply/actions/workflows/quality.yml)
 
 [Open the app](https://jasonbinong.github.io/beyond-apply/) · [Market Intelligence](https://jasonbinong.github.io/beyond-apply/?view=intelligence) · [Case study](https://jasonbinong.github.io/beyond-apply-case-study.html)
@@ -22,7 +24,7 @@ Compare up to three roles across searches. Annual pay filters use the upper end 
 
 AI interview prep uses the browser LanguageModel API when available. For local use, serve on localhost with Ollama running qwen3.5:2b. Review the posting and résumé before generating. AI output may be incorrect.
 
-The optional cloud integration uses Supabase Auth and owner-only database policies in backend/cloud.sql. Only configure sync.js with a project reference and publishable key after testing account isolation. Sessions stay in memory. Saves and restores are explicit.
+The optional cloud integration uses Supabase Auth and owner-only database policies in backend/cloud.sql. Only configure sync.js with a project reference and publishable key after testing account isolation. Sessions stay in memory. Restores are manual. Users may enable automatic uploads for the signed-in tab session.
 
 - Explore searches public Greenhouse and Lever boards and ranks titles by overlap with the target role and saved skills. Confirm availability on the employer site.
 - Role match compares recognized terms with your resume. What If previews keyword coverage without changing your resume.
@@ -273,3 +275,15 @@ Published filters use the original publication timestamp when provided, never th
 Select Internships and a skill to open the corresponding Explore results. Counts describe the catalog snapshot and depend on coverage of employer boards and skill extraction. They do not measure historical trends.
 
 Find similar roles ranks listings by cosine similarity using binary TF-IDF weights for title words and skill IDs. Scores describe posting similarity, not hiring odds. Run `node test-intelligence.cjs` and `node test-search.cjs` to check the catalog and search behavior.
+
+
+## Architecture and decisions
+
+```mermaid
+flowchart LR
+ A[Employer APIs] --> B[SQLite] --> C[Static catalog] --> D[Browser search]
+ D --> E[Local workspace]
+ E -->|Opt in| F[Supabase RLS]
+```
+
+A partial provider outage should never empty the catalog. Volume checks protect the previous export. Cloud writes use the last loaded revision so conflicting edits pause autosave instead of silently replacing newer work.

@@ -3,6 +3,9 @@ function makeJobSearch(groups){
  const skills=new Map()
  groups.forEach((group,i)=>group.split('|').forEach(v=>{if(!skills.has(clean(v)))skills.set(clean(v),i)}))
  const aliases={__proto__:null,
+  bi:['bi','business intelligence'],ds:['ds','data science','data scientist'],
+  da:['da','data analyst','data analytics'],ba:['ba','business analyst','business analysis'],
+  nlp:['nlp','natural language processing'],llm:['llm','llms','large language model','large language models'],
   ai:['ai','artificial intelligence','machine learning','ml','generative ai','llms'],
   ml:['ml','machine learning'],swe:['swe','software engineering','software engineer','software developer'],
   intern:['intern','internship','internships','interns'],junior:['junior','jr','entry level','new grad','early career'],
@@ -10,6 +13,9 @@ function makeJobSearch(groups){
   md:['md','maryland'],va:['va','virginia'],sf:['sf','san francisco']
  }
  aliases.internship=aliases.internships=aliases.intern
+ for(const key of ['bi','ds','da','ba','nlp','llm']){
+  for(const phrase of aliases[key])aliases[phrase]=aliases[key]
+ }
  const phrase=(text,t)=>text.includes(' '+t+' ')
  const index=x=>({...x,titleKey:' '+clean(x.role)+' ',companyKey:' '+clean(x.company)+' ',areaKey:' '+clean(x.location)+' '+clean(x.work)+' '})
  function compile(query,location,employer){
@@ -21,6 +27,7 @@ function makeJobSearch(groups){
     if(!word)return 0
     if(area)return choices.some(v=>phrase(x.areaKey,v)||(!quoted&&v.length>2&&x.areaKey.includes(v)))?1:0
     if(!quoted&&['remote','hybrid','on site'].includes(word))return phrase(x.areaKey,word)?1:0
+    if(phrase(x.titleKey,word))return 7
     if(choices.some(v=>phrase(x.titleKey,v)))return 6
     if(choices.some(v=>phrase(x.companyKey,v)))return 4
     if(!quoted&&word.length>2&&!aliases[word]&&(x.titleKey.includes(word)||x.companyKey.includes(word)))return 3
@@ -28,6 +35,8 @@ function makeJobSearch(groups){
     return 0
    }
   }
+  query=query.replace(/(^|\s)(business intelligence|data science|business analyst|data analyst|natural language processing|large language models?)(?=\s|$)/gi,
+    (all,space,term)=>query.includes('"')?all:space+aliases[term.toLowerCase()][0])
   const blocks=[[]],exclude=[]
   for(const raw of query.match(/-?"[^"]+"|\S+/g)||[]){
    if(raw==='OR'||raw==='|'){blocks.push([]);continue}
@@ -71,6 +80,7 @@ function parseJobRequest(input){
    const now=Date.now()/1000
    return x=>x.posted&&x.posted<=now&&now-x.posted<=days*86400
   })
+ extract(/\b(full[- ]time|part[- ]time|contract)\b/i,w=>w,w=>x=>x.titleKey.includes(' '+w.toLowerCase().replace('-',' ')+' '))
  extract(/\bpaid\b/i,()=> 'Pay mentioned',()=>x=>!!x.salary&&!/\bunpaid\b/i.test(x.role))
  extract(/\b(remote|hybrid|on[- ]site)\b/i,w=>w,w=>x=>(' '+x.areaKey+' '+x.titleKey+' ').includes(' '+w.toLowerCase().replace('-',' ')+' '))
  extract(/\b(?:in|near|around)\s+([\p{L}.]+(?:[ ,]+[\p{L}.]+){0,4})\s*$/iu,

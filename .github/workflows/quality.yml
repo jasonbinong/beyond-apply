@@ -23,3 +23,4 @@ jobs:
           trap 'kill $!' EXIT
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8080/ >/dev/null
           node test-explore.cjs http://127.0.0.1:8080/
+          node test-sync.cjs http://127.0.0.1:8080/

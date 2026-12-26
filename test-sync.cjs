@@ -1,0 +1,37 @@
+const assert=require('node:assert/strict')
+const {chromium}=require('playwright')
+async function run(){
+ const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||undefined})
+ try{
+  const page=await browser.newPage({viewport:{width:375,height:820}})
+  page.setDefaultTimeout(6000)
+  const writes=[]
+  await page.route('**/*',route=>{
+   const r=route.request()
+   if(r.url().startsWith('http://127.0.0.1:'))return route.continue()
+   if(!r.url().includes('.supabase.co/'))return route.abort()
+   if(r.url().includes('/auth/'))return route.fulfill({json:{access_token:'test',user:{id:'test',email:'test@example.org'}}})
+   if(r.method()==='GET')return route.fulfill({json:[]})
+   writes.push(r.postDataJSON())
+   return route.fulfill({json:writes.length===1?[{revision:1}]:[]})
+  })
+  await page.goto(process.argv[2]+'?view=account')
+  const panel=page.locator('#accountView .baExtra').first()
+  await panel.locator('input[type=email]').fill('test@example.org')
+  await panel.locator('input[type=password]').fill('local-test-only')
+  const click=name=>panel.getByRole('button',{name,exact:true}).click()
+  await click('Sign in')
+  await panel.getByText(/No cloud copy yet/).waitFor()
+  assert.equal(writes.length,0)
+  page.on('dialog',dialog=>dialog.accept())
+  await click('Enable autosave')
+  await panel.getByText('Disable autosave').waitFor()
+  await page.evaluate(()=>{saveState();saveState()})
+  await panel.getByText(/Autosave paused/).waitFor()
+  assert.deepEqual(writes.map(w=>w.revision),[1,2])
+  await click('Sign out')
+  await panel.getByText('Sign in',{exact:true}).waitFor()
+  console.log('Opt-in, debounce, stale revision and sign-out passed')
+ }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

@@ -4,7 +4,7 @@ Beyond Apply is designed around student control of career data.
 
 ## Public App
 
-Workspace data uses localStorage by default. Anyone using the same browser profile and origin can access it. Demo sessions use sample data in memory. Role match drafts remain in the tab unless you explicitly save related information, such as a goal.
+Workspace data uses localStorage by default. Anyone using the same browser profile and origin can access it. Optional Supabase backups include the workspace, résumé, applications and notes. Automatic uploads require explicit consent per tab session. Sign-out stops uploads but leaves this browser’s local copy intact. Load a cloud copy manually on other devices. Role match drafts remain in the tab unless you explicitly save related information, such as a goal.
 
 Broad searches use the public catalog on the hosting site. A live employer check or description request can contact Greenhouse or Lever directly. These requests do not include your resume or profile. The site also loads fonts and PDF libraries from external providers.
 

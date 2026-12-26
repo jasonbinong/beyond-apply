@@ -833,6 +833,7 @@ function saveState() {
   window.trackStages?.();
 
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  window.dispatchEvent(new Event("workspace-saved"));
 }
 
 function createId() {
