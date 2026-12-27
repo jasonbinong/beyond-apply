@@ -12,6 +12,12 @@ Beyond Apply helps students explore employer postings, compare similar openings 
 
 The catalog refresh workflow runs twice daily. Check the displayed timestamps and confirm availability on the employer’s site.
 
+## Interview evidence checks
+
+The coach retrieves excerpts in memory and asks the model to select a job requirement and a resume example. Only complete quotes with matching IDs and source types pass after whitespace normalization. Practice questions use templates. The expandable evidence summary shows exact matches and rejected lines for this response, plus checker accuracy on 14 synthetic fixtures. This does not measure semantic relevance, honesty or overall model accuracy. A paraphrase may fail even if correct.
+
+Run `node test-evidence.cjs` and `node test-coach.cjs` to check retrieval, invented skills, changed numbers, negation, missing citations and source mix-ups. Both run in CI.
+
 ## Career Journey
 
 New visitors start with an empty workspace. Existing browser data stays in place.
