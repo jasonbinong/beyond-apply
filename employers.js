@@ -482,6 +482,7 @@ const nexusEmployers = {
   "fartherfinance": "Farther",
   "fashionnova": "Fashion Nova",
   "federato": "Federato",
+  "fedwritersinc": "FedWriters",
   "fenniesdaynurseries": "Fennies Day Nurseries Ltd",
   "fervoenergy": "Fervo Energy",
   "fgsglobal": "FGS Global",
