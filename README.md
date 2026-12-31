@@ -4,11 +4,15 @@
 
 [![Project checks](https://github.com/jasonbinong/beyond-apply/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/jasonbinong/beyond-apply/actions/workflows/quality.yml)
 
-[Open the app](https://jasonbinong.github.io/beyond-apply/) · [Market Intelligence](https://jasonbinong.github.io/beyond-apply/?view=intelligence) · [Case study](https://jasonbinong.github.io/beyond-apply-case-study.html)
+[Open the app](https://jasonbinong.dev/beyond-apply/) · [Market Intelligence](https://jasonbinong.dev/beyond-apply/?view=intelligence) · [Case study](https://jasonbinong.dev/beyond-apply-case-study.html)
 
 ![Beyond Apply career intelligence](assets/beyond-apply.png)
 
-Beyond Apply helps students explore employer postings, compare similar openings and track applications. Try **Intelligence → Internships → Python**, then open a listing and select **Find similar roles**.
+Beyond Apply helps students compare openings, track applications and practice interviews using evidence from their résumé.
+
+For You uses Nomic embeddings to identify related skills in your profile and job postings. Find similar roles uses TF-IDF and cosine similarity to compare job titles and skills across listings.
+
+ Try **Intelligence → Internships → Python**, then open a listing and select **Find similar roles**.
 
 The catalog refresh workflow runs twice daily. Check the displayed timestamps and confirm availability on the employer’s site.
 
@@ -66,10 +70,10 @@ Challenge pitch:
 
 ## Live Links
 
-- [Live App](https://jasonbinong.github.io/beyond-apply/)
+- [Live App](https://jasonbinong.dev/beyond-apply/)
 - [Backend Health Check](https://nexus-ai-api-upkl.onrender.com/health)
-- [Portfolio Case Study](https://jasonbinong.github.io/beyond-apply-case-study.html)
-- [Portfolio](https://jasonbinong.github.io/)
+- [Portfolio Case Study](https://jasonbinong.dev/beyond-apply-case-study.html)
+- [Portfolio](https://jasonbinong.dev/)
 
 ## Problem
 
