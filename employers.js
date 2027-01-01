@@ -941,6 +941,7 @@ const nexusEmployers = {
   "pendartechnologies": "Pendar Technologies",
   "penninteractive": "Penn Interactive",
   "lever:pentagrp": "Penta Group",
+  "lever:penumbrainc": "Penumbra Inc",
   "perscholashires": "Per Scholas",
   "peregrinetechnologies": "Peregrine",
   "perfectserve": "PerfectServe",
